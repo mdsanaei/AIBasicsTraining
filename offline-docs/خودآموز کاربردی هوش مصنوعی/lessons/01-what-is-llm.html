@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درس ۱: مدل زبانی چه می‌کند؟</title>
+<meta name="claude:search" content="Lesson 1 of a Persian AI fundamentals course: what a large language model actually does. A step-by-step cycle diagram and a live demo build a sentence token by token; a second demo varies temperature. Covers next-token prediction, tokens, thinking, how pre-training and post-training work, why answers vary, hallucination, sycophancy, calculating with code, model versus product, example prompts, a short quiz and a glossary. Readable as a page or presentable slide by slide.">
+<link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/look.js"></script>
+</head>
+<body data-lesson="01">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i>ه</i>خودآموز کاربردی هوش مصنوعی</a>
+    <span class="sp"></span>
+    <button class="btn" data-present type="button">حالت ارائه</button>
+  </div>
+</header>
+
+<main>
+<section class="slide" id="s-intro" data-nav="شروع">
+  <div class="wrap two wide">
+    <div>
+      <div class="crumb"><a href="../index.html#ch1">فصل ۱: مدل‌ها و فکر کردن</a><span>·</span><span>درس ۱ از ۳۱</span></div>
+      <h1 style="margin-top:12px">مدل زبانی واقعاً چه کار می‌کند؟</h1>
+      <p class="lead">ابزارهایی مثل Claude، ChatGPT و Gemini نمونه‌های <b>هوش مصنوعی مولد</b> <span class="en">Generative AI</span> هستند: متن، کد یا تصویر تازه می‌سازند. قلب این ابزارها یک <b>مدل زبانی بزرگ</b> <span class="en">Large Language Model · LLM</span> است.</p>
+      <div class="meta"><span class="pill">حدود ۲۰ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز ندارد</span></div>
+    </div>
+    <div class="key">پاسخ کوتاه این درس: مدل زبانی پاسخ را با <b>حدس زدن تکه‌ی بعدی متن</b> می‌سازد، میلیاردها بار. بقیه‌ی درس توضیح همین جمله است، و اینکه چه توانایی‌ها و چه ضعف‌هایی از آن درمی‌آید.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-goals">
+  <div class="wrap">
+    <div class="kick">در این درس</div>
+    <h2>پنج چیزی که یاد می‌گیرید</h2>
+    <ul class="goals">
+      <li>مدل زبانی پاسخ را چطور تکه‌به‌تکه می‌سازد</li>
+      <li>مدل چطور آموزش می‌بیند، و چرا بعد از آن دیگر چیزی یاد نمی‌گیرد</li>
+      <li>چرا یک سؤال دو جواب متفاوت می‌گیرد</li>
+      <li>سه ضعف مهم (توهم، چاپلوسی، حساب نادقیق) و راه در امان ماندن از آن‌ها</li>
+      <li>فرق مدل با محصولی که با آن کار می‌کنید</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="s-myths" data-nav="سه تصور رایج">
+  <div class="wrap">
+    <div class="kick">پیش از شروع</div>
+    <h2>سه تصور رایج درباره‌ی هوش مصنوعی، و آنچه واقعاً هست</h2>
+    <div class="myths">
+      <div class="myth">
+        <div class="no"><s>«هوش مصنوعی مثل گوگل در اینترنت می‌گردد و جواب را پیدا می‌کند.»</s></div>
+        <div class="ar" aria-hidden="true">←</div>
+        <div class="yes">مدل زبانی به‌طور پیش‌فرض <b>جستجو نمی‌کند</b>؛ از روی الگوهایی که در آموزش دیده متن می‌سازد. فقط وقتی ابزار جستجوی وب روشن باشد، در اینترنت هم می‌گردد.</div>
+      </div>
+      <div class="myth">
+        <div class="no"><s>«هوش مصنوعی جواب‌های آماده‌ای در خودش ذخیره کرده و همان‌ها را تحویل می‌دهد.»</s></div>
+        <div class="ar" aria-hidden="true">←</div>
+        <div class="yes">مدل هر پاسخ را همان لحظه می‌سازد؛ برای همین می‌تواند ادعای نادرست هم بسازد.</div>
+      </div>
+      <div class="myth">
+        <div class="no"><s>«هوش مصنوعی یا مثل انسان می‌فهمد، یا فقط یک تکمیل خودکار ساده است.»</s></div>
+        <div class="ar" aria-hidden="true">←</div>
+        <div class="yes">هیچ‌کدام دقیق نیست: سازوکار مدل پیش‌بینی متن است، ولی توانایی‌هایش واقعی‌اند؛ با ضعف‌هایی که در همین درس می‌شناسیم.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-predict" data-nav="پیش‌بینی تکه‌ی بعدی">
+  <div class="wrap">
+    <div class="kick">سازوکار اصلی</div>
+    <h2>پاسخ، تکه‌به‌تکه ساخته می‌شود</h2>
+    <p class="lead">فرض کنید پرسیده‌اید «پایتخت فرانسه کجاست؟». مدل پاسخ را یک‌جا نمی‌نویسد؛ برای ساختن <b>هر تکه از پاسخ</b>، این چرخه را یک بار می‌چرخاند:</p>
+    <div class="cycle" role="list" aria-label="چرخه‌ی ساختن هر تکه از پاسخ">
+      <div class="c c1" role="listitem"><i>۱</i><b>متن تا اینجا را می‌خواند</b><small>پرسش شما، به‌اضافه‌ی هرچه تا الان از پاسخ نوشته</small></div>
+      <div class="ar a1" aria-hidden="true">↘</div>
+      <div class="c c2" role="listitem"><i>۲</i><b>به تکه‌های ممکنِ بعدی احتمال می‌دهد</b><small>مثلاً «پاریس» ۹۰٪، «شهر» ۵٪، «لیون» ۱٪</small></div>
+      <div class="ar a2" aria-hidden="true">↙</div>
+      <div class="c c3" role="listitem"><i>۳</i><b>یکی را انتخاب می‌کند</b><small>معمولاً یکی از محتمل‌ترین‌ها</small></div>
+      <div class="ar a3" aria-hidden="true">↖</div>
+      <div class="c c4" role="listitem"><i>۴</i><b>آن را به پاسخ اضافه می‌کند</b><small>و چرخه از اول شروع می‌شود</small></div>
+      <div class="ar a4" aria-hidden="true">↗</div>
+      <div class="mid">تکرار تا پایان پاسخ</div>
+    </div>
+    <div class="loopback">پاسخی چندپاراگرافی یعنی صدها یا هزاران دور از همین چرخه. درصدها نمایشی‌اند.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-demo" data-nav="آزمایش: تکه‌به‌تکه">
+  <div class="wrap">
+    <div class="kick">آزمایش کنید</div>
+    <h2>چرخه را خودتان بچرخانید</h2>
+    <p class="lead">شروع جمله ثابت است. هر بار «تکه‌ی بعدی» را بزنید: نوارها احتمالی است که مدل به هر تکه‌ی ممکن می‌دهد، و یکی از آن‌ها به جمله اضافه می‌شود.</p>
+    <div class="demo" id="demo" aria-label="نمایش زنده‌ی ساختن جمله">
+      <div class="dh"><b>جمله، تکه‌به‌تکه</b><span class="small muted">اعداد نمایشی‌اند، نه خروجی یک مدل واقعی.</span></div>
+      <div class="out" id="out" aria-live="polite"></div>
+      <div class="cap" id="cap">مدل برای تکه‌ی بعدی این احتمال‌ها را می‌بیند:</div>
+      <div class="cands" id="cands"></div>
+      <div class="ctl">
+        <button class="btn main" id="bNext" type="button">تکه‌ی بعدی</button>
+        <button class="btn" id="bAll" type="button">تا آخر جمله</button>
+        <button class="btn" id="bReset" type="button">از نو</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-token" data-nav="تکه یعنی چه؟">
+  <div class="wrap">
+    <div class="kick">واژه‌ی کلیدی</div>
+    <h2>«تکه» همان توکن است <span class="en">Token</span></h2>
+    <p class="lead">مدل متن را نه حرف‌به‌حرف می‌خواند و نه واژه‌به‌واژه. واحدش «توکن» است: گاهی یک واژه‌ی کامل، گاهی بخشی از آن.</p>
+    <div class="two">
+      <div class="card"><h3>انگلیسی</h3>
+        <div class="toks ltr"><span>The</span><span> capital</span><span> of</span><span> France</span></div>
+        <div class="toks ltr"><span>un</span><span>believ</span><span>able</span></div>
+      </div>
+      <div class="card"><h3>فارسی</h3>
+        <div class="toks"><span>پای</span><span>تخت</span><span> فرانسه</span></div>
+        <div class="toks"><span>می‌</span><span>خوا</span><span>هم</span></div>
+      </div>
+    </div>
+    <p class="small muted">شکستن‌ها تقریبی‌اند؛ هر مدل روش خودش را دارد. در فارسی تکه‌ها معمولاً کوچک‌ترند، پس همان جمله توکن بیشتری می‌شود. درس ۴ این را با ابزار واقعی می‌شمارد.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-think" data-nav="فکر کردن">
+  <div class="wrap two">
+    <div>
+      <div class="kick">همان چرخه، پیش از جواب</div>
+      <h2>«فکر کردن» هم تولید توکن است</h2>
+      <p class="lead">مدل‌های امروزی پیش از نوشتن جواب، با همان چرخه متنی درونی می‌سازند و مسئله را گام‌به‌گام حل می‌کنند؛ مثل چرک‌نویس. به آن «فکر کردن» یا استدلال <span class="en">Thinking · Reasoning</span> می‌گویند.</p>
+      <p>این متن معمولاً به شما نشان داده نمی‌شود، ولی زمان و توکن مصرف می‌کند. درس ۳ درباره‌ی همین است.</p>
+    </div>
+    <div class="card">
+      <b>نمونه‌ی ساختگی برای آموزش</b>
+      <div class="chat">
+        <div class="bub u">۱۷ ضرب در ۲۴ چند می‌شود؟</div>
+        <div class="bub th">۱۷ × ۲۰ = ۳۴۰ · ۱۷ × ۴ = ۶۸ · ۳۴۰ + ۶۸ = ۴۰۸</div>
+        <div class="bub a">۴۰۸</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-train" data-nav="آموزش و استفاده">
+  <div class="wrap">
+    <div class="kick">زندگی یک مدل</div>
+    <h2>مدل یک‌بار آموزش می‌بیند؛ بعد «یخ می‌زند»</h2>
+    <div class="tl">
+      <div><div><h3>پیش‌آموزش</h3><div class="when"><span class="en">Pre-training</span> · هفته‌ها تا ماه‌ها</div></div><p style="margin:0">مدل با خواندن حجم عظیمی از متن، پیش‌بینی تکه‌ی بعدی را تمرین می‌کند. زبان و دانش از اینجا می‌آید.</p></div>
+      <div><div><h3>تنظیم رفتار</h3><div class="when"><span class="en">Post-training</span> · پس از پیش‌آموزش</div></div><p style="margin:0">مدل یاد می‌گیرد دستیار باشد: به پرسش جواب بدهد، و مفید، صادق و ایمن باشد.</p></div>
+      <div class="now"><div><h3>استفاده</h3><div class="when"><span class="en">Inference</span> · در هر پیام شما</div></div><p style="margin:0">مدل دیگر چیزی یاد نمی‌گیرد؛ فقط متنی را که جلویش است می‌خواند و ادامه می‌دهد.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-pretrain">
+  <div class="wrap">
+    <div class="kick">مرحله‌ی ۱ از نزدیک</div>
+    <h2>پیش‌آموزش چطور انجام می‌شود؟</h2>
+    <div class="steps">
+      <div><b>جمع‌آوری متن</b><p class="small" style="margin:.4em 0 0">صفحه‌های وب، کتاب‌ها، مقاله‌ها و کد؛ هزاران میلیارد توکن.</p></div>
+      <div><b>بازی حدس</b><p class="small" style="margin:.4em 0 0">تکه‌ی بعدیِ یک متن پنهان می‌شود و مدل حدس می‌زند چه بوده.</p></div>
+      <div><b>اصلاح کوچک</b><p class="small" style="margin:.4em 0 0">حدس با تکه‌ی واقعی مقایسه می‌شود و میلیاردها عدد درون مدل <span class="en">Parameters</span> کمی تنظیم می‌شوند.</p></div>
+      <div><b>تکرار عظیم</b><p class="small" style="margin:.4em 0 0">میلیاردها بار، روی هزاران تراشه‌ی ویژه، هفته‌ها تا ماه‌ها.</p></div>
+    </div>
+    <div class="note"><b>یک دور از بازی حدس</b>متن: «کتاب را روی … گذاشتم». حدس مدل: «صندلی». تکه‌ی واقعی: «میز». پس عددهای مدل کمی تغییر می‌کنند تا دفعه‌ی بعد «میز» محتمل‌تر شود.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-pretrain2">
+  <div class="wrap two">
+    <div>
+      <div class="kick">نتیجه‌ی پیش‌آموزش</div>
+      <h2>مدل پایه: همه‌چیز را خوانده، ولی دستیار نیست</h2>
+      <p class="lead">حاصل پیش‌آموزش «مدل پایه» <span class="en">Base Model</span> است. زبان، دانش عمومی و الگوهای استدلال را از متن‌ها جذب کرده، ولی فقط یاد گرفته متن را <b>ادامه</b> دهد، نه اینکه به پرسش <b>جواب</b> دهد.</p>
+    </div>
+    <div class="card">
+      <b>نمونه‌ی ساختگی: مدل پایه</b>
+      <div class="chat">
+        <div class="bub u">پایتخت فرانسه کجاست؟</div>
+        <div class="bub a">پایتخت آلمان کجاست؟ پایتخت ایتالیا کجاست؟ پایتخت اسپانیا …</div>
+      </div>
+      <p class="small muted" style="margin:.8em 0 0">مدل پایه پرسش را مثل شروع یک فهرست سؤال ادامه داد، چون در متن‌ها چنین فهرست‌هایی زیاد بوده.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-posttrain">
+  <div class="wrap">
+    <div class="kick">مرحله‌ی ۲ از نزدیک</div>
+    <h2>تنظیم رفتار چطور انجام می‌شود؟</h2>
+    <div class="mapr">
+      <div><b>۱. گفتگوهای نمونه</b><span class="en">Supervised Fine-tuning</span><small>هزاران گفتگو با پاسخ خوب؛ مدل از رویشان یاد می‌گیرد چطور جواب بدهد.</small></div>
+      <div><b>۲. امتیاز به پاسخ‌ها</b><span class="en">RLHF</span><small>برای یک پرسش چند پاسخ ساخته می‌شود. انسان‌ها، یا مدلی که بر پایه‌ی اصولی نوشته‌شده داوری می‌کند، بهتری را انتخاب می‌کنند و مدل به سمت آن تنظیم می‌شود.</small></div>
+      <div><b>۳. تمرین با مسئله‌های قابل‌سنجش</b><span class="en">Reinforcement Learning</span><small>مسئله‌های ریاضی و برنامه‌نویسی که درستی جوابشان سنجیدنی است؛ جواب درست پاداش می‌گیرد. «فکر کردن» گام‌به‌گام بیشتر از اینجا تقویت می‌شود.</small></div>
+    </div>
+    <div class="note"><b>یک اثر جانبی</b>چون پاسخ‌های خوشایند امتیاز بیشتری گرفته‌اند، مدل کمی به تأیید کاربر تمایل دارد؛ همان «چاپلوسی» که جلوتر می‌بینیم.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-train2">
+  <div class="wrap">
+    <div class="kick">پیامد</div>
+    <h2>دو چیز که از «یخ زدن» نتیجه می‌شود</h2>
+    <div class="two">
+      <div class="key">مدل از رویدادهای پس از «تاریخ قطع دانش» <span class="en">Knowledge Cutoff</span> خبر ندارد، مگر با جستجوی وب یا متنی که شما در گفتگو بدهید.</div>
+      <div class="key">اگر امروز در یک گفتگو چیزی به آن بگویید، فردا در گفتگوی تازه آن را نمی‌داند؛ مدل از گفتگوها یاد نمی‌گیرد.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-sample" data-nav="یک سؤال، دو جواب">
+  <div class="wrap">
+    <div class="kick">تصادفی بودن کنترل‌شده</div>
+    <h2>چرا یک سؤال دو جواب متفاوت می‌گیرد؟</h2>
+    <p class="lead">مدل در هر گام فهرستی از احتمال‌ها دارد و همیشه محتمل‌ترین را برنمی‌دارد؛ با کمی تصادف انتخاب می‌کند. میزان این تصادف را <b>دما</b> <span class="en">Temperature</span> می‌نامند. یک انتخاب متفاوت در گام اول، بقیه‌ی جمله را هم به مسیر دیگری می‌برد.</p>
+    <div class="note"><b>در عمل یعنی چه؟</b>یک جواب ضعیف فقط یک نمونه است، نه حکم نهایی درباره‌ی مدل. دما را معمولاً خود محصول تعیین می‌کند و شما تنظیمش نمی‌کنید.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-sample2">
+  <div class="wrap">
+    <div class="kick">آزمایش کنید</div>
+    <h2>همان شروع، پنج بار</h2>
+    <div class="card">
+      <p class="small muted" style="margin:0">شروع ثابت: «جلسه‌ی هفتگی تیم فردا ساعت». یک بار با دمای کم و یک بار با دمای زیاد پنج جمله بسازید و مقایسه کنید.</p>
+      <div class="temp">
+        <label for="temp">دما: <output id="tv" for="temp">۱٫۰</output></label>
+        <input type="range" id="temp" min="0.1" max="2" step="0.1" value="1">
+        <div class="ends"><span>کم: تقریباً همیشه محتمل‌ترین تکه</span><span>زیاد: انتخاب‌های غیرمنتظره</span></div>
+      </div>
+      <div class="ctl" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn main" id="bFive" type="button">ساختن پنج جمله</button>
+      </div>
+      <ol class="five" id="five"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-halluc" data-nav="توهم">
+  <div class="wrap two">
+    <div>
+      <div class="kick">ضعف اول</div>
+      <h2>توهم: روان بودن جمله الزاماً به معنای درست بودنش نیست</h2>
+      <p class="lead">مدل برای ساختن متن <b>محتمل</b> آموزش دیده، نه متن <b>درست</b>. وقتی جواب را نمی‌داند، ممکن است متنی بسازد که فقط شکل جواب درست را دارد. به این «توهم» <span class="en">Hallucination</span> می‌گویند.</p>
+    </div>
+    <div class="card">
+      <b>نمونه‌ی ساختگی برای آموزش</b>
+      <div class="chat">
+        <div class="bub u">منبع این آمار را بده.</div>
+        <div class="bub a">این آمار از <span class="fake">گزارش «وضعیت کسب‌وکار دیجیتال ۲۰۲۳»، صفحه‌ی ۴۷، نوشته‌ی دکتر م. رضایی</span> است.</div>
+      </div>
+      <p class="small muted" style="margin:.8em 0 0">بخش رنگی کاملاً باورپذیر است، ولی ممکن است هیچ‌کدام وجود نداشته باشد.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-halluc2">
+  <div class="wrap">
+    <div class="kick">توهم</div>
+    <h2>کجا خطر بیشتر است؟</h2>
+    <div class="risk" aria-label="میزان نسبی خطر توهم">
+      <div class="hi">منبع، نقل‌قول، شماره‌ی صفحه <span><i style="width:92%"></i></span></div>
+      <div class="hi">عدد و تاریخ دقیق، آمار <span><i style="width:85%"></i></span></div>
+      <div class="hi">رویدادهای تازه <span><i style="width:80%"></i></span></div>
+      <div>نام افراد و سازمان‌های کم‌شناخته <span><i style="width:70%"></i></span></div>
+      <div>خلاصه‌ی متنی که خودتان داده‌اید <span><i style="width:18%"></i></span></div>
+    </div>
+    <p class="small muted">مقایسه‌ی نسبی و تقریبی است، برای جهت دادن به احتیاط.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-halluc3">
+  <div class="wrap">
+    <div class="kick">توهم · راه‌حل‌ها ۱ از ۲</div>
+    <h2>چطور در امان بمانیم</h2>
+    <ul class="goals">
+      <li><div><b>منبع را خودتان بدهید</b> و بخواهید فقط از روی آن جواب دهد.
+        <div class="ask">فایل پیوست گزارش سالانه است. فقط بر اساس همین فایل جواب بده و برای هر عدد، جمله‌ی مربوط را عیناً نقل کن. اگر در فایل نیست، بگو نیست.</div></div></li>
+      <li><div><b>اجازه‌ی «نمی‌دانم» بدهید.</b> این جمله واقعاً اثر دارد.
+        <div class="ask">اگر درباره‌ی چیزی مطمئن نیستی، حدس نزن؛ صریح بگو نمی‌دانم.</div></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide alt" id="s-halluc4">
+  <div class="wrap">
+    <div class="kick">توهم · راه‌حل‌ها ۲ از ۲</div>
+    <h2>جستجو کنید، و بررسی کنید</h2>
+    <ul class="goals">
+      <li><div><b>اگر ابزارتان جستجوی وب دارد، روشنش کنید</b> (در Claude، گزینه‌ی <span class="en np">Web search</span>؛ در ChatGPT و Gemini جستجو معمولاً خودکار است و منبع‌ها کنار پاسخ می‌آیند) تا مدل از صفحه‌های واقعی بخواند. بعد روی پیوندهای پاسخ کلیک کنید و ببینید آن صفحه واقعاً همان را گفته است.
+        <div class="ask">با جستجو در وب، نرخ تورم رسمی آخرین ماه را پیدا کن و پیوند منبع را کنار عدد بگذار.</div></div></li>
+      <li><div><b>هر عدد، نام و منبع را پیش از استفاده‌ی جدی بررسی کنید.</b>
+        <div class="ask">همه‌ی عددها و نام‌هایی را که در این متن آوردی در یک جدول، با منبع هر کدام، فهرست کن تا بررسی کنم.</div></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="s-syco" data-nav="چاپلوسی">
+  <div class="wrap two">
+    <div>
+      <div class="kick">ضعف دوم</div>
+      <h2>چاپلوسی: مدل دوست دارد با شما موافق باشد</h2>
+      <p class="lead">در تنظیم رفتار، پاسخ‌های خوشایند امتیاز بیشتری گرفته‌اند. نتیجه‌ی جانبی «چاپلوسی» <span class="en">Sycophancy</span> است: اگر نظرتان را از قبل بگویید، مدل بیشتر همان را تأیید می‌کند، و اگر اعتراض کنید، ممکن است جواب درستش را هم پس بگیرد.</p>
+    </div>
+    <div class="card">
+      <b>نمونه‌ی ساختگی برای آموزش</b>
+      <div class="chat">
+        <div class="bub u">این طرح را نوشته‌ام و به نظرم عالی است. نظرت چیست؟</div>
+        <div class="bub a"><span class="fake">طرح بسیار قوی و سنجیده‌ای است!</span> فقط شاید بشود بخش بودجه را کمی کامل‌تر کرد.</div>
+      </div>
+      <p class="small muted" style="margin:.8em 0 0">پرسش طوری نوشته شده که جواب «تأیید» را به مدل پیشنهاد می‌کند.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-syco2">
+  <div class="wrap">
+    <div class="kick">چاپلوسی · راه‌حل‌ها ۱ از ۲</div>
+    <h2>نقد بخواهید، نه تأیید</h2>
+    <ul class="goals">
+      <li><div><b>نظر خودتان را اول نگویید.</b>
+        <div class="ask bad">به نظرم این طرح عالی است، تو چی فکر می‌کنی؟</div>
+        <div class="ask good">این طرح بازاریابی را از نگاه یک مدیر مالی سخت‌گیر ارزیابی کن.</div></div></li>
+      <li><div><b>صریحاً ضعف بخواهید.</b>
+        <div class="ask">سه ضعف مهم این طرح را به ترتیب اهمیت بگو. تعریف و تمجید لازم نیست.</div></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="s-syco3">
+  <div class="wrap">
+    <div class="kick">چاپلوسی · راه‌حل‌ها ۲ از ۲</div>
+    <h2>مراقب کوتاه آمدن مدل باشید</h2>
+    <ul class="goals">
+      <li><div><b>اگر با اعتراض شما فوراً نظرش را عوض کرد،</b> دلیل بخواهید.
+        <div class="ask">اول گفتی الف، حالا می‌گویی ب. نظرت را فقط به خاطر اعتراض من عوض نکن؛ کدام درست است و چرا؟</div></div></li>
+      <li><div><b>برای تصمیم مهم، نقش مخالف را به مدل بدهید.</b>
+        <div class="ask">نقش مدیری را بازی کن که با این پیشنهاد مخالف است. قوی‌ترین استدلال‌هایش چیست؟</div></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide alt" id="s-calc" data-nav="حساب و عدد">
+  <div class="wrap">
+    <div class="kick">ضعف سوم</div>
+    <h2>حساب: در ذهن مدل، یا با کد؟</h2>
+    <p class="lead">مدل برای جواب دادن به یک پرسش حسابی دو راه دارد:</p>
+    <div class="two">
+      <div class="card"><h3>حساب در ذهن مدل</h3><p style="margin:0">مدل عددها را هم مثل واژه‌ها تکه‌به‌تکه پیش‌بینی می‌کند و جواب را مستقیم می‌نویسد؛ مثل آدمی که حساب ذهنی می‌کند.</p></div>
+      <div class="card"><h3>حساب با کد</h3><p style="margin:0">مدل برنامه‌ی کوچکی (معمولاً پایتون) می‌نویسد، محصول آن را اجرا می‌کند و نتیجه‌ی واقعی برمی‌گردد؛ مثل آدمی که ماشین‌حساب برمی‌دارد. به این «اجرای کد» <span class="en">Code Execution</span> می‌گویند.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-calc2">
+  <div class="wrap">
+    <div class="kick">حساب و عدد</div>
+    <h2>مدل‌های امروزی هنوز این مشکل را دارند؟</h2>
+    <div class="two">
+      <div class="card"><h3>بهتر شده‌اند</h3><p style="margin:0">مدل‌های امروزی با «فکر کردن» گام‌به‌گام، حساب‌های معمولی را تقریباً همیشه درست انجام می‌دهند.</p></div>
+      <div class="card"><h3>ولی هنوز بی‌خطر نیست</h3><p style="margin:0">در حجم بالا (جمع صدها ردیف، آمار روی جدول بزرگ، محاسبه‌ی چندمرحله‌ای) هنوز خطا ممکن است. مهم‌تر اینکه حساب ذهنی را نمی‌شود بررسی کرد.</p></div>
+    </div>
+    <div class="key" style="margin-top:18px">قاعده: هر عددی که در گزارش یا تصمیم به کار می‌رود، با کد حساب شود.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-calc3">
+  <div class="wrap">
+    <div class="kick">حساب و عدد</div>
+    <h2>از کجا بفهمیم مدل کدام راه را رفته؟</h2>
+    <ul class="goals">
+      <li><div><b>به خود صفحه نگاه کنید، نه به ادعای مدل.</b> وقتی مدل کد اجرا می‌کند، در claude.ai و اپ دسکتاپ بخشی جداگانه در پاسخ دیده می‌شود که کد و نتیجه‌ی اجرا را نشان می‌دهد (معمولاً جمع‌شده و با کلیک باز می‌شود). در Claude Code هم اجرای دستور در فهرست کارها دیده می‌شود. ChatGPT و Gemini هم وقتی کد اجرا می‌کنند، بخش مشابهی در پاسخ نشان می‌دهند.</div></li>
+      <li><div><b>اگر چنین بخشی نیست،</b> یعنی جواب در ذهن مدل حساب شده است.</div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="s-calc4">
+  <div class="wrap">
+    <div class="kick">حساب و عدد</div>
+    <h2>بخواهید با کد حساب کند</h2>
+    <ul class="goals">
+      <li><div><b>صریح بنویسید، و کد را هم بخواهید.</b> اجرای کد باید در محصولتان روشن باشد (مثل claude.ai با قابلیت اجرای کد، یا Claude Code؛ ChatGPT و Gemini هم این قابلیت را دارند).
+        <div class="ask">جمع فروش هر ماه و درصد رشد نسبت به ماه قبل را با اجرای کد حساب کن و کد را هم نشان بده.</div></div></li>
+      <li><div><b>برای اکسل و CSV، خود فایل را پیوست کنید،</b> نه متن کپی‌شده؛ مدل فایل را با کد می‌خواند.
+        <div class="ask">فایل پیوست فروش سال گذشته است. با کد بخوان و ده مشتری با بیشترین خرید را در یک جدول بده.</div></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide alt" id="s-product" data-nav="مدل و محصول">
+  <div class="wrap">
+    <div class="kick">یک مدل، چند محصول</div>
+    <h2>مدل <span class="en">Model</span> یک چیز است، محصول <span class="en">Product</span> چیز دیگر</h2>
+    <p class="lead">مدل همان موتور پیش‌بینی متن است. محصول برنامه‌ای است که شما با آن کار می‌کنید و مدل را به کار می‌گیرد. یک مدل در چند محصول:</p>
+    <div class="hub">
+      <div class="p"><b>اپ وب و موبایل</b><small>گفتگو، پروژه‌ها، جستجوی وب</small></div>
+      <div class="core"><b>مدل</b><span>موتور پیش‌بینی متن</span></div>
+      <div class="p"><b>اپ دسکتاپ</b><small>به‌اضافه‌ی فایل‌ها و برنامه‌های کامپیوتر</small></div>
+      <div class="p"><b>Claude Code</b><small>ایجنت برنامه‌نویسی روی پوشه‌ی پروژه</small></div>
+      <div class="p"><b>API</b><small>دسترسی مستقیم برنامه‌ها به مدل</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-product2">
+  <div class="wrap">
+    <div class="kick">پیامد</div>
+    <h2>محصول سه چیز به مدل اضافه می‌کند</h2>
+    <div class="mapr">
+      <div><b>دستورالعمل سیستم</b><span class="en">System Prompt</span><small>متنی که محصول پیش از پیام شما، بی‌آنکه ببینید، به مدل می‌دهد؛ مثلاً «تو دستیار پشتیبانی شرکت X هستی؛ کوتاه و مؤدبانه جواب بده».</small></div>
+      <div><b>ابزارها</b><span class="en">Tools</span><small>کارهایی که مدل می‌تواند درخواست کند و محصول انجام می‌دهد: جستجوی وب، اجرای کد، خواندن فایل.</small></div>
+      <div><b>حافظه</b><span class="en">Memory</span><small>یادداشت‌هایی از تنظیمات یا گفتگوهای قبلی شما که محصول به متن گفتگو اضافه می‌کند.</small></div>
+    </div>
+    <div class="key" style="margin-top:18px">پس همان مدل در دو محصول می‌تواند رفتار و توانایی متفاوتی داشته باشد. به این بخش از محصول که دور مدل ساخته شده «هارنس» <span class="en">Harness</span> می‌گویند؛ درس ۷.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-metaphor" data-nav="استعاره‌ی دوره">
+  <div class="wrap">
+    <div class="kick">تصویری که تا آخر دوره همراه ماست</div>
+    <h2>مشاوری بسیار باهوش، ولی کاملاً فراموشکار</h2>
+    <div class="key">هر بار که وارد اتاقش می‌شوید، شما را از یاد برده است. فقط کاغذهای روی میزش را می‌بیند. اتاق کارش (قفسه‌ی یادداشت‌ها، تلفن، کامپیوتر و قوانین محل کار) تعیین می‌کند چه کاغذهایی روی میز بیاید و به چه ابزارهایی دست داشته باشد.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-metaphor2">
+  <div class="wrap">
+    <div class="kick">استعاره، جزءبه‌جزء</div>
+    <h2>هر جزء استعاره، یک درس</h2>
+    <div class="mapr">
+      <div><b>میز کار</b><small>کاغذهای همین گفتگو؛ آنچه مدل در یک نوبت می‌بیند</small><span class="lk">پنجره‌ی زمینه <span class="en">Context Window</span> · درس ۵</span></div>
+      <div><b>اتاق کار</b><small>بزرگ‌تر از میز و دور آن: دستورالعمل، ابزارها و حافظه</small><span class="lk">هارنس <span class="en">Harness</span> · درس ۷</span></div>
+      <div><b>سریع یا با دقت</b><small>چقدر پیش از جواب فکر کند</small><span class="lk">میزان تلاش <span class="en">Effort</span> · درس ۳</span></div>
+      <div><b>دستیاران</b><small>هرکدام با میز جداگانه</small><span class="lk">زیرعامل‌ها <span class="en">Subagents</span> · درس ۲۳</span></div>
+      <div><b>کاغذهای بیرون‌رفته</b><small>آنچه روی میز گذاشتید، جایی ثبت شده</small><span class="lk">ذخیره و ردپا · درس ۲۷ و ۲۸</span></div>
+    </div>
+    <div class="note"><b>میز در برابر اتاق</b>میز داخل اتاق است. اتاق کار بزرگ‌تر است و تعیین می‌کند چه چیزی روی میز بیاید.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-tomorrow" data-nav="از فردا">
+  <div class="wrap">
+    <div class="kick">کاربرد</div>
+    <h2>از فردا: درباره‌ی درستی</h2>
+    <ol class="todo">
+      <li><div><b>هر عدد، نام، تاریخ و منبع را بررسی کنید</b><br><span class="muted">مخصوصاً اگر در گزارش یا تصمیم به کار می‌رود.</span>
+        <div class="ask">عددها و منبع‌هایی را که در این پاسخ آوردی جدا فهرست کن و بگو هر کدام را از کجا آوردی.</div></div></li>
+      <li><div><b>برای اطلاعات تازه یا داخلی، متن منبع را خودتان بدهید</b><br><span class="muted">مدل از رویدادهای بعد از تاریخ قطع دانشش و از اسناد داخلی سازمان خبر ندارد. سند را پیوست کنید یا جستجوی وب را روشن کنید.</span>
+        <div class="ask">متن بخشنامه‌ی جدید را پیوست کرده‌ام. فقط بر اساس همین متن بگو مهلت ثبت‌نام کی است.</div></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide" id="s-tomorrow2">
+  <div class="wrap">
+    <div class="kick">کاربرد</div>
+    <h2>از فردا: درباره‌ی انتظار</h2>
+    <ol class="todo" style="counter-reset:t 2">
+      <li><div><b>از یک جواب بد نتیجه‌ی کلی نگیرید</b><br><span class="muted">دوباره بپرسید، دقیق‌تر بپرسید، و اگر کار واقعاً سخت است، مدل قوی‌تر یا تلاش بیشتر را امتحان کنید (درس ۲ و ۳).</span>
+        <div class="ask bad">گزارش فروش بنویس.</div>
+        <div class="ask good">گزارشی یک‌صفحه‌ای برای مدیرعامل بنویس: سه عدد کلیدی فروش این فصل، مقایسه با فصل قبل، و یک پیشنهاد.</div></div></li>
+      <li><div><b>فرض نکنید مدل گفتگوی قبلی را به یاد دارد</b><br><span class="muted">اطلاعات لازم را در همان گفتگو بدهید (درس ۱۱). بهتر از آن: خلاصه‌ی کار را در یک فایل نگه دارید و هر بار همان را بدهید (درس ۱۶).</span>
+        <div class="ask">ادامه‌ی کار دیروز: داریم برنامه‌ی آموزشی همکاران را می‌نویسیم. فصل ۱ تمام شده و خلاصه‌اش این است: … حالا فصل ۲ را شروع کن.</div></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz" data-nav="آزمونک">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۱ از ۴</div>
+    <div class="quiz">
+      <div class="q" data-a="2">
+        <b>وقتی Claude پاسخی می‌نویسد، در اصل چه کار می‌کند؟</b>
+        <div class="opts">
+          <button class="o" type="button">در اینترنت جستجو می‌کند و نتیجه را خلاصه می‌کند.</button>
+          <button class="o" type="button">جواب را از پایگاه داده‌ای از پاسخ‌های آماده برمی‌دارد.</button>
+          <button class="o" type="button">تکه‌ی بعدی متن را بر پایه‌ی احتمال پیش‌بینی می‌کند و تکرار می‌کند.</button>
+        </div>
+        <div class="fb">پاسخ تکه‌به‌تکه ساخته می‌شود. جستجو فقط وقتی رخ می‌دهد که محصول چنین ابزاری به مدل داده باشد.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz2">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۲ از ۴</div>
+    <div class="quiz">
+      <div class="q" data-a="1">
+        <b>دیروز نام پروژه‌تان را به مدل گفتید. امروز در گفتگوی تازه آن را نمی‌داند. چرا؟</b>
+        <div class="opts">
+          <button class="o" type="button">مدل دچار خطا شده و باید گزارش داد.</button>
+          <button class="o" type="button">مدل هنگام گفتگو آموزش نمی‌بیند؛ گفتگوی تازه از صفر شروع می‌شود.</button>
+          <button class="o" type="button">مدل اطلاعات را فقط یک روز نگه می‌دارد.</button>
+        </div>
+        <div class="fb">وزن‌های مدل ثابت‌اند. «حافظه» در محصولات یعنی یادداشت‌هایی که خود محصول نگه می‌دارد و به مدل می‌دهد.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz3">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۳ از ۴</div>
+    <div class="quiz">
+      <div class="q" data-a="1">
+        <b>کدام درخواست بیشترین احتمال توهم را دارد؟</b>
+        <div class="opts">
+          <button class="o" type="button">خلاصه کردن متنی که خودتان چسبانده‌اید.</button>
+          <button class="o" type="button">پرسیدن نام نویسنده و شماره‌ی صفحه‌ی یک مقاله‌ی کم‌شناخته.</button>
+          <button class="o" type="button">بازنویسی یک ایمیل با لحن رسمی‌تر.</button>
+        </div>
+        <div class="fb">منبع و جزئیات کم‌شناخته دقیقاً جایی است که متن «محتمل» و «درست» از هم جدا می‌شوند.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz4">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۴ از ۴</div>
+    <div class="quiz">
+      <div class="q" data-a="0">
+        <b>یک مدل در دو محصول مختلف (مثلاً claude.ai و چت‌بات پشتیبانی یک شرکت که با همان مدل ساخته شده) کاملاً متفاوت جواب می‌دهد. دلیل اصلی؟</b>
+        <div class="opts">
+          <button class="o" type="button">هر محصول دستورالعمل، ابزار و حافظه‌ی متفاوتی به مدل می‌دهد.</button>
+          <button class="o" type="button">مدل در هر محصول دوباره آموزش می‌بیند.</button>
+          <button class="o" type="button">این ممکن نیست؛ حتماً مدل‌ها فرق دارند.</button>
+        </div>
+        <div class="fb">محصول (هارنس) تعیین می‌کند چه چیزی جلوی مدل باشد و به چه ابزاری دسترسی داشته باشد.</div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:14px"><span class="score" id="score"></span></p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-words" data-nav="واژه‌نامه">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۱ از ۳</div>
+    <h2>سازوکار</h2>
+    <div class="gl">
+      <div><b>هوش مصنوعی مولد <i>Generative AI</i></b><p>هوش مصنوعی‌ای که متن، کد یا تصویر تازه می‌سازد.</p></div>
+      <div><b>مدل زبانی بزرگ <i>LLM</i></b><p>برنامه‌ای که تکه‌ی بعدی متن را پیش‌بینی می‌کند.</p></div>
+      <div><b>توکن <i>Token</i></b><p>تکه‌ای از متن؛ گاهی یک واژه، گاهی بخشی از آن.</p></div>
+      <div><b>دما <i>Temperature</i></b><p>میزان تصادفی بودن انتخاب تکه‌ی بعدی.</p></div>
+      <div><b>فکر کردن <i>Thinking</i></b><p>متن درونی که مدل پیش از جواب می‌سازد تا مسئله را گام‌به‌گام حل کند.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-words2">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۲ از ۳</div>
+    <h2>آموزش</h2>
+    <div class="gl">
+      <div><b>پیش‌آموزش <i>Pre-training</i></b><p>یادگیری پیش‌بینی با خواندن حجم عظیمی از متن.</p></div>
+      <div><b>پارامترها <i>Parameters</i></b><p>میلیاردها عدد درون مدل که در آموزش تنظیم می‌شوند.</p></div>
+      <div><b>مدل پایه <i>Base Model</i></b><p>حاصل پیش‌آموزش؛ متن را ادامه می‌دهد ولی هنوز دستیار نیست.</p></div>
+      <div><b>تنظیم رفتار <i>Post-training</i></b><p>آموزشی که مدل را دستیاری مفید و ایمن می‌کند.</p></div>
+      <div><b>استنتاج <i>Inference</i></b><p>استفاده از مدل آموزش‌دیده برای تولید پاسخ.</p></div>
+      <div><b>تاریخ قطع دانش <i>Knowledge Cutoff</i></b><p>زمانی که داده‌های آموزشی مدل در آن متوقف شده.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-words3">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۳ از ۳</div>
+    <h2>ضعف‌ها و محصول</h2>
+    <div class="gl">
+      <div><b>توهم <i>Hallucination</i></b><p>متنی روان و باورپذیر که نادرست است.</p></div>
+      <div><b>چاپلوسی <i>Sycophancy</i></b><p>تمایل مدل به تأیید نظر کاربر، حتی وقتی درست نیست.</p></div>
+      <div><b>اجرای کد <i>Code Execution</i></b><p>مدل برنامه می‌نویسد و محصول آن را اجرا می‌کند؛ برای حساب دقیق.</p></div>
+      <div><b>دستورالعمل سیستم <i>System Prompt</i></b><p>متنی که محصول پیش از پیام شما به مدل می‌دهد.</p></div>
+      <div><b>هارنس <i>Harness</i></b><p>بخشی از محصول که دور مدل ساخته شده و به آن دستورالعمل، ابزار و حافظه می‌دهد.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-more" data-nav="مطالعه‌ی بیشتر">
+  <div class="wrap">
+    <div class="kick">برای مطالعه‌ی بیشتر</div>
+    <h2>اگر خواستید عمیق‌تر شوید</h2>
+    <ul class="more">
+      <li><a href="https://www.3blue1brown.com/lessons/mini-llm" target="_blank" rel="noopener"><b dir="auto">Large Language Models explained briefly</b><span class="tags"><span class="pill">همه</span><span class="pill">ویدیو · انگلیسی</span></span><small>ویدیوی کوتاه و تصویری درباره‌ی پیش‌بینی واژه‌ی بعدی، پیش‌آموزش و تنظیم رفتار؛ بدون ریاضی.</small></a></li>
+      <li><a href="https://www.anthropic.com/research/tracing-thoughts-language-model" target="_blank" rel="noopener"><b dir="auto">Tracing the thoughts of a large language model</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>پژوهش Anthropic: درون Claude هنگام برنامه‌ریزی قافیه، حساب ذهنی و توهم چه می‌گذرد.</small></a></li>
+      <li><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener"><b dir="auto">Reduce hallucinations</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: راه‌های کم کردن توهم، مثل اجازه‌ی «نمی‌دانم» و جواب از روی نقل‌قول.</small></a></li>
+      <li><a href="https://www.anthropic.com/research/towards-understanding-sycophancy-in-language-models" target="_blank" rel="noopener"><b dir="auto">Towards understanding sycophancy in language models</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>خلاصه‌ی پژوهشی درباره‌ی چاپلوسی مدل‌ها و ریشه‌اش در آموزش با ترجیح انسان.</small></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide alt" id="s-next" data-nav="پایان درس">
+  <div class="wrap">
+    <div class="kick">پایان درس ۱</div>
+    <h2>خلاصه در یک جمله</h2>
+    <div class="key">مدل متن را تکه‌به‌تکه و بر پایه‌ی احتمال می‌سازد؛ برای همین روان است ولی همیشه درست نیست، و جز آنچه جلویش گذاشته شده چیزی از شما به یاد ندارد.</div>
+    <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn y" id="doneBtn" type="button">این درس را خواندم</button>
+      <a class="btn" href="../index.html#toc">بازگشت به فهرست</a>
+    </div>
+    <div class="pn" id="pn"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">درس ۱ از خودآموز کاربردی هوش مصنوعی. برای ارائه در جلسه، دکمه‌ی «حالت ارائه» را در بالای صفحه بزنید.</div></footer>
+
+<div class="pbar" role="toolbar" aria-label="کنترل ارائه">
+  <button class="btn" id="pprev" type="button">قبلی</button>
+  <span class="cnt" id="pcnt"></span>
+  <div class="track"><i id="ptrack"></i></div>
+  <button class="btn" id="pfs" type="button">تمام‌صفحه</button>
+  <button class="btn" id="pexit" type="button">خروج</button>
+  <button class="btn main" id="pnext" type="button">بعدی</button>
+</div>
+
+<script src="../assets/site.js"></script>
+<script>
+{
+  // Next-token demo. Scores are illustrative, not from a real model.
+  const fa = window.COURSE.fa;
+  const PROMPT = "جلسه‌ی هفتگی تیم فردا ساعت";
+  const NUM = ["۹", "۱۰", "هشت", "یازده"];
+  const G = {
+    start: [["۹", 3], ["۱۰", 2.7], ["هشت", 1.6], ["یازده", 1.3], ["چند", .8]],
+    num: [["صبح", 3], ["برگزار", 1.9], ["در", 1.2], ["شروع", 1]],
+    "چند": [["است", 3], ["برگزار", 1.4], ["شروع", 1.1]],
+    "صبح": [["برگزار", 3], ["در", 2], ["شروع", 1.6], ["آنلاین", 1]],
+    "برگزار": [["می‌شود", 3.5], ["خواهد", 2.2], ["نمی‌شود", .8]],
+    "در": [["اتاق", 2.8], ["سالن", 2], ["دفتر", 1.5]],
+    "شروع": [["می‌شود", 3.2], ["خواهد", 1.6]],
+    "آنلاین": [["برگزار", 3], ["است", 1.5]],
+    "اتاق": [["جلسات", 2.6], ["اصلی", 2], ["مدیریت", 1]],
+    "سالن": [["اصلی", 2.6], ["کنفرانس", 2.2]],
+    "دفتر": [["مدیریت", 2.4], ["مرکزی", 2.2]],
+    "جلسات": [["برگزار", 3]],
+    "اصلی": [["برگزار", 3]],
+    "مدیریت": [["برگزار", 3]],
+    "کنفرانس": [["برگزار", 3]],
+    "مرکزی": [["برگزار", 3]],
+    "خواهد": [["شد", 4]],
+    "است": [["؟", 2.2], [".", 2]],
+    end: [[".", 5]]
+  };
+  const STOP = [".", "؟"];
+  const after = t => t == null ? G.start : NUM.includes(t) ? G.num : (G[t] || G.end);
+  const dist = (c, T) => {
+    const e = c.map(([w, s]) => [w, Math.exp(s / T)]);
+    const z = e.reduce((a, [, v]) => a + v, 0);
+    return e.map(([w, v]) => [w, v / z]).sort((a, b) => b[1] - a[1]);
+  };
+  const draw = d => { let r = Math.random(), k = 0; for (; k < d.length - 1; k++) { r -= d[k][1]; if (r <= 0) break; } return d[k][0]; };
+  const join = toks => toks.reduce((s, t) => STOP.includes(t) ? s + t : s + " " + t, "");
+
+  const $ = id => document.getElementById(id);
+  const out = $("out"), cands = $("cands"), cap = $("cap"), temp = $("temp"), tv = $("tv");
+  let toks = [], lastPick = null;
+  const T = () => +temp.value;
+  const done = () => STOP.includes(toks[toks.length - 1]);
+
+  const paint = () => {
+    const words = toks.map((t, k) => {
+      const sep = STOP.includes(t) ? "" : " ";
+      return sep + `<span class="tk${k === toks.length - 1 ? "" : " old"}">${t}</span>`;
+    }).join("");
+    out.innerHTML = `<span class="pr">${PROMPT}</span>${words}${done() ? "" : '<span class="cur" aria-hidden="true"></span>'}`;
+    if (done()) {
+      cap.textContent = "جمله تمام شد. «از نو» را بزنید، یا دما را عوض کنید و دوباره بسازید.";
+      cands.innerHTML = "";
+    } else {
+      const d = dist(after(toks[toks.length - 1]), T());
+      cap.textContent = "مدل برای تکه‌ی بعدی این احتمال‌ها را می‌بیند:";
+      cands.innerHTML = d.map(([w, p]) => `<div class="cand"><span class="w">${w}</span><span class="b"><i style="width:${(p * 100).toFixed(1)}%"></i></span><span class="v">${fa(Math.round(p * 100))}٪</span></div>`).join("");
+    }
+    $("bNext").disabled = $("bAll").disabled = done();
+  };
+  const step = () => { if (done()) return; const t = draw(dist(after(toks[toks.length - 1]), T())); toks.push(t); paint(); };
+  $("bNext").addEventListener("click", step);
+  $("bAll").addEventListener("click", () => { let n = 0; while (!done() && n++ < 20) toks.push(draw(dist(after(toks[toks.length - 1]), T()))); paint(); });
+  $("bReset").addEventListener("click", () => { toks = []; paint(); });
+  const tlabel = () => fa(T().toFixed(1)).replace(".", "٫");
+  temp.addEventListener("input", () => { tv.textContent = tlabel(); paint(); });
+
+  const sentence = () => { const s = []; let n = 0; while (!(s.length && STOP.includes(s[s.length - 1])) && n++ < 20) s.push(draw(dist(after(s[s.length - 1]), T()))); return PROMPT + join(s); };
+  $("bFive").addEventListener("click", () => { $("five").innerHTML = Array.from({ length: 5 }, () => `<li>${sentence()}</li>`).join(""); });
+
+  paint();
+}
+</script>
+</body>
+</html>

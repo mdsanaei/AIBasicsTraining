@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خودآموز کاربردی هوش مصنوعی</title>
+<meta name="claude:search" content="A Persian self-study course on AI fundamentals for colleagues: 31 lessons in 8 chapters, from what a language model does to tokens, context windows, working with documents instead of endless chats, harnesses, skills, hooks, MCP, agents, loops and data security. The home page shows a ring diagram of the course layers and a full table of contents with lesson status and reading progress. Also works as a presentation deck, lesson by lesson.">
+<link rel="preload" href="assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/look.js"></script>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(32px,5vw,64px)}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);color:var(--slate);max-width:56ch}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.kfig{display:inline-flex;gap:28px;align-items:flex-end;background:var(--yellow);color:var(--on-yellow);padding:18px 24px;border-radius:16px;margin-top:28px;flex-wrap:wrap}
+.kfig b{display:block;font-size:clamp(34px,4vw,46px);line-height:1;font-weight:800}
+.kfig span{font-size:14px;font-weight:600}
+.rings{width:100%;height:auto;display:block}
+.rings text{font-family:var(--f);fill:var(--ink)}
+.rings .lbl{font-size:16.5px;font-weight:800}
+.rings .sub{font-size:13px;fill:var(--slate)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.how > div{background:var(--bg);border-radius:18px;padding:24px;border:1px solid var(--line)}
+.how h3{display:flex;gap:10px;align-items:center}
+.how ul{margin:0;padding-inline-start:20px}
+kbd{font-family:ui-monospace,Consolas,monospace;font-size:13px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;background:var(--panel)}
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+.bar{flex:1;min-width:160px;height:10px;background:var(--panel2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yellow);border-radius:99px}
+.ch{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding-block:28px;border-top:1px solid var(--line)}
+.ch:first-of-type{border-top:0}
+.ch .no{font-size:14px;font-weight:700;color:var(--slate)}
+.ch h2{font-size:clamp(22px,2.6vw,28px);margin:.15em 0 .35em}
+.ch p{color:var(--slate);font-size:15px;margin:0}
+.ls{display:grid;gap:10px}
+.l{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--panel);text-decoration:none;border:1px solid transparent}
+.l .n{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:var(--bg);font-size:17px}
+.l b{display:block;font-size:16.5px}
+.l small{display:block;color:var(--slate);font-size:14px;line-height:1.6}
+.l.ready{background:var(--bg);border-color:var(--line)}
+.l.ready:hover{border-color:var(--ink)}
+.l.ready .n{background:var(--yellow);color:var(--on-yellow)}
+.l.done .n{background:var(--ok);color:var(--bg)}
+.l.soon{opacity:.78}
+.l .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.l{grid-template-columns:44px minmax(0,1fr)}.l .tags{grid-column:2;justify-content:flex-start}.l .n{width:40px;height:40px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i>ه</i>خودآموز کاربردی هوش مصنوعی</a>
+    <span class="sp"></span>
+    <a class="btn" href="#toc">فهرست درس‌ها</a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <span class="pill">برای همه‌ی همکاران، فنی و غیرفنی</span>
+      <h1 style="margin-top:14px">از «یک چت ساده» تا ایجنتی که خودش کار را پیش می‌برد</h1>
+      <p class="lead">این خودآموز توضیح می‌دهد پشت صفحه‌ی گفتگو با هوش مصنوعی واقعاً چه می‌گذرد، و همین فهم را به عادت‌های درست تبدیل می‌کند: کدام ابزار، کدام مدل، چه میزان تلاش، کی سشن تازه، و چه چیزی را هرگز نچسبانیم. تمرکز روی Claude است، ولی مفاهیم برای ابزارهای دیگر هم صادق‌اند.</p>
+      <div class="acts">
+        <a class="btn main" id="startBtn" href="lessons/01-what-is-llm.html">شروع از درس ۱</a>
+        <a class="btn" href="#how">چطور از این دوره استفاده کنم؟</a>
+      </div>
+      <div class="kfig" aria-label="اندازه‌ی دوره">
+        <div><b>۳۱</b><span>درس کوتاه</span></div>
+        <div><b>۸</b><span>فصل مفهومی</span></div>
+        <div><b>۱۵</b><span>دقیقه برای هر درس، حدوداً</span></div>
+      </div>
+    </div>
+
+    <figure style="margin:0">
+      <svg class="rings" viewBox="0 0 520 520" role="img" aria-labelledby="ringsT">
+        <title id="ringsT">لایه‌های دوره: مدل در مرکز، و زمینه و مستندات، هارنس، افزونه‌ها، ایجنت‌ها و امنیت در حلقه‌های بیرونی</title>
+        <circle cx="260" cy="260" r="250" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 8"/>
+        <circle cx="260" cy="260" r="205" fill="var(--panel)"/>
+        <circle cx="260" cy="260" r="155" fill="var(--panel2)"/>
+        <circle cx="260" cy="260" r="105" fill="var(--bg)" stroke="var(--line)"/>
+        <circle cx="260" cy="260" r="58" fill="var(--yellow)"/>
+        <text x="260" y="255" text-anchor="middle" class="lbl" style="fill:var(--on-yellow);font-size:19px">مدل</text>
+        <text x="260" y="278" text-anchor="middle" class="sub" style="fill:var(--on-yellow)">فصل ۱</text>
+        <text x="260" y="178" text-anchor="middle" class="lbl">زمینه و مستندات</text>
+        <text x="260" y="195" text-anchor="middle" class="sub">فصل ۲، ۴ و ۵</text>
+        <text x="260" y="127" text-anchor="middle" class="lbl">هارنس و افزونه‌ها</text>
+        <text x="260" y="144" text-anchor="middle" class="sub">فصل ۳ و ۶</text>
+        <text x="260" y="77" text-anchor="middle" class="lbl">ایجنت‌ها و حلقه‌ها</text>
+        <text x="260" y="94" text-anchor="middle" class="sub">فصل ۷</text>
+        <text x="260" y="32" text-anchor="middle" class="lbl">داده، امنیت و مسئولیت</text>
+        <text x="260" y="48" text-anchor="middle" class="sub">فصل ۸ · دور همه‌چیز</text>
+      </svg>
+      <figcaption class="small muted" style="text-align:center">هر فصل یک لایه به دور لایه‌ی قبلی اضافه می‌کند.</figcaption>
+    </figure>
+  </section>
+
+  <section class="band alt" id="how">
+    <div class="wrap">
+      <h2>دو راه برای استفاده از هر درس</h2>
+      <div class="how">
+        <div>
+          <h3><span class="pill y">خواندن</span> خودآموز، با سرعت خودتان</h3>
+          <ul>
+            <li>هر درس حدود ۱۵ دقیقه است و با یک نمایش زنده شروع می‌شود.</li>
+            <li>در پایان هر درس یک آزمونک کوتاه و فهرست «از فردا این کار را بکنید» هست.</li>
+            <li>درس‌هایی که تمام کرده‌اید در همین مرورگر علامت می‌خورند.</li>
+          </ul>
+        </div>
+        <div>
+          <h3><span class="pill y">ارائه</span> اسلاید به اسلاید، در جلسه</h3>
+          <ul>
+            <li>در هر درس دکمه‌ی «حالت ارائه» را بزنید؛ هر بخش یک اسلاید تمام‌صفحه می‌شود.</li>
+            <li>جابه‌جایی با <kbd>←</kbd> و <kbd>→</kbd> یا <kbd>Space</kbd>؛ خروج با <kbd>Esc</kbd>؛ تمام‌صفحه با <kbd>F</kbd>.</li>
+            <li>بخش‌های درس در منوی کناری است؛ با کلید <kbd>M</kbd> باز و بسته می‌شود. بعد از آخرین اسلاید، درس بعدی باز می‌شود.</li>
+            <li>نمایش‌های زنده در حالت ارائه هم کار می‌کنند.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="toc">
+    <div class="wrap">
+      <h2>فهرست درس‌ها</h2>
+      <div class="prog">
+        <div class="bar" aria-hidden="true"><i id="progBar" style="width:0%"></i></div>
+        <span class="small muted" id="progTxt"></span>
+      </div>
+      <div id="chapters"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">درس‌های تازه به‌تدریج اضافه می‌شوند. نام مدل‌ها، دستورها و قیمت‌ها با نسخه‌ی فعلی ابزارها نوشته شده‌اند و ممکن است تغییر کنند.</div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+{
+  const C = window.COURSE, fa = C.fa;
+  const ready = C.all.filter(l => l.file);
+  const done = ready.filter(l => C.isDone(l.id)).length;
+  document.getElementById("progBar").style.width = (done / C.all.length * 100) + "%";
+  document.getElementById("progTxt").textContent =
+    `${fa(ready.length)} درس از ${fa(C.all.length)} آماده است؛ ${fa(done)} درس را خوانده‌اید`;
+
+  const next = ready.find(l => !C.isDone(l.id));
+  const sb = document.getElementById("startBtn");
+  if (done && next) { sb.href = next.file; sb.textContent = "ادامه از درس " + fa(+next.id); }
+
+  const row = l => {
+    const isDone = l.file && C.isDone(l.id);
+    const cls = l.file ? (isDone ? "ready done" : "ready") : "soon";
+    const status = l.file ? (isDone ? '<span class="pill ok">خوانده‌شده</span>' : '<span class="pill y">آماده</span>')
+                          : '<span class="pill">به‌زودی</span>';
+    const inner = `<span class="n">${isDone ? "✓" : fa(+l.id)}</span>
+      <span><b>${l.t}</b><small>${l.d}</small></span>
+      <span class="tags"><span class="pill">${l.a}</span>${status}</span>`;
+    return l.file ? `<a class="l ${cls}" href="${l.file}">${inner}</a>` : `<div class="l ${cls}">${inner}</div>`;
+  };
+  document.getElementById("chapters").innerHTML = C.chapters.map((c, i) => `
+    <section class="ch" id="ch${i + 1}">
+      <div><div class="no">فصل ${fa(i + 1)} — ${fa(c.lessons.length)} درس</div><h2>${c.t}</h2><p>${c.d}</p></div>
+      <div class="ls">${c.lessons.map(row).join("")}</div>
+    </section>`).join("");
+}
+</script>
+</body>
+</html>

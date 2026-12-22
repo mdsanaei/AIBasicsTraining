@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درس ۵: پنجره‌ی زمینه</title>
+<meta name="claude:search" content="Lesson 5 of a Persian AI fundamentals course: the context window, the model's desk. Defines everything the model sees in one turn (system prompt, tool definitions, project instructions and memory, conversation history, attachments and tool results, the answer being written). A guess-first game asks what is and is not on the desk. Explains how big one million tokens is in Persian and English pages, window sizes in Claude, ChatGPT and Gemini (December 2026), that the model is stateless and the whole conversation is re-read every turn (with a simulator), what silently fills the window (a measured 70,000 tokens before the first word in a desktop Claude Code session with connectors), why a fuller window means lower accuracy, warning signs, automatic summarizing, and putting everything in the context versus retrieval (RAG). Ends with habits, a quiz and a glossary.">
+<link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/look.js"></script>
+<style>
+.desk{display:grid;gap:6px;margin-top:16px;max-width:820px}
+.desk > div{display:grid;grid-template-columns:minmax(0,34px) minmax(0,1fr);gap:12px;align-items:start;padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.desk > div > i{font-style:normal;font-weight:700;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--panel2)}
+.desk > div.y > i{background:var(--yellow);color:var(--on-yellow)}
+.desk b{display:block}
+.desk small{display:block;color:var(--slate);font-size:14px;text-align:justify}
+
+.ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
+.yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
+.yn button,.gopts button{border-radius:12px;padding:12px 10px;background:var(--panel);border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;color:inherit;line-height:1.5}
+.yn button:disabled,.gopts button:disabled{cursor:default}
+.yn .best,.gopts .best{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:var(--ok)}
+.yn .miss,.gopts .miss{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border-color:var(--bad)}
+.gopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:600px){.gopts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.why{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel);font-size:15px;line-height:1.8}
+.why b{display:block}
+.pnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+.turns{display:grid;gap:6px;margin-top:14px}
+.turns > div{display:grid;grid-template-columns:minmax(0,74px) minmax(0,1fr) minmax(0,86px);gap:10px;align-items:center;font-size:14px}
+.turns span{height:16px;border-radius:6px;background:var(--panel);border:1px solid var(--line);overflow:hidden;display:flex}
+.turns span i{display:block;height:100%}
+.turns span i.o{background:var(--ink);opacity:.45}
+.turns span i.n{background:var(--yellow)}
+.turns em{font-style:normal;font-weight:700;text-align:end}
+.simm{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14.5px;color:var(--slate)}
+.simm b{color:var(--ink)}
+.lgd{display:flex;gap:16px;font-size:13px;color:var(--slate);margin-top:8px;flex-wrap:wrap}
+.lgd span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;background:var(--ink);opacity:.45}
+.lgd span.n::before{background:var(--yellow);opacity:1}
+
+.big{font-size:44px;font-weight:800;line-height:1.1;margin:10px 0 4px}
+.cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.cmp th{font-size:13px;color:var(--slate)}
+</style>
+</head>
+<body data-lesson="05">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i>ه</i>خودآموز کاربردی هوش مصنوعی</a>
+    <span class="sp"></span>
+    <button class="btn" data-present type="button">حالت ارائه</button>
+  </div>
+  <div class="wrap"><nav class="secnav" id="secnav" aria-label="بخش‌های درس"></nav></div>
+</header>
+
+<main>
+<section class="slide" id="s-intro" data-nav="شروع">
+  <div class="wrap two wide">
+    <div>
+      <div class="crumb"><a href="../index.html#ch2">فصل ۲: توکن و زمینه</a><span>·</span><span>درس ۵ از ۳۱</span></div>
+      <h1 style="margin-top:12px">میز کار مدل چقدر جا دارد، و چه چیزی رویش است؟</h1>
+      <p class="lead">مدل فقط چیزی را می‌بیند که در همان لحظه روی «میز کارش» باشد. به این میز «پنجره‌ی زمینه» <span class="en">context window</span> می‌گویند. این درس می‌گوید رویش چیست، چقدر جا دارد و چرا میز شلوغ کیفیت کار را پایین می‌آورد.</p>
+      <div class="meta"><span class="pill">حدود ۱۵ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز: درس ۱ و ۴</span></div>
+    </div>
+    <div class="key">پاسخ کوتاه این درس: مدل حافظه ندارد؛ در هر پیام، کل گفتگو و هرچه به آن پیوست شده از نو خوانده می‌شود. میز بزرگ است، ولی هرچه پرتر شود، کار کندتر، گران‌تر و کم‌دقت‌تر می‌شود. پس فقط چیزی را روی میز بگذارید که برای همین کار لازم است.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-goals">
+  <div class="wrap">
+    <div class="kick">در این درس</div>
+    <h2>پنج چیزی که یاد می‌گیرید</h2>
+    <ul class="goals">
+      <li>پنجره‌ی زمینه دقیقاً چیست و چه چیزهایی رویش است</li>
+      <li>یک میلیون توکن چقدر متن است، و اندازه‌ی میز در Claude، ChatGPT و Gemini</li>
+      <li>چرا در هر پیام کل گفتگو دوباره خوانده می‌شود</li>
+      <li>چه چیزهایی بی‌صدا میز را پر می‌کنند، و چرا میز پر دقت را کم می‌کند</li>
+      <li>دو راه دادن دانش به مدل: همه روی میز، یا فقط تکه‌ی لازم</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="s-def" data-nav="میز کار">
+  <div class="wrap">
+    <div class="kick">تعریف</div>
+    <h2>پنجره‌ی زمینه یعنی هرچه مدل در یک نوبت می‌بیند</h2>
+    <p class="lead">وقتی پیامی می‌فرستید، برنامه یک بسته‌ی متن می‌سازد و برای مدل می‌فرستد. مدل فقط همین بسته را می‌بیند؛ نه گفتگوهای دیگرتان را، نه فایل‌هایی که نفرستاده‌اید، نه چیزی که دیروز گفته‌اید، مگر اینکه برنامه دوباره آن را در بسته گذاشته باشد.</p>
+    <p>اندازه‌ی این بسته با توکن سنجیده می‌شود (درس ۴) و سقف دارد. استعاره‌ی دوره: مدل مشاوری باهوش ولی کاملاً فراموشکار است که فقط کاغذهای روی میزش را می‌بیند. پنجره‌ی زمینه همان <b>میز کار</b> است.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-onit" data-nav="روی میز چیست؟">
+  <div class="wrap">
+    <div class="kick">لایه‌های میز</div>
+    <h2>روی میز چه چیزهایی هست؟</h2>
+    <div class="desk">
+      <div><i>۱</i><div><b>دستورالعمل سیستم <span class="en">system prompt</span></b><small>متنی که سازنده‌ی برنامه پیش از پیام شما می‌گذارد: مدل کیست، چه لحنی دارد، تاریخ امروز چیست.</small></div></div>
+      <div><i>۲</i><div><b>تعریف ابزارها</b><small>شرح هر ابزاری که مدل اجازه دارد به کار ببرد: جستجوی وب، اجرای کد، اتصال‌دهنده‌ها.</small></div></div>
+      <div><i>۳</i><div><b>دستورالعمل پروژه و حافظه</b><small>متن‌هایی که شما یا برنامه برای همیشه نگه داشته‌اید و در شروع هر گفتگو روی میز گذاشته می‌شوند (درس ۱۱).</small></div></div>
+      <div class="y"><i>۴</i><div><b>تاریخچه‌ی همین گفتگو</b><small>همه‌ی پیام‌ها و جواب‌های قبلی، از اول.</small></div></div>
+      <div class="y"><i>۵</i><div><b>پیوست‌ها و نتیجه‌ی ابزارها</b><small>فایل‌ها، تصویرها، صفحه‌های وبی که خوانده شد، خروجی کدی که اجرا شد.</small></div></div>
+      <div><i>۶</i><div><b>جوابی که مدل دارد می‌نویسد</b><small>جواب هم روی همان میز نوشته می‌شود و جا می‌گیرد.</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-game" data-nav="بازی: روی میز هست؟">
+  <div class="wrap">
+    <div class="kick">اول حدس بزنید</div>
+    <h2>این روی میز مدل هست یا نیست؟</h2>
+    <div class="demo" style="max-width:820px" aria-label="بازی روی میز هست یا نه">
+      <div class="dh"><b id="gNo"></b><span class="small muted" id="gScore"></span></div>
+      <div class="ptask" id="gTask"></div>
+      <div class="yn" id="gBtns"></div>
+      <div class="why" id="gWhy" aria-live="polite" hidden></div>
+      <div class="pnav"><button class="btn" type="button" id="gPrev">قبلی</button><button class="btn y" type="button" id="gNext">بعدی</button></div>
+    </div>
+    <p class="small muted" style="margin-top:10px">فرض: در claude.ai هستید، داخل یک گفتگوی معمولی که سه روز است ادامه دارد.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-size" data-nav="یک میلیون توکن">
+  <div class="wrap">
+    <div class="kick">اندازه‌ی میز</div>
+    <h2>یک میلیون توکن چقدر متن است؟</h2>
+    <p class="lead">مدل‌های تازه‌ی Claude میزی تا یک میلیون توکن دارند. با نرخ‌هایی که در درس ۴ اندازه گرفتیم:</p>
+    <div class="two" style="max-width:820px">
+      <div class="card"><h3>به فارسی</h3><div class="big">حدود ۸۰۰ صفحه</div><p class="small muted">هر واژه‌ی فارسی حدود ۴ توکن؛ صفحه‌ای ۳۰۰ واژه‌ای حدود ۱۲۰۰ توکن.</p></div>
+      <div class="card"><h3>به انگلیسی</h3><div class="big">حدود ۲۰۰۰ صفحه</div><p class="small muted">هر واژه‌ی انگلیسی حدود ۱٫۶ توکن؛ صفحه‌ای ۳۰۰ واژه‌ای حدود ۵۰۰ توکن.</p></div>
+    </div>
+    <p class="small muted" style="margin-top:12px">تخمین است: جدول، کد و رقم فارسی توکن بیشتری می‌خورند. و فراموش نکنید که لایه‌های ۱ تا ۳ و جواب هم از همین جا سهم می‌برند.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-size2">
+  <div class="wrap">
+    <div class="kick">اندازه‌ی میز در ابزارها</div>
+    <h2>میز هر ابزار اندازه‌ی خودش را دارد</h2>
+    <table class="cmp">
+      <thead><tr><th>ابزار</th><th>اندازه‌ی پنجره</th></tr></thead>
+      <tbody>
+        <tr><td>گفتگو در Claude، اشتراک پولی</td><td>یک میلیون برای مدل‌های تازه (Fable، Opus، Sonnet و Haiku نسل ۵)؛ برای برخی مدل‌های قدیمی‌تر ۵۰۰ یا ۲۰۰ هزار.</td></tr>
+        <tr><td>Claude Code و API</td><td>یک میلیون برای مدل‌های تازه.</td></tr>
+        <tr><td>ChatGPT</td><td>به اشتراک و حالت بستگی دارد. در حالت Thinking، از اسفند ۱۴۰۴، کل پنجره ۲۵۶ هزار توکن است که حداکثر ۱۲۸ هزارش برای ورودی است؛ در حالت سریع کمتر.</td></tr>
+        <tr><td>اپ Gemini</td><td>بی‌اشتراک ۳۲ هزار، Google AI Plus ۱۲۸ هزار، Google AI Pro و Ultra یک میلیون.</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin-top:12px">از صفحه‌های پشتیبانی Anthropic و Google و یادداشت‌های انتشار OpenAI، آذر ۱۴۰۵. این عددها زیاد عوض می‌شوند.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-state" data-nav="هر بار از نو">
+  <div class="wrap">
+    <div class="kick">بی‌حافظگی</div>
+    <h2>در هر پیام، کل گفتگو دوباره خوانده می‌شود</h2>
+    <p class="lead">مدل بین دو پیام چیزی را نگه نمی‌دارد. وقتی پیام دهم را می‌فرستید، برنامه نُه پیام قبلی و نُه جواب قبلی را هم دوباره روی میز می‌گذارد و مدل همه را از اول می‌خواند.</p>
+    <p>برای همین گفتگوی طولانی، پیام‌به‌پیام کندتر و پرمصرف‌تر می‌شود؛ حتی اگر پیام تازه‌تان یک خط باشد. اپ‌ها برای اینکه این بازخوانی ارزان‌تر شود، بخش تکراری را موقتاً نگه می‌دارند <span class="en">prompt caching</span>؛ ولی این صرفه‌جویی بعد از مدتی مکث از بین می‌رود (درس ۱۴).</p>
+  </div>
+</section>
+
+<section class="slide" id="s-sim" data-nav="شبیه‌سازی: گفتگوی بلند">
+  <div class="wrap">
+    <div class="kick">شبیه‌سازی کنید</div>
+    <h2>پیام دهم، مدل چقدر می‌خواند؟</h2>
+    <div class="demo" style="max-width:860px" aria-label="شبیه‌سازی رشد گفتگو">
+      <div class="dh"><b id="sHead">هر پیام شما ۵۰۰ توکن، هر جواب ۱۵۰۰ توکن. اول حدس بزنید:</b><span class="small muted">نمونه‌ی ساختگی برای آموزش</span></div>
+      <div class="gopts" id="sOpts">
+        <button type="button" data-g="0">۵۰۰ توکن، فقط پیام تازه</button>
+        <button type="button" data-g="1">حدود ۲ هزار</button>
+        <button type="button" data-g="2">حدود ۱۸ هزار</button>
+        <button type="button" data-g="3">حدود ۲۰۰ هزار</button>
+      </div>
+      <div class="why" id="sWhy" aria-live="polite" hidden></div>
+      <div id="sBody" hidden>
+        <div class="turns" id="turns"></div>
+        <div class="lgd"><span>خوانده‌شده از قبل</span><span class="n">پیام تازه</span></div>
+        <div class="simm" id="simm"></div>
+        <div class="pnav"><button class="btn y" type="button" id="sMore">پیام بعدی</button><button class="btn" type="button" id="sReset">از اول</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-silent" data-nav="چه چیزی میز را پر می‌کند؟">
+  <div class="wrap">
+    <div class="kick">پرکننده‌های بی‌صدا</div>
+    <h2>چیزهایی که میز را پر می‌کنند و نمی‌بینیدشان</h2>
+    <ul class="goals">
+      <li><span><b>پیوست‌ها:</b> یک PDF سی‌صفحه‌ای فارسی می‌تواند ده‌ها هزار توکن باشد؛ تصویر و PDF اسکن‌شده هم توکن می‌خورند.</span></li>
+      <li><span><b>نتیجه‌ی ابزارها:</b> هر صفحه‌ی وبی که مدل جستجو و خوانده، همه‌ی متنش روی میز می‌ماند.</span></li>
+      <li><span><b>تعریف ابزارها و اتصال‌دهنده‌ها:</b> هر اتصال‌دهنده‌ی روشن، شرح ابزارهایش را روی میز می‌گذارد، حتی اگر به کار نرود (درس ۲۱).</span></li>
+      <li><span><b>تلاش‌های شکست‌خورده:</b> سه نسخه‌ی غلط یک متن یا کد، همه روی میز می‌مانند و مدل را گیج می‌کنند.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="s-measured">
+  <div class="wrap">
+    <div class="kick">یک عدد واقعی</div>
+    <h2>۷۰ هزار توکن، پیش از اولین واژه‌ی شما</h2>
+    <p class="lead">در اپ دسکتاپ Claude، تب Code، با چند اتصال‌دهنده و مهارت روشن، یک گفتگوی تازه را با یک جمله‌ی کوتاه شروع کردیم. مدل در همان پیام اول حدود <b>۷۰ هزار توکن</b> خواند: دستورالعمل‌ها، تعریف ابزارها و اتصال‌دهنده‌ها. جمله‌ی ما فقط چند ده توکن بود.</p>
+    <p>یعنی حدود ۷٪ میز یک‌میلیونی، پیش از شروع کار پر بود. این عدد برای محیط ما است؛ در گفتگوی ساده‌ی claude.ai معمولاً کمتر است. درس: اتصال‌دهنده‌ای را که لازم ندارید خاموش کنید. در Claude Code دستور <code dir="ltr">/context</code> همین تقسیم را برای خودتان نشان می‌دهد.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-rot" data-nav="میز پر، دقت کمتر">
+  <div class="wrap">
+    <div class="kick">بزرگ بودن کافی نیست</div>
+    <h2>هرچه میز پرتر، دقت کمتر</h2>
+    <p class="lead">جا داشتن با خوب دیدن فرق دارد. وقتی میز پر از کاغذ است، مدل به هر کاغذ توجه کمتری می‌کند. Anthropic در یادداشت مهندسی‌اش این را «فرسایش زمینه» <span class="en">context rot</span> می‌نامد: با بیشتر شدن توکن‌ها، دقت مدل در یادآوری و به‌کارگیری تکه‌های قبلی پایین می‌آید.</p>
+    <p>نتیجه‌ی عملی: سند صدصفحه‌ای را برای سؤالی درباره‌ی یک بند ندهید؛ و گفتگویی را که مدتی است درباره‌ی موضوع دیگری است، برای کار تازه ادامه ندهید.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-signs" data-nav="نشانه‌ها">
+  <div class="wrap">
+    <div class="kick">کی میز زیادی پر است؟</div>
+    <h2>پنج نشانه‌ی میز شلوغ</h2>
+    <ol class="todo">
+      <li><div><b>دستوری را که اول گفتید رعایت نمی‌کند</b><br><span class="muted">مثلاً لحن یا قالبی که در پیام اول خواسته بودید، کم‌کم کنار رفته است.</span></div></li>
+      <li><div><b>نسخه‌ها را قاطی می‌کند</b><br><span class="muted">از متن قدیمی‌ای که بعداً اصلاح شد، نقل می‌کند.</span></div></li>
+      <li><div><b>راه غلط قبلی را تکرار می‌کند</b></div></li>
+      <li><div><b>جواب‌ها کندتر شده‌اند</b></div></li>
+      <li><div><b>برنامه می‌گوید گفتگو طولانی شده یا پیام‌های قبلی را خلاصه کرده است</b></div></li>
+    </ol>
+    <div class="note"><b>درمان</b>دو نشانه یا بیشتر: خلاصه‌ی کار را بگیرید و گفتگوی تازه شروع کنید (درس ۱۱ و ۱۶).</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-full" data-nav="وقتی پر می‌شود">
+  <div class="wrap">
+    <div class="kick">وقتی میز پر می‌شود</div>
+    <h2>هر ابزار کار متفاوتی می‌کند</h2>
+    <div class="mapr">
+      <div><b>گفتگو در Claude، اشتراک پولی</b><small>اگر اجرای کد روشن باشد، Claude نزدیک سقف، پیام‌های قدیمی‌تر را خودکار خلاصه می‌کند تا گفتگو ادامه پیدا کند. متن کامل گفتگو برای شما می‌ماند، ولی مدل از آن بخش فقط خلاصه را می‌بیند؛ و گفتگوی طولانی سقف استفاده را زودتر پر می‌کند.</small></div>
+      <div><b>Claude Code</b><small>نزدیک سقف، گفتگو را خودکار فشرده می‌کند؛ با دستور <code dir="ltr">/compact</code> هم می‌شود خودتان این کار را بکنید (درس ۱۲).</small></div>
+      <div><b>ChatGPT</b><small>وقتی پنجره پر شود، پیام «Context window full» می‌دهد و در آن گفتگو جای پیام تازه نمی‌ماند.</small></div>
+    </div>
+    <p class="small muted">خلاصه یعنی جزئیات از دست می‌رود. اگر جزئیاتی مهم است، آن را در یک فایل یا دستورالعمل پروژه نگه دارید، نه فقط در گفتگو.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-rag" data-nav="همه یا تکه‌ی لازم">
+  <div class="wrap">
+    <div class="kick">دو راه دادن دانش</div>
+    <h2>همه‌چیز روی میز، یا فقط تکه‌ی لازم؟</h2>
+    <div class="two">
+      <div class="card"><h3>همه روی میز</h3><p>کل سند را می‌دهید و مدل همه‌اش را می‌خواند. تصویر کامل را می‌بیند، ولی میز پر می‌شود.</p></div>
+      <div class="card"><h3>بازیابی <span class="en">RAG</span></h3><p>اسناد کنار میز می‌مانند. برنامه برای هر سؤال، چند تکه‌ی مرتبط را جستجو می‌کند و فقط همان‌ها را روی میز می‌گذارد.</p></div>
+    </div>
+    <p style="margin-top:14px">RAG مخفف Retrieval-Augmented Generation است: «تولید با کمک بازیابی». دانش پروژه در Claude وقتی بزرگ شود، فایل‌های پروژه در ChatGPT، و ابزارهایی مثل NotebookLM از Google، همه از همین روش استفاده می‌کنند.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-rag2">
+  <div class="wrap">
+    <div class="kick">کدام؟</div>
+    <h2>کی همه را بدهید، کی بگذارید جستجو کند</h2>
+    <div class="two">
+      <div class="card"><h3>همه روی میز، وقتی…</h3><p>سند کوتاه است، یا کار به کل سند نیاز دارد: خلاصه‌ی کل گزارش، پیدا کردن تناقض میان بخش‌ها، بازنویسی کامل.</p></div>
+      <div class="card"><h3>بازیابی، وقتی…</h3><p>اسناد زیاد و بزرگ‌اند و سؤال درباره‌ی یک بخش مشخص است: «طبق آیین‌نامه، مرخصی استعلاجی چند روز است؟»</p></div>
+    </div>
+    <div class="note"><b>خطر بازیابی</b>ممکن است تکه‌ی مهم پیدا نشود و مدل بی‌خبر از آن جواب بدهد. همیشه بخواهید جای جواب را بگوید.</div>
+    <div class="ask good">طبق آیین‌نامه‌ی پیوست، مرخصی استعلاجی چند روز است؟ شماره‌ی ماده و جمله‌ی دقیق را نقل کن؛ اگر در متن پیدا نکردی، بگو پیدا نکردم.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-tomorrow" data-nav="از فردا">
+  <div class="wrap">
+    <div class="kick">از فردا</div>
+    <h2>چهار عادت برای میز تمیز</h2>
+    <ol class="todo">
+      <li><div><b>یک گفتگو، یک کار</b><br><span class="muted">برای کار تازه، گفتگوی تازه؛ میز تمیز، جواب دقیق‌تر.</span></div></li>
+      <li><div><b>فقط بخش لازم را بدهید</b><br><span class="muted">فصل ۳ را، نه کل کتاب را؛ جدول مربوط را، نه کل فایل اکسل را.</span></div></li>
+      <li><div><b>دستور همیشگی را در دستورالعمل پروژه بگذارید</b><br><span class="muted">نه در پیام اول یک گفتگوی بلند، که کم‌کم کم‌رنگ می‌شود.</span></div></li>
+      <li><div><b>اتصال‌دهنده‌ها و ابزارهای بی‌کار را خاموش کنید</b><br><span class="muted">هر کدام، پیش از شروع کار، جای میز را می‌گیرد.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide alt" id="s-tomorrow2">
+  <div class="wrap">
+    <div class="kick">از فردا</div>
+    <h2>به‌جای ادامه‌ی گفتگوی شلوغ</h2>
+    <div class="ask bad">(پیام چهلم، در گفتگویی که از صبح درباره‌ی سه موضوع مختلف بوده) حالا گزارش نهایی را بنویس.</div>
+    <div class="ask good">(در همان گفتگوی شلوغ) خلاصه‌ی تصمیم‌ها، عددهای نهایی و قالب گزارش را در یک متن کوتاه بنویس تا در گفتگوی تازه ادامه بدهم.</div>
+    <p style="margin-top:12px">بعد آن خلاصه را در گفتگوی تازه بچسبانید و گزارش را بخواهید. میز تازه فقط همان چیزی را دارد که لازم است.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz" data-nav="آزمونک">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۱ از ۴</div>
+    <div class="quiz">
+      <div class="q" data-a="2">
+        <b>دیروز در یک گفتگوی دیگر فایلی آپلود کردید. امروز در گفتگوی تازه می‌پرسید «در آن فایل چه نوشته بود؟». چه می‌شود؟</b>
+        <div class="opts">
+          <button class="o" type="button">مدل فایل را به یاد می‌آورد.</button>
+          <button class="o" type="button">مدل فقط نام فایل را می‌داند.</button>
+          <button class="o" type="button">فایل روی میز این گفتگو نیست؛ باید دوباره بدهید، یا از ابتدا در پروژه بگذارید.</button>
+        </div>
+        <div class="fb">هر گفتگو میز خودش را دارد؛ فقط حافظه و دانش پروژه به گفتگوهای دیگر می‌رسد.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz2">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۲ از ۴</div>
+    <div class="quiz">
+      <div class="q" data-a="1">
+        <b>چرا پیام کوتاه شما در یک گفتگوی خیلی طولانی، کند جواب می‌گیرد؟</b>
+        <div class="opts">
+          <button class="o" type="button">چون سرور شلوغ است.</button>
+          <button class="o" type="button">چون مدل همراه آن، کل گفتگوی قبلی را هم دوباره می‌خواند.</button>
+          <button class="o" type="button">چون پیام‌های کوتاه اولویت کمتری دارند.</button>
+        </div>
+        <div class="fb">مدل حافظه ندارد؛ هر پیام یعنی بازخوانی کل میز.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz3">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۳ از ۴</div>
+    <div class="quiz">
+      <div class="q" data-a="0">
+        <b>پنجره‌ی یک‌میلیونی دارید و سندتان ۵۰۰ هزار توکن است. بهترین کار برای سؤالی درباره‌ی یک بند؟</b>
+        <div class="opts">
+          <button class="o" type="button">فقط بخش مربوط را بدهید، یا از جستجو در اسناد استفاده کنید و جای جواب را بخواهید.</button>
+          <button class="o" type="button">کل سند را بدهید؛ جا که هست.</button>
+          <button class="o" type="button">سند را دو بار بدهید تا مدل بهتر ببیند.</button>
+        </div>
+        <div class="fb">جا داشتن با خوب دیدن فرق دارد؛ میز پر دقت را کم می‌کند.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz4">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۴ از ۴</div>
+    <div class="quiz">
+      <div class="q" data-a="2">
+        <b>مدل قالبی را که در پیام اول یک گفتگوی بلند خواسته بودید، دیگر رعایت نمی‌کند. بهترین کار؟</b>
+        <div class="opts">
+          <button class="o" type="button">میزان تلاش را بالا ببرید.</button>
+          <button class="o" type="button">مدل قوی‌تری انتخاب کنید.</button>
+          <button class="o" type="button">خلاصه‌ی کار را بگیرید، گفتگوی تازه شروع کنید و قالب را در دستورالعمل پروژه بگذارید.</button>
+        </div>
+        <div class="fb">این نشانه‌ی میز شلوغ است، نه تلاش کم (درس ۳: «مقصر کیست؟»).</div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:14px"><span class="score" id="score"></span></p>
+  </div>
+</section>
+
+<section class="slide" id="s-words" data-nav="واژه‌نامه">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۱ از ۲</div>
+    <h2>میز و لایه‌هایش</h2>
+    <div class="gl">
+      <div><b>پنجره‌ی زمینه <i>context window</i></b><p>هرچه مدل در یک نوبت می‌بیند، با سقفی که با توکن سنجیده می‌شود.</p></div>
+      <div><b>دستورالعمل سیستم <i>system prompt</i></b><p>متن سازنده‌ی برنامه که پیش از پیام شما روی میز است.</p></div>
+      <div><b>بی‌حافظگی <i>stateless</i></b><p>مدل بین دو پیام چیزی نگه نمی‌دارد؛ برنامه هر بار کل گفتگو را می‌فرستد.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-words2">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۲ از ۲</div>
+    <h2>وقتی میز پر می‌شود</h2>
+    <div class="gl">
+      <div><b>فرسایش زمینه <i>context rot</i></b><p>کم شدن دقت مدل وقتی توکن‌های روی میز زیاد می‌شوند.</p></div>
+      <div><b>فشرده‌سازی <i>compaction</i></b><p>خلاصه کردن بخش قدیمی گفتگو تا جا باز شود.</p></div>
+      <div><b>بازیابی <i>RAG: Retrieval-Augmented Generation</i></b><p>جستجوی تکه‌های مرتبط در اسناد و گذاشتن فقط همان‌ها روی میز.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-more" data-nav="مطالعه‌ی بیشتر">
+  <div class="wrap">
+    <div class="kick">برای مطالعه‌ی بیشتر</div>
+    <h2>اگر خواستید عمیق‌تر شوید</h2>
+    <ul class="more">
+      <li><a href="https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans" target="_blank" rel="noopener"><b dir="auto">How large is the context window on paid Claude plans?</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>راهنمای رسمی: اندازه‌ی پنجره برای هر مدل در گفتگو، Claude Code و Cowork، و خلاصه‌سازی خودکار.</small></a></li>
+      <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener"><b dir="auto">Effective context engineering for AI agents</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>یادداشت مهندسی Anthropic: چرا میز پر دقت را کم می‌کند و چطور فقط چیز لازم را روی میز بگذاریم.</small></a></li>
+      <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener"><b dir="auto">Context windows</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی API: پنجره‌ی زمینه، رشد آن در گفتگو و نقش «فکر کردن».</small></a></li>
+      <li><a href="https://support.google.com/gemini/answer/16275805" target="_blank" rel="noopener"><b dir="auto">Gemini Apps limits &amp; feature availability</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>راهنمای Google: اندازه‌ی پنجره‌ی اپ Gemini در هر اشتراک.</small></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide alt" id="s-next" data-nav="پایان درس">
+  <div class="wrap">
+    <div class="kick">پایان درس ۵</div>
+    <h2>خلاصه در یک جمله</h2>
+    <div class="key">مدل فقط میزش را می‌بیند و هر پیام کل میز را از نو می‌خواند؛ میز بزرگ است، ولی هرچه پرتر، کار کندتر، گران‌تر و کم‌دقت‌تر؛ پس برای هر کار، فقط چیز لازم را روی میز بگذارید.</div>
+    <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn y" id="doneBtn" type="button">این درس را خواندم</button>
+      <a class="btn" href="../index.html#toc">بازگشت به فهرست</a>
+    </div>
+    <div class="pn" id="pn"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">درس ۵ از خودآموز کاربردی هوش مصنوعی. اندازه‌ی پنجره‌ها از صفحه‌های رسمی آذر ۱۴۰۵ است و ممکن است تغییر کند.</div></footer>
+
+<div class="pbar" role="toolbar" aria-label="کنترل ارائه">
+  <button class="btn" id="pprev" type="button">قبلی</button>
+  <span class="cnt" id="pcnt"></span>
+  <div class="track"><i id="ptrack"></i></div>
+  <button class="btn" id="pfs" type="button">تمام‌صفحه</button>
+  <button class="btn" id="pexit" type="button">خروج</button>
+  <button class="btn main" id="pnext" type="button">بعدی</button>
+</div>
+
+<script src="../assets/site.js"></script>
+<script>
+{
+  const fa = window.COURSE.fa;
+  const $ = id => document.getElementById(id);
+  const num = n => fa(Math.round(n).toLocaleString("en-US")).replace(/,/g, "٬");
+
+  // ---- on the desk or not?
+  const ITEMS = [
+    { t: "پیامی که سه روز پیش در همین گفتگو فرستادید.", a: "y", w: "تاریخچه‌ی همین گفتگو، از اول، روی میز است؛ مگر اینکه برنامه بخش قدیمی را خلاصه کرده باشد." },
+    { t: "گفتگوی دیگری که هفته‌ی پیش درباره‌ی همین موضوع داشتید.", a: "n", w: "هر گفتگو میز خودش را دارد. فقط اگر حافظه روشن باشد، ممکن است خلاصه‌ای از آن به میز برسد (درس ۱۱)." },
+    { t: "جوابی که مدل همین حالا دارد می‌نویسد.", a: "y", w: "جواب روی همان میز نوشته می‌شود و جا می‌گیرد؛ هر توکن تازه، با دیدن توکن‌های قبلی ساخته می‌شود." },
+    { t: "متن صفحه‌ی وبی که مدل در جواب قبلی جستجو کرد و خواند.", a: "y", w: "نتیجه‌ی ابزارها روی میز می‌ماند و در پیام‌های بعدی هم دوباره خوانده می‌شود." },
+    { t: "فایلی که روی کامپیوترتان دارید ولی نفرستاده‌اید.", a: "n", w: "claude.ai به فایل‌های کامپیوتر شما دسترسی ندارد؛ فقط چیزی که آپلود کنید روی میز می‌آید (درس ۸)." },
+    { t: "دستورالعمل‌هایی که برای پروژه نوشته‌اید (اگر گفتگو داخل پروژه باشد).", a: "y", w: "دستورالعمل پروژه در شروع هر گفتگوی آن پروژه روی میز گذاشته می‌شود." },
+    { t: "متن‌هایی که مدل هنگام آموزش خوانده است.", a: "n", w: "آنچه از آموزش یاد گرفته در خود مدل است، نه روی میز. برای همین جزئیاتش را دقیق به یاد نمی‌آورد (درس ۱)." },
+    { t: "شرح ابزارهای اتصال‌دهنده‌ای که روشن است، حتی اگر در این گفتگو به کار نرود.", a: "y", w: "تعریف هر ابزار روشن، پیش از پیام شما روی میز است و جا می‌گیرد." }
+  ];
+  const gans = {}; let gc = 0;
+  const gpaint = () => {
+    const it = ITEMS[gc], g = gans[gc];
+    $("gNo").textContent = `مورد ${fa(gc + 1)} از ${fa(ITEMS.length)}`;
+    const done = Object.keys(gans).length, good = Object.entries(gans).filter(([i, v]) => v === ITEMS[i].a).length;
+    $("gScore").textContent = done ? `درست: ${fa(good)} از ${fa(done)}` : "اول خودتان انتخاب کنید.";
+    $("gTask").textContent = it.t;
+    $("gBtns").innerHTML = [["y", "روی میز هست"], ["n", "روی میز نیست"]].map(([id, n]) => `<button type="button" data-y="${id}" class="${g ? (id === it.a ? "best" : id === g ? "miss" : "") : ""}"${g ? " disabled" : ""}>${n}</button>`).join("");
+    const w = $("gWhy");
+    if (!g) { w.hidden = true; w.innerHTML = ""; }
+    else { w.hidden = false; w.innerHTML = `<b>${g === it.a ? "درست است." : "نه."}</b>${it.w}`; }
+    $("gPrev").disabled = gc === 0;
+    $("gNext").textContent = gc === ITEMS.length - 1 ? "از اول" : "بعدی";
+  };
+  $("gBtns").addEventListener("click", e => { const b = e.target.closest("[data-y]"); if (b && !gans[gc]) { gans[gc] = b.dataset.y; gpaint(); } });
+  $("gPrev").addEventListener("click", () => { if (gc > 0) { gc--; gpaint(); } });
+  $("gNext").addEventListener("click", () => { gc = (gc + 1) % ITEMS.length; gpaint(); });
+  gpaint();
+
+  // ---- growing conversation
+  const U = 500, A = 1500, SHOW = 10;
+  let n = 10;
+  const tpaint = () => {
+    const rows = [], from = Math.max(1, n - SHOW + 1), maxRead = (n - 1) * (U + A) + U;
+    let total = 0;
+    for (let i = 1; i <= n; i++) total += (i - 1) * (U + A) + U;
+    for (let i = from; i <= n; i++) {
+      const old = (i - 1) * (U + A), read = old + U;
+      rows.push(`<div>پیام ${fa(i)}<span><i class="o" style="width:${old / maxRead * 100}%"></i><i class="n" style="width:${U / maxRead * 100}%"></i></span><em>${num(read)}</em></div>`);
+    }
+    $("turns").innerHTML = rows.join("");
+    const last = (n - 1) * (U + A) + U;
+    $("simm").innerHTML = `<span>پیام ${fa(n)}، مدل می‌خواند: <b>${num(last)} توکن</b></span><span>جمع خوانده‌شده در کل گفتگو: <b>${num(total)} توکن</b></span><span>سهم پیام تازه: <b>${fa(Math.max(1, Math.round(U / last * 100)))}٪</b></span>`;
+    $("sMore").textContent = `پیام ${fa(n + 1)}`;
+  };
+  const GW = ["مدل حافظه ندارد؛ پیام تازه به‌تنهایی کافی نیست.", "این فقط یک دور پیام و جواب است.", "درست است.", "زیاد است؛ ولی اگر گفتگو به صد پیام برسد، به همین حدود می‌رسد."];
+  $("sOpts").addEventListener("click", e => {
+    const b = e.target.closest("[data-g]"); if (!b) return;
+    const g = +b.dataset.g;
+    $("sOpts").querySelectorAll("button").forEach(x => { x.disabled = true; x.className = +x.dataset.g === 2 ? "best" : x === b ? "miss" : ""; });
+    const w = $("sWhy"); w.hidden = false;
+    w.innerHTML = `<b>${GW[g]}</b>نُه پیام و نُه جواب قبلی (۱۸٬۰۰۰ توکن) به‌اضافه‌ی پیام تازه (۵۰۰): حدود ۱۸٬۵۰۰ توکن؛ بدون حساب دستورالعمل‌ها و ابزارها. با «پیام بعدی» ببینید چطور رشد می‌کند.`;
+    $("sBody").hidden = false; $("sHead").textContent = "هر پیام شما ۵۰۰ توکن، هر جواب ۱۵۰۰ توکن.";
+    tpaint();
+  });
+  $("sMore").addEventListener("click", () => { n = Math.min(n + 1, 200); tpaint(); });
+  $("sReset").addEventListener("click", () => { n = 10; tpaint(); });
+}
+</script>
+</body>
+</html>

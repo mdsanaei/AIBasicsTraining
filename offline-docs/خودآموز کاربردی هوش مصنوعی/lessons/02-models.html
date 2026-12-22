@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درس ۲: خانواده‌ی مدل‌ها</title>
+<meta name="claude:search" content="Lesson 2 of a Persian AI fundamentals course: model families and choosing a model. A guess-first quiz asks the reader to match twelve everyday tasks to Claude's tiers (Fable, Opus, Sonnet, Haiku) before revealing the answer and why, with real list prices as bars and the matching ChatGPT and Gemini options. Covers a practical rule for choosing (can you check the answer yourself?), six signs of a complex task, ways to judge quality you cannot assess, giving the goal rather than the route, reading model names, fast mode speed, images and PDFs, where to switch models, a quiz and a glossary.">
+<link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/look.js"></script>
+<style>
+.ptask{font-size:20px;font-weight:700;line-height:1.6;margin:6px 0 4px}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.tier{border-radius:14px;padding:12px 10px;background:var(--panel);border:2px solid transparent;text-align:center;cursor:pointer;font:inherit;color:inherit;transition:transform .2s}
+.tier:hover:not(:disabled){border-color:var(--line)}
+.tier:disabled{cursor:default}
+.tier b{display:block;font-size:17px}
+.tier small{display:block;font-size:13px;color:var(--slate);line-height:1.5}
+.tier.best{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:var(--ok);transform:translateY(-3px)}
+.tier.fine{border-color:var(--ok);border-style:dashed}
+.tier.miss{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border-color:var(--bad)}
+.why{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--panel);font-size:15.5px;line-height:1.8}
+.why b{display:block}
+.why .eqs{display:block;margin-top:8px;font-size:14px;color:var(--slate)}
+.pnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:520px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.eq{display:grid;gap:8px;margin-top:20px}
+.eq .r{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:15.5px}
+.eq .r.h{background:transparent;border:0;padding-block:0;font-size:13px;font-weight:700;color:var(--slate)}
+.eq .r small{display:block;font-size:12.5px;color:var(--slate)}
+@media(max-width:760px){.eq .r{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.eq .r b{grid-column:1/-1}.eq .r.h{display:none}.eq .r span::before{content:attr(data-p) ": ";font-weight:700}}
+
+.cmp{display:grid;gap:10px;margin-top:22px}
+.cmp .r{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.cmp .r.h{background:transparent;border:0;padding-block:0;font-size:13px;font-weight:700;color:var(--slate)}
+.cmp .nm b{display:block;font-size:18px}
+.cmp .nm small{color:var(--slate);font-size:13px}
+.cmp .pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.cmp .pr span{height:12px;background:var(--panel2);border-radius:99px;overflow:hidden}
+.cmp .pr span i{display:block;height:100%;background:var(--yellow);border-radius:99px;min-width:4px}
+.cmp .pr em{font-style:normal;font-weight:700;font-size:14px}
+@media(max-width:760px){.cmp .r{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cmp .r.h{display:none}.cmp .nm,.cmp .pr{grid-column:1/-1}}
+
+.tc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:22px}
+.tc > div{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:8px;align-content:start}
+.tc h3{margin:0;font-size:22px}
+.tc .tag{font-size:14px;color:var(--slate)}
+.tc ul{margin:0;padding-inline-start:18px;font-size:15px}
+.tc .def{font-size:13px;color:var(--slate);border-top:1px solid var(--line);padding-top:8px}
+
+.name{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:22px 0;direction:ltr;justify-content:flex-end}
+.name > div{border-radius:14px;padding:12px 16px;background:var(--bg);border:1px solid var(--line);text-align:center;direction:rtl}
+.name b{display:block;font-size:24px;direction:ltr}
+.name small{color:var(--slate);font-size:13px}
+.name .y{background:var(--yellow);color:var(--on-yellow);border-color:var(--yellow)}
+.name .y small{color:var(--on-yellow)}
+</style>
+</head>
+<body data-lesson="02">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i>ه</i>خودآموز کاربردی هوش مصنوعی</a>
+    <span class="sp"></span>
+    <button class="btn" data-present type="button">حالت ارائه</button>
+  </div>
+</header>
+
+<main>
+<section class="slide" id="s-intro" data-nav="شروع">
+  <div class="wrap two wide">
+    <div>
+      <div class="crumb"><a href="../index.html#ch1">فصل ۱: مدل‌ها و فکر کردن</a><span>·</span><span>درس ۲ از ۳۱</span></div>
+      <h1 style="margin-top:12px">کدام مدل برای کدام کار؟</h1>
+      <p class="lead">هر شرکت سازنده‌ی هوش مصنوعی (مثل Anthropic، سازنده‌ی Claude) چند مدل عرضه می‌کند: یکی تواناتر و گران‌تر، یکی سریع‌تر و ارزان‌تر. انتخاب درست یعنی کیفیت لازم، با زمان و هزینه‌ی کمتر.</p>
+      <div class="meta"><span class="pill">حدود ۱۵ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز: درس ۱</span></div>
+    </div>
+    <div class="key">پاسخ کوتاه این درس: برای کار دشوار مدل بزرگ، برای کار روزمره مدل متوسط، و برای کار ساده و پرحجم مدل کوچک. ولی پیش از بزرگ‌تر کردن مدل، درخواست را بهتر کنید.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-goals">
+  <div class="wrap">
+    <div class="kick">در این درس</div>
+    <h2>پنج چیزی که یاد می‌گیرید</h2>
+    <ul class="goals">
+      <li>چرا مدل‌ها در چند رده عرضه می‌شوند</li>
+      <li>چهار رده‌ی Claude و کار مناسب هرکدام</li>
+      <li>همین رده‌ها در ChatGPT و Gemini</li>
+      <li>یک قاعده‌ی عملی برای انتخاب، حتی وقتی نمی‌توانید کیفیت جواب را بسنجید</li>
+      <li>نام و نسخه‌ی مدل، و جای عوض کردن آن</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="s-tiers" data-nav="منطق رده‌ها">
+  <div class="wrap">
+    <div class="kick">یک مصالحه‌ی همیشگی</div>
+    <h2>توانایی، سرعت، هزینه: هر سه با هم نمی‌شود</h2>
+    <div class="cmp" role="table" aria-label="مقایسه‌ی رده‌های Claude">
+      <div class="r h" role="row"><span>مدل</span><span>توانایی</span><span>سرعت</span><span>قیمت هر میلیون توکن خروجی (در API)</span></div>
+      <div class="r" role="row"><div class="nm"><b>Fable 5.2</b><small>تواناترین</small></div><span>بیشترین</span><span>متوسط</span><div class="pr"><span><i style="width:100%"></i></span><em><bdi dir="ltr">$40</bdi></em></div></div>
+      <div class="r" role="row"><div class="nm"><b>Opus 5.5</b><small>پیشنهاد پیش‌فرض</small></div><span>خیلی زیاد</span><span>متوسط</span><div class="pr"><span><i style="width:50%"></i></span><em><bdi dir="ltr">$20</bdi></em></div></div>
+      <div class="r" role="row"><div class="nm"><b>Sonnet 5.5</b><small>سرعت و توانایی</small></div><span>زیاد</span><span>سریع</span><div class="pr"><span><i style="width:25%"></i></span><em><bdi dir="ltr">$10</bdi></em></div></div>
+      <div class="r" role="row"><div class="nm"><b>Haiku 5.5</b><small>سریع و ارزان</small></div><span>کافی برای کار ساده</span><span>سریع‌ترین</span><div class="pr"><span><i style="width:1.25%"></i></span><em>از <bdi dir="ltr">$0.5</bdi></em></div></div>
+    </div>
+    <p class="small muted" style="margin-top:12px">به این سطح‌ها «رده»ی مدل <span class="en">Model Tier</span> می‌گویند. قیمت‌ها از فهرست رسمی API (دسترسی مستقیم برنامه‌ها به مدل، با پرداخت به‌ازای توکن؛ درس ۹)، آذر ۱۴۰۵.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-tiers2">
+  <div class="wrap">
+    <div class="kick">چرا مهم است؟</div>
+    <h2>تفاوت قیمت در کار پرتکرار بزرگ می‌شود</h2>
+    <div class="key">قیمت Haiku حدود یک‌بیستم Sonnet است و Fable دو برابر Opus. در کاری که هزاران بار تکرار می‌شود، این تفاوت از چند دلار به هزاران دلار می‌رسد.</div>
+    <div class="note"><b>در اشتراک ماهانه چه؟</b>پول را به‌ازای توکن نمی‌دهید، ولی مدل بزرگ‌تر سقف استفاده‌تان را زودتر پر می‌کند (درس ۱۴).</div>
+  </div>
+</section>
+
+<section class="slide" id="s-four" data-nav="چهار رده‌ی Claude">
+  <div class="wrap">
+    <div class="kick">رده‌های بالا</div>
+    <h2>برای کار دشوار و جدی</h2>
+    <div class="tc">
+      <div>
+        <h3>Fable</h3><div class="tag">استدلال دشوار و کار ایجنتی طولانی <span class="en">Agentic</span>: کاری که مدل خودش ده‌ها گام پشت سر هم انجام می‌دهد</div>
+        <ul><li>طراحی سامانه با محدودیت‌های فراوان</li><li>وقتی Opus هم کم آورد</li></ul>
+        <div class="def">گران‌ترین؛ گاهی چند دقیقه برای یک پاسخ.</div>
+      </div>
+      <div>
+        <h3>Opus</h3><div class="tag">برنامه‌نویسی و کار دانشی</div>
+        <ul><li>رفع باگ در کد بزرگ</li><li>تحلیل قرارداد یا گزارش مفصل</li></ul>
+        <div class="def">پیشنهاد سازنده وقتی مطمئن نیستید.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-four2">
+  <div class="wrap">
+    <div class="kick">رده‌های پایین</div>
+    <h2>برای کار روزمره و پرحجم</h2>
+    <div class="tc">
+      <div>
+        <h3>Sonnet</h3><div class="tag">بهترین ترکیب سرعت و هوش</div>
+        <ul><li>نوشتن و بازنویسی روزانه</li><li>خلاصه و پاسخ از روی اسناد</li></ul>
+        <div class="def">سریع؛ حدود نصف هزینه‌ی Opus.</div>
+      </div>
+      <div>
+        <h3>Haiku</h3><div class="tag">کار پرحجم و حساس به سرعت</div>
+        <ul><li>دسته‌بندی هزاران ایمیل</li><li>استخراج فیلد از فرم و فاکتور</li></ul>
+        <div class="def">سریع‌ترین و بسیار ارزان.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-pick" data-nav="آزمایش: انتخاب مدل">
+  <div class="wrap">
+    <div class="kick">آزمایش کنید</div>
+    <h2>برای این کار، کدام رده؟</h2>
+    <p class="lead">اول خودتان یک رده را انتخاب کنید؛ بعد پاسخ پیشنهادی و دلیلش را ببینید.</p>
+    <div class="demo" aria-label="آزمون انتخاب مدل">
+      <div class="dh"><b id="pkNo"></b><span class="small muted" id="pkScore"></span></div>
+      <div class="ptask" id="pkTask"></div>
+      <div class="tiers" id="tiers"></div>
+      <div class="why" id="why" aria-live="polite" hidden></div>
+      <div class="pnav"><button class="btn" type="button" id="pkPrev">کار قبلی</button><button class="btn y" type="button" id="pkNext">کار بعدی</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-equiv" data-nav="ChatGPT و Gemini">
+  <div class="wrap">
+    <div class="kick">در ابزارهای دیگر</div>
+    <h2>همین رده‌ها در ChatGPT و Gemini</h2>
+    <div class="eq" role="table" aria-label="معادل رده‌ها در سه ابزار">
+      <div class="r h" role="row"><span>نقش</span><span>Claude</span><span>ChatGPT</span><span>Gemini</span></div>
+      <div class="r" role="row"><b>سریع و ارزان</b><span data-p="Claude">Haiku</span><span data-p="ChatGPT">Instant</span><span data-p="Gemini">مدل سریع</span></div>
+      <div class="r" role="row"><b>روزمره</b><span data-p="Claude">Sonnet</span><span data-p="ChatGPT">سطح Medium</span><span data-p="Gemini">مدل سریع با سطح فکر Medium</span></div>
+      <div class="r" role="row"><b>کار جدی</b><span data-p="Claude">Opus</span><span data-p="ChatGPT">سطح High یا Extra High</span><span data-p="Gemini">مدل پیشرفته (Pro)</span></div>
+      <div class="r" role="row"><b>دشوارترین</b><span data-p="Claude">Fable</span><span data-p="ChatGPT">سطح Pro<small>فقط اشتراک Pro</small></span><span data-p="Gemini">قوی‌ترین مدل<small>فقط اشتراک Ultra</small></span></div>
+    </div>
+    <div class="note"><b>یک تفاوت مهم</b>در Claude، مدل و میزان تلاش دو انتخاب جدا هستند (درس ۳). در ChatGPT هر دو در یک لغزنده‌اند: از Instant تا Pro. نسخه‌ی رایگان ChatGPT به‌جای لغزنده، گزینه‌ی «Think» دارد.</div>
+    <p class="small muted" style="margin-top:12px">هم‌ارزی تقریبی است. بر پایه‌ی صفحه‌های رسمی OpenAI و Google، آذر ۱۴۰۵. این دو شرکت نام مدل‌ها را چند ماه یک بار عوض می‌کنند و نام‌ها به نوع اشتراک هم بستگی دارد؛ برای همین اینجا نقش هر رده آمده، نه نام نسخه.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-common">
+  <div class="wrap">
+    <div class="kick">وجه مشترک</div>
+    <h2>تفاوتشان فقط در عمق، سرعت و قیمت است</h2>
+    <ul class="goals">
+      <li>پنجره‌ی زمینه <span class="en">Context Window</span> حدود یک میلیون توکن؛ یعنی مقدار متنی که مدل در یک نوبت می‌بیند (درس ۵)</li>
+      <li>خواندن متن، تصویر و PDF</li>
+      <li>چندزبانه، با توان استفاده از ابزار</li>
+      <li>دانش تا حدود خرداد ۱۴۰۵ (ژوئن ۲۰۲۶)</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide alt" id="s-names" data-nav="نام و نسخه">
+  <div class="wrap">
+    <div class="kick">خواندن یک نام</div>
+    <h2>نام مدل سه بخش دارد</h2>
+    <div class="name" aria-label="اجزای نام مدل">
+      <div><b>Claude</b><small>خانواده</small></div>
+      <div class="y"><b>Opus</b><small>رده (اندازه)</small></div>
+      <div><b>5.5</b><small>نسخه (نسل)</small></div>
+    </div>
+    <p class="lead">نسل تازه‌تر معمولاً از رده‌ی بالاتر نسل قبل بهتر است: یک Sonnet تازه ممکن است از Opus دو نسل قبل بهتر و ارزان‌تر باشد.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-names2">
+  <div class="wrap">
+    <div class="kick">نام و نسخه</div>
+    <h2>نام‌ها زود عوض می‌شوند؛ منطق نه</h2>
+    <p class="lead">مدل‌های قدیمی بازنشسته می‌شوند. اگر نام مدل جایی ثابت نوشته شده (اسکریپت یا ابزار سازمانی)، گاهی باید به‌روز شود. در API نام دقیق به کار می‌رود، مثل <code>claude-opus-5-5</code>.</p>
+    <div class="key">بزرگ برای دشوار، متوسط برای روزمره، کوچک برای ساده و پرحجم.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-choose" data-nav="قاعده‌ی عملی">
+  <div class="wrap">
+    <div class="kick">قاعده‌ی عملی</div>
+    <h2>از خودتان بپرسید: می‌توانم جواب را بسنجم؟</h2>
+    <div class="two">
+      <div class="card"><h3>بله، در یک نگاه</h3><p style="margin:0">بازنویسی، غلط‌گیری، ترجمه‌ی کوتاه، استخراج از فرم، فرمولی که همان لحظه امتحانش می‌کنید. <b>مدل سریع.</b> اگر جواب بد بود، خودتان می‌بینید و یک رده بالا می‌روید.</p></div>
+      <div class="card"><h3>نه، یا مطمئن نیستم</h3><p style="margin:0">تحلیل، گزارش مفهومی، مشاوره، کد در حوزه‌ای که بلد نیستید. <b>قوی‌ترین مدلی که دارید، با تلاش زیاد.</b> ضعف جواب را نخواهید دید، پس کیفیت را از همان اول بخرید.</p></div>
+    </div>
+    <div class="note"><b>در اشتراک ماهانه</b>«هزینه» یعنی سقف استفاده و زمان انتظار، نه پول (درس ۱۴). پس برای کار یک‌باره و مهم، کیفیت اول است. سرعت و هزینه وقتی مهم می‌شوند که کار تکراری و پرحجم باشد.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-choose3">
+  <div class="wrap">
+    <div class="kick">قاعده‌ی عملی</div>
+    <h2>«کار پیچیده» یعنی چه؟ شش نشانه</h2>
+    <ol class="todo c2">
+      <li><div><b>چند گام وابسته دارد</b><br><span class="muted">نتیجه‌ی هر گام، ورودی گام بعد است.</span></div></li>
+      <li><div><b>باید چند منبع را کنار هم گذاشت</b><br><span class="muted">چند سند، چند جدول، چند نظر.</span></div></li>
+      <li><div><b>اطلاعات ناقص یا متناقض است</b><br><span class="muted">مدل باید حدس بزند و بسنجد.</span></div></li>
+      <li><div><b>اشتباه گران تمام می‌شود</b><br><span class="muted">پول، قرارداد، تصمیم مدیریتی، داده‌ی مشتری.</span></div></li>
+      <li><div><b>جواب درست یکتا نیست</b><br><span class="muted">باید گزینه‌ها را سنجید و انتخاب کرد.</span></div></li>
+      <li><div><b>خروجی باید واقعاً کار کند</b><br><span class="muted">کدی که اجرا می‌شود، عددی که به آن تکیه می‌کنید.</span></div></li>
+    </ol>
+    <div class="key">دو نشانه یا بیشتر: مدل قوی و تلاش زیاد. هیچ‌کدام: مدل سریع کافی است.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-judge" data-nav="سنجیدن کیفیت">
+  <div class="wrap">
+    <div class="kick">وقتی نمی‌توانید کیفیت را بسنجید</div>
+    <h2>دو جواب را کنار هم بگذارید، و نقد بخواهید</h2>
+    <ol class="todo">
+      <li><div><b>همان درخواست را با دو تنظیم بدهید</b><br><span class="muted">یک بار با مدل سریع، یک بار با قوی‌ترین مدل و تلاش زیاد. اگر فرق اساسی دارند، تفاوتشان نشان می‌دهد جواب ضعیف‌تر چه چیزی را جا انداخته. اگر تقریباً یکی‌اند، برای این نوع کار، دفعه‌ی بعد تنظیم سریع کافی است.</span></div></li>
+      <li><div><b>نقد بخواهید، در یک گفتگوی تازه</b><br><span class="muted">در همان گفتگو، مدل تمایل دارد از جواب خودش دفاع کند (چاپلوسی، درس ۱).</span>
+        <div class="ask">این تحلیل را مثل یک منتقد سخت‌گیر بررسی کن: سه ضعف اصلی، فرض‌هایی که ثابت نشده‌اند، و چیزهایی که جا افتاده‌اند را بگو. … (متن تحلیل)</div></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide" id="s-judge2">
+  <div class="wrap">
+    <div class="kick">وقتی نمی‌توانید کیفیت را بسنجید</div>
+    <h2>معیار را پیش از جواب بخواهید</h2>
+    <ol class="todo" style="counter-reset:t 2">
+      <li><div><b>اول بپرسید «جواب خوب چه شکلی است؟»</b><br><span class="muted">با این معیارها، جوابی را که نمی‌توانستید بسنجید، حالا می‌توانید بند به بند بسنجید.</span>
+        <div class="ask">پیش از اینکه تحلیل را بنویسی، بگو یک تحلیل عالی از این موضوع چه ویژگی‌هایی دارد. بعد تحلیل را بنویس و در آخر، خودت آن را با همین معیارها بسنج و بگو کجا مطمئن نیستی.</div></div></li>
+      <li><div><b>یک بار روی موضوعی که خوب بلدید امتحان کنید</b><br><span class="muted">در حوزه‌ای که خودتان کارشناسید، جواب مدل سریع و مدل قوی را مقایسه کنید. همین برداشت را به حوزه‌هایی ببرید که بلد نیستید.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide alt" id="s-choose2">
+  <div class="wrap">
+    <div class="kick">هزینه‌ی واقعی</div>
+    <h2>هزینه را برای «کار انجام‌شده» بسنجید</h2>
+    <div class="key">مدل ارزانی که سه بار تکرار و اصلاح لازم دارد، ممکن است از مدل گران‌تری که بار اول درست جواب می‌دهد گران‌تر تمام شود. وقت شما هم هزینه است.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-extra" data-nav="سرعت و تصویر">
+  <div class="wrap">
+    <div class="kick">قابلیت جانبی</div>
+    <h2>حالت سریع <span class="en">Fast Mode</span></h2>
+    <p class="lead">همان مدل با همان کیفیت، ولی سریع‌تر و گران‌تر. طبق مستندات Anthropic، تا <b>۲٫۵ برابر</b> توکن خروجی بیشتر در ثانیه می‌نویسد. قیمتش برای Opus 5.5 و Fable 5.2 <b>دو برابر</b> است.</p>
+    <div class="two">
+      <div class="card"><h3>یعنی در عمل</h3><p style="margin:0">جوابی که نوشتنش یک دقیقه طول می‌کشید، در بهترین حالت حدود ۲۵ ثانیه. ولی زمان تا شروع جواب کوتاه‌تر نمی‌شود، و «تا ۲٫۵ برابر» سقف است، نه وعده.</p></div>
+      <div class="card"><h3>کی بیارزد</h3><p style="margin:0">وقتی منتظر ماندن گران‌تر از پول است: جلسه‌ی زنده، یا کار طولانی که پشت آن منتظرید. در Claude Code با دستور <code>/fast</code> روشن و خاموش می‌شود.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-extra2">
+  <div class="wrap">
+    <div class="kick">قابلیت جانبی</div>
+    <h2>خواندن تصویر و PDF</h2>
+    <p class="lead">همه‌ی مدل‌های فعلی نمودار، جدول، اسکرین‌شات و PDF می‌خوانند.</p>
+    <div class="two">
+      <div class="card"><h3>تصویر هم توکن مصرف می‌کند</h3><p style="margin:0">اسکرین‌شات را به بخش لازم برش دهید.</p></div>
+      <div class="card"><h3>برای عدد دقیق، متن بدهید</h3><p style="margin:0">خواندن عدد از تصویر خطای بیشتری دارد.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-where" data-nav="کجا عوض کنیم">
+  <div class="wrap">
+    <div class="kick">در عمل</div>
+    <h2>مدل را کجا عوض کنیم؟</h2>
+    <div class="mapr">
+      <div><b>اپ وب، دسکتاپ و موبایل</b><small>منوی انتخاب مدل در کادر پیام</small></div>
+      <div><b>Claude Code</b><small>دستور <code>/model</code>، یا انتخاب‌گر مدل در اپ دسکتاپ</small></div>
+      <div><b>API</b><small>پارامتر <code>model</code> در هر درخواست</small></div>
+      <div><b>ChatGPT و Gemini</b><small>انتخاب‌گر مدل در کادر پیام؛ در ChatGPT یک لغزنده از Instant تا سطح‌های بالاتر</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-tomorrow" data-nav="از فردا">
+  <div class="wrap">
+    <div class="kick">کاربرد</div>
+    <h2>از فردا: بشناسید و صرفه‌جویی کنید</h2>
+    <ol class="todo">
+      <li><div><b>بدانید با کدام مدل کار می‌کنید</b><br><span class="muted">«جواب بدی داد» بدون نام مدل، جمله‌ی کاملی نیست.</span></div></li>
+      <li><div><b>برای کار ساده و تکراری، مدل کوچک‌تر را امتحان کنید</b><br><span class="muted">اگر فرقی نکرد، همان را نگه دارید.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide" id="s-tomorrow2">
+  <div class="wrap">
+    <div class="kick">کاربرد</div>
+    <h2>از فردا: ترتیب درست</h2>
+    <ol class="todo" style="counter-reset:t 2">
+      <li><div><b>پیش از گران‌ترین مدل، درخواست را بهتر کنید</b><br><span class="muted">درخواست بهتر، بعد تلاش بیشتر، بعد مدل بزرگ‌تر.</span>
+        <div class="ask bad">این قرارداد را تحلیل کن.</div>
+        <div class="ask good">این قرارداد تأمین کالا را از نگاه خریدار تحلیل کن: بندهای پرخطر، تعهدهای مبهم و جریمه‌ها را با شماره‌ی بند فهرست کن.</div></div></li>
+      <li><div><b>اسکرین‌شات را برش دهید، عدد را متن بدهید</b><br><span class="muted">توکن کمتر، خطای کمتر.</span>
+        <div class="ask">جدول زیر را از اکسل کپی کرده‌ام (به‌جای اسکرین‌شات): … میانگین هر ستون را با کد حساب کن.</div></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide alt" id="s-tomorrow3">
+  <div class="wrap">
+    <div class="kick">کاربرد</div>
+    <h2>از فردا: هدف را بدهید، نه نقشه‌ی راه را</h2>
+    <p class="lead">زمینه هرچه کامل‌تر، بهتر؛ اگر کلی بپرسید، جواب کلی می‌گیرید. ولی مسیر حل را لازم نیست قدم‌به‌قدم دیکته کنید. مدل‌های امروزی وقتی هدف، زمینه، محدودیت‌ها و معیار موفقیت را بدانند، اغلب راه بهتری از نقشه‌ی ما پیدا می‌کنند.</p>
+    <div class="ask bad">اول بندهای ۱ تا ۵ قرارداد را بخوان، بعد جریمه‌ها را جدا کن، بعد با جدول ما مقایسه کن، بعد در سه بند خلاصه کن.</div>
+    <div class="ask good">می‌خواهم بدانم امضای این قرارداد برای ما چه ریسکی دارد. ما خریداریم، بودجه سقف دارد و تحویل دیرهنگام برایمان خیلی گران است. معیار موفقیت: فهرستی از ریسک‌ها که بتوانم بر پایه‌اش تصمیم بگیرم. روش بررسی با خودت.</div>
+    <div class="note"><b>کی نقشه‌ی راه بدهید؟</b>وقتی روش خاصی الزامی است (قالب سازمان، قانون، استاندارد)، یا وقتی مدل قبلاً راه اشتباهی رفته است.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz" data-nav="آزمونک">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۱ از ۴</div>
+    <div class="quiz">
+      <div class="q" data-a="2">
+        <b>باید ۵۰۰۰ ایمیل مشتری را در پنج دسته طبقه‌بندی کنید. مناسب‌ترین شروع؟</b>
+        <div class="opts">
+          <button class="o" type="button">Fable، چون دقیق‌ترین است.</button>
+          <button class="o" type="button">Opus، چون پیش‌فرض است.</button>
+          <button class="o" type="button">Haiku، و بررسی نمونه‌ای از نتایج.</button>
+        </div>
+        <div class="fb">کار ساده و پرحجم است: Haiku سریع و ارزان است. با نمونه‌ی صدتایی بسنجید؛ اگر کافی نبود، یک رده بالا بروید.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz2">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۲ از ۴</div>
+    <div class="quiz">
+      <div class="q" data-a="0">
+        <b>جواب مدل برای یک تحلیل پیچیده، سطحی است. اولین کار درست؟</b>
+        <div class="opts">
+          <button class="o" type="button">درخواست را با زمینه و معیارهای روشن‌تر بازنویسی کنید.</button>
+          <button class="o" type="button">فوراً به گران‌ترین مدل بروید.</button>
+          <button class="o" type="button">نتیجه بگیرید که هوش مصنوعی به کار این کار نمی‌آید.</button>
+        </div>
+        <div class="fb">بیشتر جواب‌های ضعیف از زمینه‌ی ناکافی می‌آیند. درخواست بهتر، بعد تلاش بیشتر، بعد مدل بزرگ‌تر.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz3">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۳ از ۴</div>
+    <div class="quiz">
+      <div class="q" data-a="1">
+        <b>کدام جمله درباره‌ی «Claude Sonnet 5.5» درست است؟</b>
+        <div class="opts">
+          <button class="o" type="button">چون Sonnet است، حتماً از هر Opus ضعیف‌تر است.</button>
+          <button class="o" type="button">رده‌ی میانی نسل ۵٫۵ است؛ ممکن است از Opus نسل‌های قدیمی بهتر باشد.</button>
+          <button class="o" type="button">عدد ۵٫۵ قیمت آن را نشان می‌دهد.</button>
+        </div>
+        <div class="fb">رده اندازه را در یک نسل نشان می‌دهد و عدد نسل را.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz4">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۴ از ۴</div>
+    <div class="quiz">
+      <div class="q" data-a="2">
+        <b>چرا «هزینه به‌ازای کار انجام‌شده» از «هزینه به‌ازای هر پیام» مهم‌تر است؟</b>
+        <div class="opts">
+          <button class="o" type="button">چون قیمت پیام‌ها همیشه یکسان است.</button>
+          <button class="o" type="button">چون مدل‌های ارزان هیچ‌وقت درست جواب نمی‌دهند.</button>
+          <button class="o" type="button">چون تکرار و اصلاح، و وقت شما، در مجموع هزینه را بالا می‌برد.</button>
+        </div>
+        <div class="fb">ارزان بودن هر پیام وقتی ارزش دارد که کار با همان تعداد پیام تمام شود.</div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:14px"><span class="score" id="score"></span></p>
+  </div>
+</section>
+
+<section class="slide" id="s-words" data-nav="واژه‌نامه">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۱ از ۲</div>
+    <h2>نام و قیمت</h2>
+    <div class="gl">
+      <div><b>رده‌ی مدل <i>Model Tier</i></b><p>اندازه‌ی مدل در یک نسل: Fable، Opus، Sonnet، Haiku.</p></div>
+      <div><b>نسل یا نسخه <i>Version</i></b><p>عدد کنار نام، مثل ۵٫۵.</p></div>
+      <div><b>شناسه‌ی مدل <i>Model ID</i></b><p>نام دقیق در API، مثل <code>claude-opus-5-5</code>.</p></div>
+      <div><b>میلیون توکن <i>MTok</i></b><p>واحد قیمت API؛ خروجی گران‌تر از ورودی.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-words2">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۲ از ۲</div>
+    <h2>استفاده</h2>
+    <div class="gl">
+      <div><b>حالت سریع <i>Fast Mode</i></b><p>همان مدل، سریع‌تر و گران‌تر.</p></div>
+      <div><b>بازنشستگی مدل <i>Deprecation</i></b><p>کنار گذاشته شدن مدل قدیمی در تاریخی اعلام‌شده.</p></div>
+      <div><b>سقف استفاده <i>Usage Limit</i></b><p>مقدار کار مجاز اشتراک در یک بازه؛ مدل بزرگ‌تر زودتر پرش می‌کند.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-more" data-nav="مطالعه‌ی بیشتر">
+  <div class="wrap">
+    <div class="kick">برای مطالعه‌ی بیشتر</div>
+    <h2>اگر خواستید عمیق‌تر شوید</h2>
+    <ul class="more">
+      <li><a href="https://platform.claude.com/docs/en/models/overview" target="_blank" rel="noopener"><b dir="auto">Models overview</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: فهرست به‌روز مدل‌های Claude، توانایی‌ها، اندازه‌ی پنجره و صفحه‌ی هر مدل.</small></a></li>
+      <li><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener"><b dir="auto">Pricing</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: قیمت هر مدل به‌ازای توکن ورودی و خروجی، و قیمت قابلیت‌ها.</small></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide alt" id="s-next" data-nav="پایان درس">
+  <div class="wrap">
+    <div class="kick">پایان درس ۲</div>
+    <h2>خلاصه در یک جمله</h2>
+    <div class="key">بزرگ برای دشوار، متوسط برای روزمره، کوچک برای ساده و پرحجم؛ از پیش‌فرض شروع کنید و پیش از بزرگ‌تر کردن مدل، درخواست و تلاش را بهتر کنید.</div>
+    <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn y" id="doneBtn" type="button">این درس را خواندم</button>
+      <a class="btn" href="../index.html#toc">بازگشت به فهرست</a>
+    </div>
+    <div class="pn" id="pn"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">درس ۲ از خودآموز کاربردی هوش مصنوعی. نام مدل‌ها و قیمت‌ها مربوط به آذر ۱۴۰۵ است و ممکن است تغییر کند.</div></footer>
+
+<div class="pbar" role="toolbar" aria-label="کنترل ارائه">
+  <button class="btn" id="pprev" type="button">قبلی</button>
+  <span class="cnt" id="pcnt"></span>
+  <div class="track"><i id="ptrack"></i></div>
+  <button class="btn" id="pfs" type="button">تمام‌صفحه</button>
+  <button class="btn" id="pexit" type="button">خروج</button>
+  <button class="btn main" id="pnext" type="button">بعدی</button>
+</div>
+
+<script src="../assets/site.js"></script>
+<script>
+{
+  const TIERS = [["fable", "Fable", "دشوارترین"], ["opus", "Opus", "کار جدی"], ["sonnet", "Sonnet", "روزمره"], ["haiku", "Haiku", "ساده و پرحجم"]];
+  const EQ = { fable: "سطح Pro (اشتراک Pro)", opus: "سطح High یا Extra High", sonnet: "سطح Medium", haiku: "Instant" };
+  const EQG = { fable: "قوی‌ترین مدل (اشتراک Ultra)", opus: "مدل پیشرفته (Pro)", sonnet: "مدل سریع با فکر کردن", haiku: "مدل سریع" };
+  const TASKS = [
+    { t: "دسته‌بندی ۲۰۰۰ تیکت پشتیبانی در پنج دسته", m: "haiku", ok: ["sonnet"], w: "ساده، تکراری و پرحجم است و سرعت و هزینه مهم‌اند. صد مورد اول را خودتان بسنجید؛ اگر خطا زیاد بود، یک رده بالا بروید." },
+    { t: "بازنویسی یک ایمیل کوتاه با لحن رسمی", m: "sonnet", ok: ["haiku"], w: "کار روزمره است و جواب را در یک نگاه می‌سنجید. مدل سریع کافی است." },
+    { t: "غلط‌گیری املایی یک متن دوصفحه‌ای", m: "haiku", ok: ["sonnet"], w: "ساده است و نتیجه را همان لحظه می‌بینید. مدل بزرگ‌تر اینجا چیزی اضافه نمی‌کند." },
+    { t: "ترجمه‌ی یک پاراگراف عمومی به انگلیسی", m: "sonnet", ok: ["haiku"], w: "کار روزمره و کوتاه است. برای متن حقوقی یا قراردادی، یک رده بالاتر بروید، چون اشتباه گران است." },
+    { t: "استخراج شماره، تاریخ و مبلغ از ۳۰۰ فاکتور", m: "haiku", ok: ["sonnet"], w: "پرحجم و ساختارمند است. با نمونه‌ی بیست‌تایی دقت را بسنجید، بعد کل کار را بدهید." },
+    { t: "نوشتن یک فرمول اکسل یا اسکریپت کوتاه", m: "sonnet", ok: ["opus"], w: "خروجی را همان لحظه امتحان می‌کنید و درستی‌اش معلوم می‌شود. اگر کار نکرد، یک رده بالا بروید." },
+    { t: "خلاصه‌ی یک گزارش ۴۰ صفحه‌ای برای خودتان", m: "sonnet", ok: ["opus"], w: "خلاصه کردن متنی که خودتان داده‌اید از نقاط قوت همه‌ی مدل‌هاست. اگر خلاصه باید تحلیلی باشد یا مبنای تصمیم شود، Opus." },
+    { t: "یافتن ریسک‌های یک قرارداد", m: "opus", ok: ["fable"], w: "اشتباه گران است و شما احتمالاً نمی‌توانید کامل بودن جواب را بسنجید. پس کیفیت را از اول بخرید." },
+    { t: "تحلیل فروش سه سال و پیشنهاد برای سال بعد", m: "opus", ok: ["fable"], w: "چند منبع، چند گام وابسته، و جوابی که سنجیدنش سخت است: سه نشانه‌ی کار پیچیده. مدل قوی، با تلاش زیاد." },
+    { t: "رفع باگ در کدی با صدها فایل", m: "opus", ok: ["fable"], w: "کار ایجنتی برنامه‌نویسی: خواندن کد، ردگیری علت، اصلاح و آزمودن. اگر Opus گیر کرد، تلاش را بالا ببرید یا Fable." },
+    { t: "طراحی معماری یک سامانه‌ی تازه", m: "fable", ok: ["opus"], w: "استدلال دشوار با محدودیت‌های فراوان و پیامدهای بلندمدت. اینجا توانایی بیشتر Fable ارزش هزینه و زمانش را دارد." },
+    { t: "تصمیم ورود به یک بازار تازه، با داده‌های ناقص و متناقض", m: "fable", ok: ["opus"], w: "تقریباً همه‌ی نشانه‌های کار پیچیده را دارد و اشتباهش گران است. قوی‌ترین مدل، و بعد نقد جواب در گفتگوی تازه." }
+  ];
+  const $ = id => document.getElementById(id);
+  const fa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  const ans = {};
+  let cur = 0;
+  const name = id => TIERS.find(x => x[0] === id)[1];
+  const paint = () => {
+    const k = TASKS[cur], g = ans[cur];
+    $("pkNo").textContent = `کار ${fa(cur + 1)} از ${fa(TASKS.length)}`;
+    const done = Object.keys(ans).length, good = Object.entries(ans).filter(([i, v]) => v === TASKS[i].m || TASKS[i].ok.includes(v)).length;
+    $("pkScore").textContent = done ? `درست یا قابل‌قبول: ${fa(good)} از ${fa(done)}` : "پیشنهادها نقطه‌ی شروع‌اند، نه قانون.";
+    $("pkTask").textContent = k.t;
+    $("tiers").innerHTML = TIERS.map(([id, n, d]) => {
+      let c = "";
+      if (g) c = id === k.m ? " best" : k.ok.includes(id) ? " fine" : id === g ? " miss" : "";
+      return `<button type="button" class="tier${c}" data-t="${id}"${g ? " disabled" : ""}><b>${n}</b><small>${d}</small></button>`;
+    }).join("");
+    const w = $("why");
+    if (!g) { w.hidden = true; w.innerHTML = ""; }
+    else {
+      const head = g === k.m ? "درست است." : k.ok.includes(g) ? `قابل‌قبول؛ پیشنهاد اصلی ${name(k.m)} است.` : `پیشنهاد: ${name(k.m)}.`;
+      w.hidden = false;
+      w.innerHTML = `<b>${head}</b>${k.w}<span class="eqs">در ChatGPT: ${EQ[k.m]} · در Gemini: ${EQG[k.m]}</span>`;
+    }
+    $("pkPrev").disabled = cur === 0;
+    $("pkNext").textContent = cur === TASKS.length - 1 ? "از اول" : "کار بعدی";
+  };
+  $("tiers").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b && !ans[cur]) { ans[cur] = b.dataset.t; paint(); } });
+  $("pkPrev").addEventListener("click", () => { if (cur > 0) { cur--; paint(); } });
+  $("pkNext").addEventListener("click", () => { cur = (cur + 1) % TASKS.length; paint(); });
+  paint();
+}
+</script>
+</body>
+</html>

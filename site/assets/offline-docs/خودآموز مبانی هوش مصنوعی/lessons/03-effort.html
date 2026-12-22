@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درس ۳: میزان تلاش</title>
+<meta name="claude:search" content="Lesson 3 of a Persian AI fundamentals course: effort and thinking. An interactive dial shows how raising effort from low to max adds hidden thinking tokens before the answer, and how that changes time, cost and quality on an easy versus a hard task. Covers adaptive thinking, the five effort levels, when to use each, model versus effort, where to set it, a quiz and a glossary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/lesson.css">
+<link rel="stylesheet" href="../assets/themes.css">
+<script src="../assets/theme.js"></script>
+<style>
+.seg2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--panel);padding:4px;border-radius:12px}
+.seg2 button{min-height:44px;border:0;border-radius:9px;background:transparent;cursor:pointer;font-weight:700;font-size:15px}
+.seg2 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:12px}
+.lv button{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:14px;line-height:1.3;padding:4px}
+.lv button[aria-pressed=true]{background:var(--yellow);color:var(--on-yellow);border-color:var(--yellow)}
+.strip{display:flex;flex-wrap:wrap;gap:3px;margin-top:14px;padding:12px;border-radius:14px;background:var(--panel);min-height:76px;align-content:flex-start}
+.strip i{width:14px;height:14px;border-radius:4px;background:var(--slate);opacity:.55}
+.strip i.a{background:var(--yellow);opacity:1}
+.lgd{display:flex;gap:16px;font-size:13px;color:var(--slate);margin-top:6px;flex-wrap:wrap}
+.lgd span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;background:var(--slate);opacity:.55}
+.lgd span.a::before{background:var(--yellow);opacity:1}
+.meters{display:grid;gap:8px;margin-top:14px}
+.meters div{display:grid;grid-template-columns:minmax(0,92px) minmax(0,1fr) minmax(0,62px);gap:10px;align-items:center;font-size:14.5px}
+.meters span{height:12px;border-radius:99px;background:var(--panel2);overflow:hidden}
+.meters span i{display:block;height:100%;border-radius:99px;background:var(--ink);transition:width .3s}
+.meters div.qq span i{background:var(--yellow)}
+.meters em{font-style:normal;font-weight:700;text-align:end}
+.say{margin-top:12px;font-size:15px;line-height:1.75;padding:12px 14px;border-radius:12px;background:var(--panel)}
+
+.lvls{display:grid;gap:10px;margin-top:22px}
+.lvls > div{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.lvls b{font-size:18px}
+.lvls .dots{display:flex;gap:4px;margin-top:4px}
+.lvls .dots i{width:16px;height:6px;border-radius:3px;background:var(--panel2)}
+.lvls .dots i.f{background:var(--yellow)}
+.lvls small{color:var(--slate);font-size:14px;display:block}
+@media(max-width:760px){.lvls > div{grid-template-columns:minmax(0,1fr)}}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.grid2 > div{border-radius:16px;padding:16px;background:var(--bg);border:1px solid var(--line)}
+.grid2 > div.y{background:var(--yellow);color:var(--on-yellow);border-color:var(--yellow)}
+.grid2 small{display:block;font-size:13px;opacity:.8}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-lesson="03">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i>ه</i>خودآموز مبانی هوش مصنوعی</a>
+    <span class="sp"></span>
+    <button class="btn" data-present type="button">حالت ارائه</button>
+  </div>
+  <div class="wrap"><nav class="secnav" id="secnav" aria-label="بخش‌های درس"></nav></div>
+</header>
+
+<main>
+<section class="slide" id="s-intro" data-nav="شروع">
+  <div class="wrap two wide">
+    <div>
+      <div class="crumb"><a href="../index.html#ch1">فصل ۱: مدل‌ها و فکر کردن</a><span>·</span><span>درس ۳ از ۲۵</span></div>
+      <h1 style="margin-top:12px">سریع جواب بده، یا با دقت فکر کن؟</h1>
+      <p class="lead">مدل‌های امروزی پیش از جواب «فکر می‌کنند»: متنی درونی می‌نویسند و مسئله را گام‌به‌گام حل می‌کنند. «میزان تلاش» تعیین می‌کند این فکر کردن و کل کار چقدر مفصل باشد. تنظیم درستش یعنی کیفیت بالا در کار دشوار، و سرعت و صرفه در کار ساده.</p>
+      <ul class="goals">
+        <li>«فکر کردن» مدل چیست و چه هزینه‌ای دارد</li>
+        <li>پنج سطح تلاش و اثر هرکدام بر کیفیت، زمان و هزینه</li>
+        <li>کی کدام سطح، و رابطه‌ی «مدل» با «تلاش»</li>
+        <li>تلاش را کجا تنظیم کنیم، و چه چیزی را با تلاش نمی‌شود تنظیم کرد</li>
+      </ul>
+      <div class="meta"><span class="pill">حدود ۱۵ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز: درس ۱ و ۲</span></div>
+    </div>
+
+    <div class="demo" aria-label="اثر میزان تلاش">
+      <div class="dh"><b>نمایش: پیچ میزان تلاش</b><span class="small muted">مقدارها نمایشی و تقریبی‌اند.</span></div>
+      <div class="seg2" id="kind">
+        <button type="button" data-k="easy" aria-pressed="false">پرسش ساده</button>
+        <button type="button" data-k="hard" aria-pressed="true">مسئله‌ی دشوار</button>
+      </div>
+      <div class="lv" id="lv"></div>
+      <div class="strip" id="strip" aria-hidden="true"></div>
+      <div class="lgd"><span>توکن‌های فکر کردن (پنهان)</span><span class="a">توکن‌های پاسخ</span></div>
+      <div class="meters" id="meters"></div>
+      <div class="say" id="say" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-think" data-nav="فکر کردن">
+  <div class="wrap two">
+    <div>
+      <div class="kick">پیش از جواب</div>
+      <h2>«فکر کردن» یعنی چرک‌نویس پیش از پاک‌نویس</h2>
+      <p>مدلی که یک‌نفس جواب می‌دهد باید همه‌چیز را بار اول درست بگوید: بدون چرک‌نویس، بدون بازبینی، بدون عوض کردن راه در میانه. برای یک اثبات، یک باگ پیچیده یا یک کار چندمرحله‌ای، این کافی نیست.</p>
+      <p>پس مدل پیش از پاسخ، متنی درونی تولید می‌کند: مسئله را می‌شکند، راه‌ها را می‌سنجد، خودش را بررسی می‌کند. این هم همان تولید توکن است که در درس ۱ دیدید؛ فقط پیش از جواب و معمولاً پنهان یا خلاصه‌شده.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:2.2em">سه نکته که باید بدانید</h3>
+      <ul>
+        <li><b>فکر کردن «تطبیقی» است.</b> در مدل‌های فعلی خود مدل تصمیم می‌گیرد کی و چقدر فکر کند؛ برای «سلام» فکر نمی‌کند، برای یک مسئله‌ی دشوار مفصل فکر می‌کند.</li>
+        <li><b>هزینه دارد.</b> توکن‌های فکر کردن مثل توکن‌های پاسخ زمان می‌برند، هزینه دارند و سقف استفاده را پر می‌کنند، حتی وقتی آن‌ها را نمی‌بینید.</li>
+        <li><b>در بعضی مدل‌ها همیشه روشن است.</b> در Fable و Opus نسل فعلی نمی‌شود فکر کردن را خاموش کرد؛ تنها کنترل، میزان تلاش است.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-levels" data-nav="پنج سطح">
+  <div class="wrap">
+    <div class="kick">پیچ تنظیم</div>
+    <h2>میزان تلاش: یک پیچ برای کل پاسخ</h2>
+    <p class="lead">تلاش فقط مقدار فکر کردن را تعیین نمی‌کند؛ روی همه‌ی کار مدل اثر دارد: چقدر فکر کند، چند بار از ابزار استفاده کند، چقدر بررسی کند و چقدر توضیح بدهد. سقف دقیق نیست، یک «سیگنال رفتاری» است: در سطح پایین هم مدل روی مسئله‌ی واقعاً دشوار فکر می‌کند، فقط کمتر.</p>
+    <div class="lvls">
+      <div><div><b>کم</b><div class="dots"><i class="f"></i><i></i><i></i><i></i><i></i></div></div><span>کارآمدترین؛ صرفه‌جویی زیاد با کمی افت توانایی</span><small>چت، پرسش سریع، کارهای ساده و پرحجم، زیرعامل‌ها</small></div>
+      <div><div><b>متوسط</b><div class="dots"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div></div><span>تعادل سرعت، هزینه و کیفیت</span><small>کار روزمره، کار ایجنتی با تعریف روشن؛ پیش‌فرض Opus 5.5 و Haiku 5.5</small></div>
+      <div><div><b>زیاد</b><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div></div><span>هر قدر کار لازم دارد خرج می‌کند</span><small>استدلال پیچیده، برنامه‌نویسی دشوار؛ پیش‌فرض Fable 5.2 و Sonnet 5.5</small></div>
+      <div><div><b>خیلی زیاد</b><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div></div><span>برای کارهای طولانی و چندمرحله‌ای</span><small>کار ایجنتی و برنامه‌نویسی بیش از نیم ساعت</small></div>
+      <div><div><b>حداکثر</b><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div></div><span>بیشترین توانایی، بی‌توجه به هزینه</span><small>نادر؛ وقتی زمان و هزینه واقعاً مهم نیست. اغلب سود کمی نسبت به سطح قبل دارد</small></div>
+    </div>
+    <p class="small muted" style="margin-top:12px">پیش‌فرض‌ها برای API و طبق مستندات رسمی آذر ۱۴۰۵ است؛ هر محصول ممکن است پیش‌فرض خودش را داشته باشد.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-trade" data-nav="چه چیزی عوض می‌شود">
+  <div class="wrap two">
+    <div>
+      <div class="kick">بده‌بستان</div>
+      <h2>با بالا بردن تلاش چه چیزی عوض می‌شود؟</h2>
+      <ul>
+        <li><b>کیفیت در کار دشوار بالا می‌رود،</b> ولی نه بی‌انتها؛ بیشتر سود تا سطح «زیاد» به دست می‌آید.</li>
+        <li><b>زمان پاسخ بیشتر می‌شود؛</b> در سطح‌های بالا یک پاسخ ممکن است چند دقیقه طول بکشد.</li>
+        <li><b>توکن و هزینه بیشتر می‌شود</b> و سقف استفاده‌ی اشتراک زودتر پر می‌شود.</li>
+        <li><b>در کار ساده تقریباً هیچ سودی ندارد،</b> و گاهی مدل «زیادی فکر می‌کند»: کار را پیچیده می‌کند یا بیش از خواسته انجام می‌دهد.</li>
+        <li><b>در کار با ابزار،</b> تلاش کم یعنی فراخوانی‌های کمتر و فشرده‌تر، و تلاش زیاد یعنی بررسی بیشتر و توضیح مفصل‌تر.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="key" style="margin-top:2.2em">چیزی که تلاش عوض نمی‌کند: <b>طول پاسخ.</b> تلاش بیشتر یعنی فکر بیشتر، نه جواب بلندتر. اگر جواب کوتاه‌تر یا بلندتر می‌خواهید، در خود درخواست بگویید: «در سه جمله»، «با جزئیات کامل».</div>
+      <div class="note"><b>و یک نکته‌ی ظریف:</b>در تلاش کم، اگر می‌دانید کار چندمرحله‌ای است، گفتنش کمک می‌کند: «این کار چند مرحله دارد؛ پیش از جواب دقیق فکر کن». ولی اگر مدل مدام سطحی جواب می‌دهد، راه درست بالا بردن تلاش است، نه اصرار در متن درخواست.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-mix" data-nav="مدل یا تلاش؟">
+  <div class="wrap">
+    <div class="kick">دو پیچ، نه یکی</div>
+    <h2>مدل را عوض کنم یا تلاش را؟</h2>
+    <p class="lead">مدل و تلاش دو پیچ جدا هستند. مدل قوی با تلاش کم اغلب از مدل ضعیف‌تر با تلاش زیاد بهتر کار می‌کند، و ارزان‌تر هم تمام می‌شود. برای همین ترتیب پیشنهادی این است:</p>
+    <div class="steps">
+      <div><b>درخواست را بهتر کنید</b><br><span class="small muted">زمینه، معیار و نمونه؛ ارزان‌ترین بهبود</span></div>
+      <div><b>تلاش را یک پله بالا ببرید</b><br><span class="small muted">بدون عوض کردن مدل و گفتگو</span></div>
+      <div><b>اگر کافی نبود، مدل را بزرگ‌تر کنید</b><br><span class="small muted">مثلاً از Sonnet به Opus</span></div>
+      <div><b>برای کار ساده، برعکس عمل کنید</b><br><span class="small muted">تلاش کم‌تر یا مدل کوچک‌تر، تا وقتی کیفیت ثابت بماند</span></div>
+    </div>
+    <div class="grid2">
+      <div class="y"><b>مدل بزرگ، تلاش کم</b><small>پاسخ‌های سریع با کیفیت خوب؛ برای کار روزمره عالی است</small></div>
+      <div><b>مدل بزرگ، تلاش زیاد</b><small>برای دشوارترین کارها؛ کند و پرهزینه</small></div>
+      <div><b>مدل کوچک، تلاش کم</b><small>برای کار ساده و پرحجم؛ سریع‌ترین و ارزان‌ترین</small></div>
+      <div><b>مدل کوچک، تلاش زیاد</b><small>گاهی به درد می‌خورد؛ ولی آن را با مدل بزرگ‌تر در تلاش کم مقایسه کنید</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-where" data-nav="کجا تنظیم کنیم">
+  <div class="wrap">
+    <div class="kick">در عمل</div>
+    <h2>تلاش را کجا تنظیم کنیم؟</h2>
+    <div class="mapr">
+      <div><b>اپ‌های گفتگو</b><small>بسته به محصول و نسخه، کنار انتخاب‌گر مدل گزینه‌ای برای میزان تلاش یا «فکر کردن بیشتر» هست. اگر نیست، محصول خودش آن را تعیین می‌کند.</small></div>
+      <div><b>Claude Code و تب کدنویسی اپ دسکتاپ</b><small>میزان تلاش کنار انتخاب مدل تنظیم می‌شود و برای همان سشن می‌ماند.</small></div>
+      <div><b>API</b><small>فیلد <code>effort</code> در درخواست، با یکی از مقدارهای <code>low</code> تا <code>max</code>. بدون آن، پیش‌فرض همان مدل اعمال می‌شود.</small></div>
+      <div><b>ابزارهای دیگر</b><small>بیشتر ابزارها همین مفهوم را با نام‌هایی مثل «reasoning» یا «thinking» دارند.</small></div>
+    </div>
+    <p class="small muted" style="margin-top:14px">عوض کردن تلاش در میانه‌ی یک گفتگوی طولانی ممکن است در برخی مدل‌ها پیام بعدی را کمی کندتر کند، چون بخشی از حافظه‌ی موقت (کش) از نو ساخته می‌شود (درس ۶).</p>
+  </div>
+</section>
+
+<section class="slide" id="s-tomorrow" data-nav="از فردا">
+  <div class="wrap">
+    <div class="kick">کاربرد</div>
+    <h2>از فردا این کارها را بکنید</h2>
+    <ol class="todo">
+      <li><div><b>برای پرسش‌های سریع، تلاش کم</b><br><span class="muted">جواب زودتر می‌رسد و سقف استفاده دیرتر پر می‌شود؛ کیفیت معمولاً تفاوتی نمی‌کند.</span></div></li>
+      <li><div><b>برای کار دشوار، پیش از عوض کردن مدل، تلاش را بالا ببرید</b><br><span class="muted">یک پله بالاتر اغلب کافی است؛ حداکثر را برای موارد نادر نگه دارید.</span></div></li>
+      <li><div><b>طول جواب را در متن درخواست بگویید</b><br><span class="muted">«کوتاه»، «در یک بند»، «با همه‌ی جزئیات»؛ تلاش این را تعیین نمی‌کند.</span></div></li>
+      <li><div><b>منتظر ماندن برای جواب دشوار را طبیعی بدانید</b><br><span class="muted">در تلاش بالا، چند دقیقه فکر کردن نشانه‌ی کار است، نه گیر کردن.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz" data-nav="آزمونک">
+  <div class="wrap">
+    <div class="kick">بسنجید</div>
+    <h2>آزمونک: چهار پرسش</h2>
+    <p class="muted">گزینه‌ای را بزنید تا پاسخ درست و توضیحش را ببینید. <span class="score" id="score"></span></p>
+    <div class="quiz">
+      <div class="q" data-a="1">
+        <b>۱. جواب‌های مدل خیلی طولانی است. کدام راه درست است؟</b>
+        <div class="opts">
+          <button class="o" type="button">میزان تلاش را کم کنید.</button>
+          <button class="o" type="button">در درخواست بگویید جواب چقدر باشد، مثلاً «در سه جمله».</button>
+          <button class="o" type="button">مدل کوچک‌تری انتخاب کنید.</button>
+        </div>
+        <div class="fb">تلاش روی مقدار فکر کردن اثر دارد، نه طول پاسخ. طول را در خود درخواست تعیین کنید.</div>
+      </div>
+      <div class="q" data-a="0">
+        <b>۲. توکن‌های «فکر کردن» که نمی‌بینید، چه اثری دارند؟</b>
+        <div class="opts">
+          <button class="o" type="button">زمان می‌برند، هزینه دارند و سقف استفاده را پر می‌کنند.</button>
+          <button class="o" type="button">چون دیده نمی‌شوند، رایگان‌اند.</button>
+          <button class="o" type="button">فقط در API وجود دارند.</button>
+        </div>
+        <div class="fb">فکر کردن هم تولید توکن است؛ دیده شدن یا نشدنش هزینه را عوض نمی‌کند.</div>
+      </div>
+      <div class="q" data-a="2">
+        <b>۳. برای یک کار ساده و پرحجم (مثلاً برچسب زدن ۱۰۰۰ پیام) کدام ترکیب مناسب‌تر است؟</b>
+        <div class="opts">
+          <button class="o" type="button">بزرگ‌ترین مدل، تلاش حداکثر.</button>
+          <button class="o" type="button">مدل متوسط، تلاش خیلی زیاد.</button>
+          <button class="o" type="button">مدل کوچک یا متوسط، تلاش کم؛ با بررسی نمونه‌ای از نتایج.</button>
+        </div>
+        <div class="fb">در کار ساده، تلاش بالا سودی ندارد و فقط کند و پرهزینه است. با کمترین تنظیم شروع کنید و کیفیت را روی نمونه بسنجید.</div>
+      </div>
+      <div class="q" data-a="1">
+        <b>۴. مدل در یک تحلیل دشوار مدام سطحی جواب می‌دهد. درخواست هم روشن است. قدم بعدی؟</b>
+        <div class="opts">
+          <button class="o" type="button">ده بار در متن بنویسید «خیلی دقیق فکر کن».</button>
+          <button class="o" type="button">میزان تلاش را یک پله بالا ببرید؛ اگر کافی نبود، مدل بزرگ‌تر.</button>
+          <button class="o" type="button">گفتگو را رها کنید.</button>
+        </div>
+        <div class="fb">وقتی درخواست روشن است و جواب هنوز سطحی است، پیچ درست، میزان تلاش است؛ بعد از آن، مدل.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-words" data-nav="واژه‌نامه">
+  <div class="wrap">
+    <div class="kick">مرور</div>
+    <h2>واژه‌نامه‌ی این درس</h2>
+    <div class="gl">
+      <div><b>فکر کردن <i>thinking</i></b><p>متن درونی که مدل پیش از پاسخ تولید می‌کند تا مسئله را گام‌به‌گام حل کند.</p></div>
+      <div><b>فکر کردن تطبیقی <i>adaptive thinking</i></b><p>حالتی که خود مدل تصمیم می‌گیرد کی و چقدر فکر کند.</p></div>
+      <div><b>میزان تلاش <i>effort</i></b><p>تنظیمی که مفصل بودن کل کار مدل را تعیین می‌کند: فکر، ابزار، بررسی و توضیح.</p></div>
+      <div><b>سطح‌های تلاش <i>low … max</i></b><p>کم، متوسط، زیاد، خیلی زیاد و حداکثر.</p></div>
+      <div><b>زیادی فکر کردن <i>overthinking</i></b><p>پیچیده کردن کار ساده در تلاش بالا، بدون بهبود کیفیت.</p></div>
+      <div><b>توکن خروجی <i>output tokens</i></b><p>توکن‌هایی که مدل تولید می‌کند، از جمله فکر کردن؛ گران‌تر از توکن ورودی.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-next" data-nav="پایان درس">
+  <div class="wrap">
+    <div class="kick">پایان درس ۳ و فصل ۱</div>
+    <h2>خلاصه در یک جمله</h2>
+    <div class="key">میزان تلاش تعیین می‌کند مدل پیش از جواب چقدر فکر و بررسی کند؛ برای کار ساده کم، برای کار دشوار زیاد، و پیش از بزرگ‌تر کردن مدل، اول همین پیچ را بچرخانید. طول جواب را هم در خود درخواست بگویید.</div>
+    <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn y" id="doneBtn" type="button">این درس را خواندم</button>
+      <a class="btn" href="../index.html#toc">بازگشت به فهرست</a>
+    </div>
+    <div class="pn" id="pn"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">درس ۳ از خودآموز مبانی هوش مصنوعی. پیش‌فرض‌ها و نام سطح‌ها مربوط به آذر ۱۴۰۵ است و ممکن است تغییر کند.</div></footer>
+
+<div class="pbar" role="toolbar" aria-label="کنترل ارائه">
+  <button class="btn" id="pprev" type="button">قبلی</button>
+  <span class="cnt" id="pcnt"></span>
+  <div class="track"><i id="ptrack"></i></div>
+  <button class="btn" id="pfs" type="button">تمام‌صفحه</button>
+  <button class="btn" id="pexit" type="button">خروج</button>
+  <button class="btn main" id="pnext" type="button">بعدی</button>
+</div>
+
+<script src="../assets/course.js"></script>
+<script src="../assets/lesson.js"></script>
+<script>
+{
+  // Illustrative numbers only: the shape matters, not the values.
+  const fa = window.COURSE.fa;
+  const LV = ["کم", "متوسط", "زیاد", "خیلی زیاد", "حداکثر"];
+  const D = {
+    easy: { think: [0, 1, 2, 4, 7], ans: 10, q: [94, 95, 95, 95, 94],
+      say: ["کافی است. جواب فوری و کامل.", "فرقی با «کم» ندارد، فقط کمی کندتر.", "کیفیت همان است؛ هزینه و زمان بیشتر.", "اتلاف: فکر بیشتر، جواب همان.", "زیادی فکر کردن: کندتر و گران‌تر، بی‌هیچ سودی."] },
+    hard: { think: [6, 14, 26, 38, 52], ans: 12, q: [52, 70, 84, 89, 91],
+      say: ["سریع، ولی احتمالاً سطحی یا با خطا.", "برای مسئله‌ای با تعریف روشن ممکن است کافی باشد.", "نقطه‌ی تعادل خوب: بیشتر سود کیفیت تا همین‌جاست.", "برای کارهای طولانی و چندمرحله‌ای ارزش دارد.", "کمی بهتر از «خیلی زیاد»، با هزینه و زمان خیلی بیشتر."] }
+  };
+  let k = "hard", l = 2;
+  const $ = id => document.getElementById(id);
+  const paint = () => {
+    const d = D[k], th = d.think[l], tot = th + d.ans, base = d.think[0] + d.ans, maxTot = D.hard.think[4] + D.hard.ans;
+    $("kind").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+    $("lv").innerHTML = LV.map((n, i) => `<button type="button" data-l="${i}" aria-pressed="${i === l}">${n}</button>`).join("");
+    $("strip").innerHTML = "<i></i>".repeat(th) + '<i class="a"></i>'.repeat(d.ans);
+    const rows = [["کیفیت", d.q[l], fa(d.q[l]) + "٪", "qq"], ["زمان", tot / maxTot * 100, "×" + fa((tot / base).toFixed(1)).replace(".", "٫"), ""], ["هزینه", tot / maxTot * 100, "×" + fa((tot / base).toFixed(1)).replace(".", "٫"), ""]];
+    $("meters").innerHTML = rows.map(([n, w, v, c]) => `<div class="${c}">${n}<span><i style="width:${w}%"></i></span><em>${v}</em></div>`).join("");
+    $("say").textContent = d.say[l];
+  };
+  $("kind").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) { k = b.dataset.k; paint(); } });
+  $("lv").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if (b) { l = +b.dataset.l; paint(); } });
+  paint();
+}
+</script>
+</body>
+</html>

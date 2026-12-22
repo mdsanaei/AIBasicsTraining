@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درس ۴: توکن، و چرا فارسی گران‌تر است</title>
+<meta name="claude:search" content="Lesson 4 of a Persian AI fundamentals course: tokens. Measured on Claude Opus 5.5 in December 2026: a 77-word English purchasing request is 124 tokens and the same request in Persian is 293 (2.4 times). Replacing half-spaces with spaces saves about 7 percent, Arabic ye and kaf change almost nothing, and Persian digits cost about 2.5 times Latin digits. Also shows real token splits from OpenAI's published o200k tokenizer and compares Claude with GPT counts (Persian is 1.3 times English in o200k, 2.4 in Claude). Covers why tokenizers split Persian into more pieces, the effect on the context window, usage limits, cost and speed, input, output and thinking tokens, where to see token counts in Claude, ChatGPT and Gemini, a guess-first comparison game, a token estimator for pasted text, practical habits, a quiz and a glossary.">
+<link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/look.js"></script>
+<style>
+.gopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.gopts button,.pair button{border-radius:12px;padding:12px 10px;background:var(--panel);border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;color:inherit;line-height:1.5}
+.gopts button:disabled,.pair button:disabled{cursor:default}
+.gopts .best,.pair .best{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:var(--ok)}
+.gopts .miss,.pair .miss{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border-color:var(--bad)}
+@media(max-width:600px){.gopts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.why{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel);font-size:15px;line-height:1.8}
+.why b{display:block}
+.pnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+.bars{display:grid;gap:12px;margin-top:18px}
+.bars > div{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr) minmax(0,70px);gap:12px;align-items:center;font-size:15px}
+.bars span{height:22px;border-radius:8px;background:var(--panel2);overflow:hidden}
+.bars span i{display:block;height:100%;background:var(--ink);border-radius:8px}
+.bars .fa span i{background:var(--yellow)}
+.bars em{font-style:normal;font-weight:700;text-align:end}
+.txt{font-size:14.5px;line-height:1.85;padding:12px 14px;border-radius:12px;background:var(--panel);margin-top:10px}
+.txt.ltr{direction:ltr;text-align:left}
+
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.pairs > div{border-radius:12px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);font-size:14.5px;line-height:1.85}
+.pairs > div b{display:block;font-size:13px;color:var(--slate)}
+.pairs .ltr{direction:ltr;text-align:left}
+@media(max-width:600px){.pairs{grid-template-columns:minmax(0,1fr)}}
+.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}}
+
+.toks .zw{display:inline-block;width:3px;height:1em;margin:0 2px;vertical-align:-2px;border-radius:2px;background:var(--bad)}
+.cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start}
+.cmp th{font-size:13px;color:var(--slate)}
+.cmp td b{font-size:17px}
+.est textarea{width:100%;min-height:130px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit;font:inherit;font-size:15px;line-height:1.8;padding:10px 12px;resize:vertical}
+.estout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.estout div{border-radius:12px;padding:12px;background:var(--panel);text-align:center}
+.estout b{display:block;font-size:24px}
+.estout small{font-size:13px;color:var(--slate)}
+@media(max-width:600px){.estout{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-lesson="04">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i>ه</i>خودآموز کاربردی هوش مصنوعی</a>
+    <span class="sp"></span>
+    <button class="btn" data-present type="button">حالت ارائه</button>
+  </div>
+</header>
+
+<main>
+<section class="slide" id="s-intro" data-nav="شروع">
+  <div class="wrap two wide">
+    <div>
+      <div class="crumb"><a href="../index.html#ch2">فصل ۲: توکن و زمینه</a><span>·</span><span>درس ۴ از ۳۱</span></div>
+      <h1 style="margin-top:12px">چرا متن فارسی بیش از دو برابر «جا» می‌گیرد؟</h1>
+      <p class="lead">مدل متن را با واحدی به نام «توکن» <span class="en">Token</span> می‌خواند و می‌نویسد (درس ۱). در این درس توکن‌ها را واقعاً می‌شماریم: یک متن، به فارسی و انگلیسی، با نیم‌فاصله و بی‌نیم‌فاصله، با عدد فارسی و لاتین.</p>
+      <div class="meta"><span class="pill">حدود ۱۵ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز: درس ۱</span></div>
+    </div>
+    <div class="key">پاسخ کوتاه این درس: در اندازه‌گیری ما، همان متن به فارسی ۲٫۴ برابر انگلیسی توکن شد. پس پنجره‌ی زمینه زودتر پر می‌شود، سقف استفاده زودتر می‌رسد و جواب فارسی کندتر نوشته می‌شود. بیشترین صرفه‌جویی از کوتاه خواستن جواب و لاتین نوشتن عددهای داده می‌آید، نه از دست بردن در فارسی.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-goals">
+  <div class="wrap">
+    <div class="kick">در این درس</div>
+    <h2>پنج چیزی که یاد می‌گیرید</h2>
+    <ul class="goals">
+      <li>چرا فارسی به تکه‌های بیشتری شکسته می‌شود</li>
+      <li>عددهای واقعی: فارسی، انگلیسی، نیم‌فاصله، «ی/ک» عربی و رقم‌ها</li>
+      <li>توکن بیشتر در عمل یعنی چه: جا، سقف، هزینه و سرعت</li>
+      <li>توکن ورودی، خروجی و «فکر»، و کجا شمارشان را ببینیم</li>
+      <li>چند عادت ساده که واقعاً توکن کم می‌کند</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="s-recap" data-nav="توکن چیست؟">
+  <div class="wrap">
+    <div class="kick">یادآوری درس ۱</div>
+    <h2>توکن نه حرف است، نه واژه</h2>
+    <p class="lead">مدل متن را تکه‌تکه می‌خواند و تکه‌تکه می‌نویسد. هر تکه یک توکن است: گاهی یک واژه‌ی کامل، گاهی بخشی از واژه، گاهی فقط یک حرف یا یک رقم.</p>
+    <p>همه‌چیز با توکن شمرده می‌شود: اندازه‌ی «میز کار» مدل، یعنی پنجره‌ی زمینه <span class="en">Context Window</span>؛ سقف استفاده‌ی اشتراک؛ قیمت API؛ و زمانی که نوشتن جواب طول می‌کشد. پس اگر یک زبان توکن بیشتری بخورد، همه‌ی این‌ها برایش زودتر تمام می‌شود.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-why" data-nav="چرا فارسی بیشتر؟">
+  <div class="wrap">
+    <div class="kick">توکن‌ساز</div>
+    <h2>تکه‌ی پرکاربرد یک توکن، تکه‌ی کم‌کاربرد چند توکن</h2>
+    <p class="lead">پیش از آموزش مدل، برنامه‌ای به نام توکن‌ساز <span class="en">Tokenizer</span> از روی حجم عظیمی متن، فهرستی از پرتکرارترین تکه‌ها می‌سازد. این فهرست «واژگان» <span class="en">Vocabulary</span> مدل است.</p>
+    <ul class="goals">
+      <li><span>تکه‌ای که در آن متن‌ها <b>زیاد</b> دیده شده، یک توکن می‌شود؛ مثل واژه‌ی انگلیسی «company».</span></li>
+      <li><span>تکه‌ای که <b>کم</b> دیده شده، به چند تکه‌ی کوچک‌تر شکسته می‌شود.</span></li>
+      <li><span>بیشتر متن‌های دنیا انگلیسی‌اند، پس واژه‌های رایج انگلیسی معمولاً یک توکن‌اند و واژه‌های فارسی معمولاً چند تکه.</span></li>
+    </ul>
+    <p class="small muted">هر شرکت توکن‌ساز خودش را دارد؛ Claude، ChatGPT و Gemini یک متن را به تعداد متفاوتی توکن می‌شکنند. عددهای این درس برای Claude است.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-split" data-nav="تکه‌ها را ببینید">
+  <div class="wrap">
+    <div class="kick">یک توکن‌ساز واقعی</div>
+    <h2>یک جمله، تکه‌به‌تکه</h2>
+    <p class="lead">Anthropic توکن‌ساز مدل‌های امروزی Claude را منتشر نکرده است، پس مرز تکه‌های Claude را نمی‌شود دقیق نشان داد. ولی OpenAI توکن‌ساز خودش را منتشر کرده است. این‌ها تکه‌های واقعی همان جمله در توکن‌ساز <span class="en">o200k</span> است که مدل‌های GPT از GPT-4o به بعد به کار می‌برند:</p>
+    <div class="two">
+      <div class="card"><h3>انگلیسی · ۱۳ توکن</h3><div class="toks ltr"><span>Our</span><span> company</span><span> plans</span><span> to</span><span> buy</span><span> one</span><span> hundred</span><span> laptops</span><span> for</span><span> the</span><span> new</span><span> branch</span><span>.</span></div></div>
+      <div class="card"><h3>فارسی · ۱۹ توکن</h3><div class="toks"><span>شر</span><span>کت</span><span> ما</span><span> قصد</span><span> دارد</span><span> برای</span><span> شعب</span><span>ه</span><span><i class="zw" title="نیم‌فاصله"></i>ی</span><span> جدید</span><span> صد</span><span> دستگاه</span><span> لپ</span><span><i class="zw" title="نیم‌فاصله"></i></span><span>تا</span><span>پ</span><span> بخ</span><span>رد</span><span>.</span></div></div>
+    </div>
+    <p class="small muted">هر رنگ یک توکن است. خط قرمز باریک یعنی نیم‌فاصله. تکه‌ها با فاصله‌ی پیش از واژه شروع می‌شوند، چون فاصله هم جزء توکن است.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-split2">
+  <div class="wrap">
+    <div class="kick">یک توکن‌ساز واقعی</div>
+    <h2>واژه‌ی کم‌کاربرد و رقم، تکه‌های بیشتر</h2>
+    <div class="two">
+      <div class="card"><h3>یک واژه‌ی مرکب · ۷ توکن</h3><div class="toks"><span>ت</span><span>أ</span><span>مین</span><span><i class="zw" title="نیم‌فاصله"></i>کن</span><span>نده</span><span><i class="zw" title="نیم‌فاصله"></i>های</span><span> مختلف</span></div><p class="small muted">«مختلف» پرکاربرد است و یک توکن شد؛ «تأمین‌کننده‌های» به شش تکه شکست.</p></div>
+      <div class="card"><h3>رقم فارسی · ۲۱ توکن</h3><div class="toks"><span>ف</span><span>اک</span><span>تور</span><span> </span><span>۱۴</span><span>۰</span><span>۵</span><span>۰</span><span>۹</span><span>۳۰</span><span>۱</span><span>۷</span><span> مبلغ</span><span> </span><span>۴</span><span>۲</span><span>۸</span><span>۰۰</span><span>۰</span><span>۰۰</span><span>۰</span></div><h3 style="margin-top:12px">رقم لاتین · ۱۳ توکن</h3><div class="toks"><span>ف</span><span>اک</span><span>تور</span><span> </span><span>140</span><span>509</span><span>301</span><span>7</span><span> مبلغ</span><span> </span><span>428</span><span>000</span><span>000</span></div></div>
+    </div>
+    <p class="small muted">توکن‌ساز OpenAI، نسخه‌ی o200k؛ تکه‌های Claude فرق دارد، ولی الگو همین است: هرچه تکه‌ای در متن‌های آموزشی کمتر دیده شده باشد، ریزتر شکسته می‌شود.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-guess" data-nav="حدس بزنید">
+  <div class="wrap">
+    <div class="kick">اول حدس بزنید</div>
+    <h2>همان متن به فارسی، چند برابر توکن؟</h2>
+    <p class="lead">یک درخواست خرید حدوداً ۷۵ واژه‌ای را یک بار به انگلیسی و یک بار به فارسی به Claude دادیم. به نظر شما نسخه‌ی فارسی چند برابر توکن شد؟</p>
+    <div class="demo" aria-label="حدس نسبت توکن فارسی به انگلیسی">
+      <div class="gopts" id="gopts">
+        <button type="button" data-g="0">تقریباً برابر</button>
+        <button type="button" data-g="1">حدود ۱٫۵ برابر</button>
+        <button type="button" data-g="2">بین ۲ و ۳ برابر</button>
+        <button type="button" data-g="3">۴ برابر یا بیشتر</button>
+      </div>
+      <div class="why" id="gwhy" aria-live="polite" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-measure" data-nav="اندازه‌گیری واقعی">
+  <div class="wrap">
+    <div class="kick">اندازه‌گیری واقعی</div>
+    <h2>۱۲۴ توکن در برابر ۲۹۳ توکن</h2>
+    <div class="bars">
+      <div>انگلیسی<span><i style="width:42%"></i></span><em>۱۲۴</em></div>
+      <div class="fa">فارسی<span><i style="width:100%"></i></span><em>۲۹۳</em></div>
+    </div>
+    <p style="margin-top:16px">جالب اینکه متن فارسی حتی چند حرف <b>کوتاه‌تر</b> بود (۴۰۵ نویسه در برابر ۴۴۱). ولی هر واژه‌ی فارسی به‌طور میانگین حدود ۴ توکن شد و هر واژه‌ی انگلیسی حدود ۱٫۶ توکن.</p>
+    <p class="small muted">روش: هر متن را به Claude Opus 5.5 دادیم و افزایش شمار توکن ورودی را خواندیم. هر اندازه‌گیری دو بار تکرار شد و هر دو بار همان عدد آمد. آذر ۱۴۰۵. مدل دیگر یا نسخه‌ی دیگر ممکن است عدد کمی متفاوت بدهد، ولی جهت همین است.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-measure2">
+  <div class="wrap">
+    <div class="kick">متن‌هایی که شمردیم</div>
+    <h2>یک درخواست، دو زبان</h2>
+    <div class="pairs">
+      <div class="ltr"><b>English · 124 tokens</b>Our company plans to buy one hundred laptops for the new branch. We received three offers from different suppliers. The first offer has the highest unit price, but its shipping is free. …</div>
+      <div><b>فارسی · ۲۹۳ توکن</b>شرکت ما قصد دارد برای شعبه‌ی جدید صد دستگاه لپ‌تاپ بخرد. سه پیشنهاد از تأمین‌کننده‌های مختلف دریافت کرده‌ایم. پیشنهاد اول بالاترین قیمت واحد را دارد، ولی ارسال آن رایگان است. …</div>
+    </div>
+    <p class="small muted" style="margin-top:12px">این همان مسئله‌ی خرید لپ‌تاپ درس ۳ است. متن کامل هر دو نسخه در شمارش آمده بود.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-compare" data-nav="Claude و GPT">
+  <div class="wrap">
+    <div class="kick">همه‌ی توکن‌سازها یکسان نیستند</div>
+    <h2>همان متن‌ها، در Claude و در توکن‌ساز GPT</h2>
+    <table class="cmp">
+      <thead><tr><th>متن</th><th>Claude Opus 5.5</th><th>GPT (o200k)</th></tr></thead>
+      <tbody>
+        <tr><td>درخواست خرید، انگلیسی</td><td><b>۱۲۴</b></td><td><b>۸۵</b></td></tr>
+        <tr><td>همان درخواست، فارسی</td><td><b>۲۹۳</b></td><td><b>۱۱۱</b></td></tr>
+        <tr><td>فارسی به انگلیسی</td><td><b>۲٫۴ برابر</b></td><td><b>۱٫۳ برابر</b></td></tr>
+        <tr><td>با «ي/ك» عربی</td><td><b>۱٪ بیشتر</b></td><td><b>۳۲٪ بیشتر</b></td></tr>
+        <tr><td>رقم فارسی به لاتین</td><td><b>۲٫۵ برابر</b></td><td><b>۱٫۶ برابر</b></td></tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin-top:12px">توکن هر شرکت واحد خودش است و قیمتش هم فرق دارد؛ پس از این جدول نتیجه نگیرید کدام ارزان‌تر است. نتیجه‌ی درست این است: «جریمه‌ی فارسی» به توکن‌ساز بستگی دارد و در Claude بیشتر است. Gemini را اندازه نگرفته‌ایم.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-effects" data-nav="در عمل یعنی چه؟">
+  <div class="wrap">
+    <div class="kick">۲٫۴ برابر توکن</div>
+    <h2>در عمل یعنی چه؟</h2>
+    <div class="mapr">
+      <div><b>میز زودتر پر می‌شود</b><small>پنجره‌ی زمینه را با توکن می‌سنجند. سندی که به انگلیسی جا می‌شود، ممکن است به فارسی جا نشود؛ و گفتگوی فارسی زودتر به حدی می‌رسد که مدل چیزهای قبلی را کم‌دقت‌تر می‌بیند (درس ۵).</small></div>
+      <div><b>سقف زودتر می‌رسد</b><small>سقف استفاده‌ی اشتراک ماهانه، یعنی حداکثر کاری که در چند ساعت یا یک هفته اجازه دارید، هم با توکن حساب می‌شود (درس ۱۴).</small></div>
+      <div><b>API گران‌تر است</b><small>در API پول را به‌ازای هر میلیون توکن می‌دهید؛ همان کار به فارسی حدود ۲٫۴ برابر.</small></div>
+      <div><b>جواب کندتر نوشته می‌شود</b><small>مدل جواب را توکن‌به‌توکن می‌نویسد. جوابی با همان محتوا، به فارسی تقریباً ۲٫۴ برابر توکن دارد، پس تقریباً همان‌قدر بیشتر طول می‌کشد.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-pairs" data-nav="بازی: کدام بیشتر؟">
+  <div class="wrap">
+    <div class="kick">اول حدس بزنید</div>
+    <h2>کدام توکن بیشتری می‌خورد؟</h2>
+    <div class="demo" aria-label="بازی مقایسه‌ی توکن">
+      <div class="dh"><b id="prNo"></b><span class="small muted" id="prScore"></span></div>
+      <div class="pairs" id="prTexts"></div>
+      <div class="pair" id="prBtns"></div>
+      <div class="why" id="prWhy" aria-live="polite" hidden></div>
+      <div class="pnav"><button class="btn" type="button" id="prPrev">قبلی</button><button class="btn y" type="button" id="prNext">بعدی</button></div>
+    </div>
+    <p class="small muted" style="margin-top:10px">همه‌ی عددها اندازه‌گیری واقعی با Claude Opus 5.5 است. «تقریباً برابر» یعنی کمتر از ۱۰٪ فرق.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-zwnj" data-nav="نیم‌فاصله">
+  <div class="wrap">
+    <div class="kick">نتیجه‌ی ۱</div>
+    <h2>نیم‌فاصله را برای صرفه‌جویی حذف نکنید</h2>
+    <p class="lead">نیم‌فاصله <span class="en">ZWNJ</span>، مخفف Zero Width Non-Joiner، نویسه‌ای بی‌پهناست که نمی‌گذارد دو حرف به هم بچسبند؛ همان که «می‌شود» را از «میشود» جدا می‌کند. وقتی در متن فارسی همه‌ی نیم‌فاصله‌ها را فاصله‌ی معمولی کردیم، شمار توکن از ۲۹۳ به ۲۷۳ رسید: فقط ۷٪ کمتر.</p>
+    <p>این صرفه‌جویی ارزشش را ندارد. «می شود» و «کرده ایم» متن را برای خواننده‌ی انسانی بدتر می‌کند، و خروجی مدل هم معمولاً از سبک ورودی پیروی می‌کند. فارسی درست بنویسید؛ صرفه‌جویی واقعی جای دیگری است.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-arabic" data-nav="ی و ک عربی">
+  <div class="wrap">
+    <div class="kick">نتیجه‌ی ۲</div>
+    <h2>«ي» و «ك» عربی: مشکل توکن نیست، مشکل جستجوست</h2>
+    <p class="lead">وقتی «ی» و «ک» فارسی را با شکل عربی‌شان عوض کردیم، توکن‌های Claude تقریباً عوض نشد: ۲۹۶ در برابر ۲۹۳. در توکن‌ساز GPT همین تغییر ۳۲٪ توکن اضافه کرد.</p>
+    <p>ولی برای رایانه «علي» و «علی» دو واژه‌ی متفاوت‌اند. اگر داده‌ای از سامانه‌ای قدیمی، فایل اکسل یا وب‌سایت عربی بیاید، جستجو، فیلتر و شمارش ممکن است بی‌صدا اشتباه شود؛ مثلاً مشتری «علي» در فهرست «علی»‌ها شمرده نشود.</p>
+    <div class="ask good">در این فهرست مشتری‌ها، پیش از هر شمارش یا گروه‌بندی، «ي» و «ك» عربی را به «ی» و «ک» فارسی تبدیل کن و بگو چند مورد را تبدیل کردی.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-digits" data-nav="رقم‌ها">
+  <div class="wrap">
+    <div class="kick">نتیجه‌ی ۳</div>
+    <h2>رقم فارسی حدود ۲٫۵ برابر رقم لاتین</h2>
+    <p class="lead">یک تکه‌متن فاکتور با ۹۶ رقم را دو بار شمردیم: با رقم فارسی ۲۵۷ توکن، با رقم لاتین ۱۰۳ توکن.</p>
+    <div class="bars">
+      <div>رقم لاتین<span><i style="width:40%"></i></span><em>۱۰۳</em></div>
+      <div class="fa">رقم فارسی<span><i style="width:100%"></i></span><em>۲۵۷</em></div>
+    </div>
+    <p style="margin-top:14px">پس برای داده‌ی عددی، یعنی جدول، فاکتور، گزارش مالی و خروجی سامانه‌ها، رقم لاتین بدهید. در متن نهایی که برای خواننده‌ی فارسی‌زبان است، رقم فارسی مشکلی ندارد.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-where" data-nav="توکن‌ها کجا می‌روند؟">
+  <div class="wrap">
+    <div class="kick">جای اصلی مصرف</div>
+    <h2>پیام شما کوچک است؛ پیوست‌ها و جواب‌ها بزرگ‌اند</h2>
+    <p class="lead">لازم نیست درخواستتان را برای صرفه‌جویی به انگلیسی ترجمه کنید. یک درخواست معمولی چند صد توکن است؛ آنچه واقعاً توکن می‌خورد این‌هاست:</p>
+    <ul class="goals">
+      <li><span><b>پیوست‌ها:</b> یک سند ۲۰ صفحه‌ای فارسی می‌تواند ده‌ها هزار توکن باشد.</span></li>
+      <li><span><b>تاریخچه‌ی گفتگو:</b> در هر پیام، کل گفتگوی قبلی دوباره خوانده می‌شود (درس ۵ و ۶).</span></li>
+      <li><span><b>جواب‌های بلند</b> و «فکر کردن» مدل (درس ۳).</span></li>
+    </ul>
+    <p>درخواست را به زبانی بنویسید که دقیق‌تر می‌نویسید. دقت درخواست از چند صد توکن مهم‌تر است.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-io" data-nav="ورودی و خروجی">
+  <div class="wrap">
+    <div class="kick">سه نوع توکن</div>
+    <h2>ورودی، خروجی و «فکر»: قیمت یکسان ندارند</h2>
+    <div class="mapr">
+      <div><b>توکن ورودی <span class="en">Input Tokens</span></b><small>هرچه مدل می‌خواند: پیام شما، پیوست‌ها، تاریخچه، دستورالعمل‌ها.</small></div>
+      <div><b>توکن خروجی <span class="en">Output Tokens</span></b><small>هرچه مدل می‌نویسد. در API، Claude Opus 5.5 برای هر میلیون توکن ورودی ۴ دلار و برای هر میلیون توکن خروجی ۲۰ دلار می‌گیرد: خروجی ۵ برابر.</small></div>
+      <div><b>توکن «فکر» <span class="en">Thinking Tokens</span></b><small>متن درونی مدل پیش از جواب (درس ۳). قیمت جداگانه ندارد: با قیمت خروجی حساب می‌شود، حتی وقتی آن را نمی‌بینید.</small></div>
+    </div>
+    <p class="small muted">در API ChatGPT و Gemini هم همین سه نوع هست، خروجی گران‌تر از ورودی است و توکن فکر به‌عنوان خروجی حساب می‌شود؛ عددها فرق می‌کند. قیمت‌های Claude از صفحه‌ی رسمی قیمت، آذر ۱۴۰۵.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-io2">
+  <div class="wrap">
+    <div class="kick">نتیجه</div>
+    <h2>جواب فارسیِ بلند، دو بار گران است</h2>
+    <p class="lead">یک بار چون خروجی گران‌تر از ورودی است، و یک بار چون همان محتوا به فارسی ۲٫۴ برابر توکن دارد. پس مؤثرترین صرفه‌جویی، <b>کوتاه خواستن جواب</b> است.</p>
+    <div class="ask bad">درباره‌ی مزایا و معایب این سه پیشنهاد توضیح بده.</div>
+    <div class="ask good">این سه پیشنهاد را در یک جدول مقایسه کن (قیمت کل، زمان تحویل، ریسک) و در آخر، در حداکثر سه خط بگو کدام را پیشنهاد می‌کنی و چرا.</div>
+    <p class="small muted">در اشتراک ماهانه پول اضافه نمی‌دهید، ولی سقف استفاده با همین توکن‌ها پر می‌شود.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-est" data-nav="آزمایش: متن شما">
+  <div class="wrap">
+    <div class="kick">آزمایش کنید</div>
+    <h2>متن خودتان چند توکن است؟</h2>
+    <div class="demo est" aria-label="تخمین شمار توکن">
+      <label for="estIn" class="small muted">یک متن را اینجا بچسبانید یا بنویسید. متن از مرورگر شما بیرون نمی‌رود.</label>
+      <textarea id="estIn" dir="auto">شرکت ما قصد دارد برای شعبه‌ی جدید صد دستگاه لپ‌تاپ بخرد. فاکتور شماره‌ی ۱۴۰۵۰۹۳۰۱۷ به مبلغ ۴۲۸۰۰۰۰۰۰ ریال است.</textarea>
+      <div class="estout">
+        <div><b id="estN">۰</b><small>توکن، حدوداً</small></div>
+        <div><b id="estW">۰</b><small>از پنجره‌ی یک‌میلیونی Claude</small></div>
+        <div><b id="estL">۰</b><small>اگر رقم‌ها لاتین بودند</small></div>
+      </div>
+      <p class="small muted" style="margin-top:10px">این تخمین برای Claude است، نه شمارش واقعی: از نرخ‌هایی که در این درس اندازه گرفتیم ساخته شده (هر حرف فارسی حدود ۰٫۹ توکن، هر حرف لاتین حدود ۰٫۳۵، هر رقم فارسی حدود ۲٫۳ و هر رقم لاتین حدود ۰٫۷). خطای ۲۰٪ عادی است.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-count" data-nav="کجا بشماریم؟">
+  <div class="wrap">
+    <div class="kick">شمار واقعی · Claude</div>
+    <h2>Claude شمارنده‌ی تصویری رسمی ندارد</h2>
+    <div class="mapr">
+      <div><b>claude.ai و اپ Claude</b><small>شمارنده‌ای نشان نمی‌دهد؛ فقط وقتی به سقف نزدیک شوید هشدار می‌دهد.</small></div>
+      <div><b>Claude Code</b><small>دستور <code dir="ltr">/context</code> نشان می‌دهد پنجره‌ی زمینه چقدر پر است و چه چیزی آن را پر کرده (درس ۵).</small></div>
+      <div><b>API Claude: شمارش رسمی</b><small>یک درخواست جداگانه به نام شمارش توکن <span class="en">count_tokens</span> هست که رایگان است و عدد دقیق هر مدل را می‌دهد؛ ولی حساب Claude Console و کلید API می‌خواهد.</small></div>
+      <div><b>ابزارهای دیگران</b><small>مثلاً «Claude Token Counter» از Simon Willison همان شمارش رسمی را با کلید خودتان صدا می‌زند و مدل‌ها را مقایسه می‌کند. ابزارهایی که ادعا می‌کنند «مرز تکه‌های Claude» را نشان می‌دهند، تقریبی‌اند، چون توکن‌ساز فعلی منتشر نشده است.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-count2">
+  <div class="wrap">
+    <div class="kick">شمار واقعی · ChatGPT و Gemini</div>
+    <h2>OpenAI توکن‌سازش را منتشر کرده است</h2>
+    <div class="mapr">
+      <div><b>ChatGPT</b><small>صفحه‌ی Tokenizer در مستندات OpenAI متن را می‌گیرد، توکن‌ها را رنگی نشان می‌دهد و می‌شمارد. اسلایدهای «تکه‌به‌تکه» همین درس با همان توکن‌ساز ساخته شده‌اند. عددش برای مدل‌های OpenAI است، نه Claude.</small></div>
+      <div><b>Gemini</b><small>Google AI Studio شمار توکن را کنار جعبه‌ی پیام نشان می‌دهد؛ برای مدل‌های Gemini.</small></div>
+      <div><b>برای Claude چه کنیم؟</b><small>اگر کلید API ندارید، تخمین‌گر همین درس کافی است. برای کار روزمره عدد دقیق لازم نیست؛ مهم این است که بدانید چه چیزی زیاد توکن می‌خورد.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-tomorrow" data-nav="از فردا">
+  <div class="wrap">
+    <div class="kick">از فردا</div>
+    <h2>چهار عادتی که واقعاً توکن کم می‌کند</h2>
+    <ol class="todo">
+      <li><div><b>جواب را کوتاه و با قالب مشخص بخواهید</b><br><span class="muted">«در حداکثر ۵ خط»، «فقط جدول»، «بدون مقدمه».</span></div></li>
+      <li><div><b>داده‌ی عددی را با رقم لاتین بدهید</b><br><span class="muted">جدول، فاکتور، خروجی سامانه: ۲٫۵ برابر کم‌مصرف‌تر.</span></div></li>
+      <li><div><b>فقط بخش لازم سند را بدهید</b><br><span class="muted">نه کل ۲۰۰ صفحه، وقتی سؤال درباره‌ی فصل ۳ است.</span></div></li>
+      <li><div><b>اصطلاح فنی، کد، نام فایل و پیغام خطا را همان‌طور که هست بگذارید</b><br><span class="muted">ترجمه‌اش هم توکن بیشتری می‌خورد و هم مدل را از متن اصلی دور می‌کند.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide" id="s-tomorrow2">
+  <div class="wrap">
+    <div class="kick">از فردا</div>
+    <h2>و دو کاری که لازم نیست</h2>
+    <ul class="goals">
+      <li><span><b>ترجمه‌ی درخواست به انگلیسی:</b> درخواست کوچک است؛ اگر فارسی دقیق‌تر می‌نویسید، فارسی بنویسید.</span></li>
+      <li><span><b>حذف نیم‌فاصله یا شکستن فارسی:</b> ۷٪ صرفه‌جویی، به بهای متن بد.</span></li>
+    </ul>
+    <div class="note"><b>یک استثنا</b>اگر جوابی بلند را فقط برای کار خودتان می‌خواهید و انگلیسی را راحت می‌خوانید، جواب انگلیسی تقریباً ۲٫۴ برابر کم‌مصرف‌تر و سریع‌تر است. متنی که برای همکار یا مشتری است، فارسی بخواهید.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz" data-nav="آزمونک">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۱ از ۴</div>
+    <div class="quiz">
+      <div class="q" data-a="1">
+        <b>چرا یک متن فارسی بیشتر از همان متن انگلیسی توکن می‌شود؟</b>
+        <div class="opts">
+          <button class="o" type="button">چون متن فارسی حرف‌های بیشتری دارد.</button>
+          <button class="o" type="button">چون واژه‌های فارسی کمتر در متن‌های ساخت توکن‌ساز بوده‌اند و به تکه‌های بیشتری شکسته می‌شوند.</button>
+          <button class="o" type="button">چون مدل متن فارسی را دو بار می‌خواند.</button>
+        </div>
+        <div class="fb">در اندازه‌گیری ما متن فارسی حتی کوتاه‌تر بود؛ مشکل در تکه‌تکه شدن است.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz2">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۲ از ۴</div>
+    <div class="quiz">
+      <div class="q" data-a="2">
+        <b>کدام کار بیشترین توکن را صرفه‌جویی می‌کند؟</b>
+        <div class="opts">
+          <button class="o" type="button">حذف نیم‌فاصله‌ها از درخواست.</button>
+          <button class="o" type="button">ترجمه‌ی درخواست سه‌خطی به انگلیسی.</button>
+          <button class="o" type="button">خواستن جواب کوتاه با قالب مشخص.</button>
+        </div>
+        <div class="fb">جواب‌ها بلندترند و توکن خروجی ۵ برابر گران‌تر است؛ دو گزینه‌ی دیگر چند ده توکن صرفه‌جویی می‌کنند.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz3">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۳ از ۴</div>
+    <div class="quiz">
+      <div class="q" data-a="1">
+        <b>جدولی با ۵۰۰ عدد را برای تحلیل می‌دهید. عددها چطور باشند؟</b>
+        <div class="opts">
+          <button class="o" type="button">با رقم فارسی، چون مدل فارسی است.</button>
+          <button class="o" type="button">با رقم لاتین.</button>
+          <button class="o" type="button">فرقی ندارد.</button>
+        </div>
+        <div class="fb">در اندازه‌گیری ما رقم فارسی حدود ۲٫۵ برابر رقم لاتین توکن داشت.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz4">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۴ از ۴</div>
+    <div class="quiz">
+      <div class="q" data-a="0">
+        <b>در فایل مشتری‌ها هم «علي» هست و هم «علی». مشکل اصلی چیست؟</b>
+        <div class="opts">
+          <button class="o" type="button">جستجو، فیلتر و شمارش ممکن است بی‌صدا اشتباه شود.</button>
+          <button class="o" type="button">توکن خیلی بیشتری مصرف می‌شود.</button>
+          <button class="o" type="button">مشکلی نیست؛ مدل خودش می‌فهمد.</button>
+        </div>
+        <div class="fb">فرق توکنی تقریباً صفر بود (۲۹۶ در برابر ۲۹۳)؛ خطر در یکسان نبودن داده است.</div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:14px"><span class="score" id="score"></span></p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-words" data-nav="واژه‌نامه">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۱ از ۲</div>
+    <h2>توکن و توکن‌ساز</h2>
+    <div class="gl">
+      <div><b>توکن <i>Token</i></b><p>تکه‌ای از متن که مدل با آن می‌خواند و می‌نویسد.</p></div>
+      <div><b>توکن‌ساز <i>Tokenizer</i></b><p>برنامه‌ای که متن را به توکن می‌شکند؛ هر شرکت مال خودش را دارد.</p></div>
+      <div><b>واژگان <i>Vocabulary</i></b><p>فهرست همه‌ی تکه‌هایی که توکن‌ساز می‌شناسد.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s-words2">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۲ از ۲</div>
+    <h2>انواع توکن</h2>
+    <div class="gl">
+      <div><b>توکن ورودی <i>Input Tokens</i></b><p>هرچه مدل می‌خواند: پیام، پیوست، تاریخچه.</p></div>
+      <div><b>توکن خروجی <i>Output Tokens</i></b><p>هرچه مدل می‌نویسد؛ گران‌تر از ورودی.</p></div>
+      <div><b>نیم‌فاصله <i>ZWNJ: Zero Width Non-Joiner</i></b><p>نویسه‌ای بی‌پهنا که نمی‌گذارد دو حرف به هم بچسبند؛ مثل میان «می» و «شود» در «می‌شود».</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-more" data-nav="مطالعه‌ی بیشتر">
+  <div class="wrap">
+    <div class="kick">برای مطالعه‌ی بیشتر</div>
+    <h2>اگر خواستید عمیق‌تر شوید</h2>
+    <ul class="more">
+      <li><a href="https://platform.claude.com/docs/en/build-with-claude/token-counting" target="_blank" rel="noopener"><b dir="auto">Token counting</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: شمردن توکن پیش از ارسال درخواست در API Claude.</small></a></li>
+      <li><a href="https://platform.claude.com/docs/en/build-with-claude/thinking/pricing" target="_blank" rel="noopener"><b dir="auto">Thinking pricing</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: چرا توکن‌های فکر با قیمت خروجی حساب می‌شوند.</small></a></li>
+      <li><a href="https://simonwillison.net/2026/Apr/20/claude-token-counts/" target="_blank" rel="noopener"><b dir="auto">Claude Token Counter, now with model comparisons</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>معرفی ابزار Simon Willison برای شمردن توکن Claude با کلید API خودتان و مقایسه‌ی مدل‌ها.</small></a></li>
+      <li><a href="https://developers.openai.com/api/docs/tokenizer" target="_blank" rel="noopener"><b dir="auto">OpenAI Tokenizer</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>متن فارسی و انگلیسی را بچسبانید و تکه‌ها را با رنگ ببینید؛ برای مدل‌های OpenAI، نه Claude.</small></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="s-next" data-nav="پایان درس">
+  <div class="wrap">
+    <div class="kick">پایان درس ۴</div>
+    <h2>خلاصه در یک جمله</h2>
+    <div class="key">فارسی در Claude حدود ۲٫۴ برابر انگلیسی توکن می‌خورد؛ فارسی درست بنویسید، ولی جواب را کوتاه بخواهید، عددهای داده را لاتین بدهید و فقط بخش لازم اسناد را بفرستید.</div>
+    <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn y" id="doneBtn" type="button">این درس را خواندم</button>
+      <a class="btn" href="../index.html#toc">بازگشت به فهرست</a>
+    </div>
+    <div class="pn" id="pn"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">درس ۴ از خودآموز کاربردی هوش مصنوعی. شمار توکن‌ها با Claude Opus 5.5 در آذر ۱۴۰۵ اندازه‌گیری شده و قیمت‌ها از صفحه‌ی رسمی همان زمان است.</div></footer>
+
+<div class="pbar" role="toolbar" aria-label="کنترل ارائه">
+  <button class="btn" id="pprev" type="button">قبلی</button>
+  <span class="cnt" id="pcnt"></span>
+  <div class="track"><i id="ptrack"></i></div>
+  <button class="btn" id="pfs" type="button">تمام‌صفحه</button>
+  <button class="btn" id="pexit" type="button">خروج</button>
+  <button class="btn main" id="pnext" type="button">بعدی</button>
+</div>
+
+<script src="../assets/site.js"></script>
+<script>
+{
+  const fa = window.COURSE.fa;
+  const $ = id => document.getElementById(id);
+
+  // ---- guess the ratio
+  const GW = ["فاصله زیاد است.", "بیشتر از این است.", "درست است.", "کمتر از این است."];
+  $("gopts").addEventListener("click", e => {
+    const b = e.target.closest("[data-g]"); if (!b) return;
+    const g = +b.dataset.g;
+    $("gopts").querySelectorAll("button").forEach(x => { x.disabled = true; x.className = +x.dataset.g === 2 ? "best" : x === b ? "miss" : ""; });
+    const w = $("gwhy"); w.hidden = false;
+    w.innerHTML = `<b>${GW[g]} نسخه‌ی فارسی ۲٫۴ برابر شد.</b>انگلیسی ۱۲۴ توکن، فارسی ۲۹۳ توکن. اسلاید بعد جزئیاتش را نشان می‌دهد.`;
+  });
+
+  // ---- which costs more? (measured)
+  const PAIRS = [
+    { a: ["انگلیسی", "Our company plans to buy one hundred laptops for the new branch. …", true], b: ["فارسی", "شرکت ما قصد دارد برای شعبه‌ی جدید صد دستگاه لپ‌تاپ بخرد. …"], ans: "b", na: 124, nb: 293, w: "فارسی ۲٫۴ برابر شد، با اینکه حرف‌هایش کمتر بود. در توکن‌ساز GPT فقط ۱٫۳ برابر." },
+    { a: ["با نیم‌فاصله", "شعبه‌ی جدید … لپ‌تاپ … تأمین‌کننده‌های مختلف … کرده‌ایم … می‌شود"], b: ["با فاصله‌ی معمولی", "شعبه ی جدید … لپ تاپ … تأمین کننده های مختلف … کرده ایم … می شود"], ans: "eq", na: 293, nb: 273, w: "نسخه‌ی با نیم‌فاصله فقط ۷٪ بیشتر بود؛ ارزش خراب کردن متن را ندارد." },
+    { a: ["«ی» و «ک» فارسی", "شرکت ما … برای شعبه‌ی جدید … کمترین قیمت … یا بیشتر"], b: ["«ي» و «ك» عربی", "شركت ما … براي شعبه‌ي جديد … كمترين قيمت … يا بيشتر"], ans: "eq", na: 293, nb: 296, w: "در Claude تقریباً یکسان. ولی در توکن‌ساز GPT نسخه‌ی عربی ۳۲٪ بیشتر بود، و مشکل جستجو و شمارش هم سر جایش است." },
+    { a: ["رقم فارسی", "فاکتور ۱۴۰۵۰۹۳۰۱۷ مبلغ ۴۲۸۰۰۰۰۰۰ تاریخ ۱۴۰۵/۰۹/۳۰ تلفن ۰۹۱۲۳۴۵۶۷۸۹ …"], b: ["رقم لاتین", "فاکتور 1405093017 مبلغ 428000000 تاریخ 1405/09/30 تلفن 09123456789 …"], ans: "a", na: 257, nb: 103, w: "رقم فارسی حدود ۲٫۵ برابر. برای داده‌ی عددی رقم لاتین بدهید." }
+  ];
+    const pans = {}; let pc = 0;
+  const ppaint = () => {
+    const p = PAIRS[pc], g = pans[pc];
+    $("prNo").textContent = `مقایسه‌ی ${fa(pc + 1)} از ${fa(PAIRS.length)}`;
+    const done = Object.keys(pans).length, good = Object.entries(pans).filter(([i, v]) => v === PAIRS[i].ans).length;
+    $("prScore").textContent = done ? `درست: ${fa(good)} از ${fa(done)}` : "اول خودتان انتخاب کنید.";
+    const cell = ([t, x, ltr], n) => `<div${ltr ? ' class="ltr"' : ""}><b>${t}${g ? " · " + fa(n) + " توکن" : ""}</b>${x}</div>`;
+    $("prTexts").innerHTML = cell(p.a, p.na) + cell(p.b, p.nb);
+    const OPT = [["a", p.a[0] + " بیشتر"], ["b", p.b[0] + " بیشتر"], ["eq", "تقریباً برابر"]];
+    $("prBtns").innerHTML = OPT.map(([id, n]) => `<button type="button" data-p="${id}" class="${g ? (id === p.ans ? "best" : id === g ? "miss" : "") : ""}"${g ? " disabled" : ""}>${n}</button>`).join("");
+    const w = $("prWhy");
+    if (!g) { w.hidden = true; w.innerHTML = ""; }
+    else { w.hidden = false; w.innerHTML = `<b>${g === p.ans ? "درست است." : "نه دقیقاً."}</b>${p.w}`; }
+    $("prPrev").disabled = pc === 0;
+    $("prNext").textContent = pc === PAIRS.length - 1 ? "از اول" : "بعدی";
+  };
+  $("prBtns").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b && !pans[pc]) { pans[pc] = b.dataset.p; ppaint(); } });
+  $("prPrev").addEventListener("click", () => { if (pc > 0) { pc--; ppaint(); } });
+  $("prNext").addEventListener("click", () => { pc = (pc + 1) % PAIRS.length; ppaint(); });
+  ppaint();
+
+  // ---- estimator: rates fitted to this lesson's measurements
+  const est = (t, latinDigits) => {
+    let n = 0;
+    for (const c of t) {
+      if (c >= "\u06f0" && c <= "\u06f9") n += latinDigits ? 0.67 : 2.27;
+      else if (c >= "\u0660" && c <= "\u0669") n += latinDigits ? 0.67 : 2.27;
+      else if (c >= "0" && c <= "9") n += 0.67;
+      else if (c >= "\u0600" && c <= "\u06ff") n += 0.92;
+      else if (/[A-Za-z]/.test(c)) n += 0.35;
+      else if (!/\s/.test(c) && c !== "\u200c") n += 0.3;
+    }
+    return Math.round(n);
+  };
+  const fmt = n => fa(n.toLocaleString("en-US")).replace(/,/g, "٬");
+  const epaint = () => {
+    const t = $("estIn").value, n = est(t, false), l = est(t, true);
+    $("estN").textContent = fmt(n);
+    const pct = n / 1e6 * 100;
+    $("estW").textContent = (pct < 0.01 && n > 0 ? "کمتر از ۰٫۰۱" : fa(pct.toFixed(pct < 1 ? 2 : 1)).replace(".", "٫")) + "٪";
+    $("estL").textContent = fmt(l);
+  };
+  $("estIn").addEventListener("input", epaint);
+  epaint();
+}
+</script>
+</body>
+</html>

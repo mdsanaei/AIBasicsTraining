@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درس ۹: API از نزدیک</title>
+<meta name="claude:search" content="Lesson 9 of a Persian AI fundamentals course: the API, a model with no harness. The parts of a request and a response, stop reasons, a simulation showing that history must be resent every time, the tool loop as a tiny harness, a monthly cost calculator for four Claude models, keeping API keys out of code and chats, common errors, and when an app is enough. Readable lesson and slide deck with a quiz and glossary.">
+<link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/look.js"></script>
+<style>
+.ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
+.yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
+.yn button,.gopts button{border-radius:12px;padding:12px 10px;background:var(--panel);border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;color:inherit;line-height:1.5}
+.yn button:disabled,.gopts button:disabled{cursor:default}
+.yn .best,.gopts .best{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:var(--ok)}
+.yn .miss,.gopts .miss{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border-color:var(--bad)}
+.gopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:600px){.gopts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.why{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel);font-size:15px;line-height:1.8}
+.why b{display:block}
+.pnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.simm{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14.5px;color:var(--slate)}
+.simm b{color:var(--ink)}
+.ptabs{display:flex;flex-wrap:wrap;gap:6px}
+.ptabs button{min-height:40px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:14px;font-weight:700}
+.ptabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.five5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:600px){.five5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.desk{display:grid;gap:6px;margin-top:16px}
+.desk > div{display:grid;grid-template-columns:minmax(0,34px) minmax(0,1fr);gap:12px;align-items:start;padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.desk > div > i{font-style:normal;font-weight:700;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--panel2)}
+.desk > div.y > i{background:var(--yellow);color:var(--on-yellow)}
+.desk b{display:block}
+.desk small{display:block;color:var(--slate);font-size:14px;text-align:justify}
+.cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.cmp th{font-size:13px;color:var(--slate)}
+.code{margin:14px 0 0;padding:14px 18px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font:14.5px/1.75 ui-monospace,Consolas,monospace;overflow-x:auto;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+.code code{background:none;padding:0;font:inherit}
+.code bdi{font-family:var(--f)}
+.code mark{background:color-mix(in srgb,var(--yellow) 32%,var(--bg));color:inherit;border-radius:5px;padding:0 3px}
+.slide:not(.alt) .code{background:var(--panel)}
+.demo .code,.slide:not(.alt) .demo .code{background:var(--panel);border:0}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.calc label{font-size:14px;font-weight:700;display:grid;gap:4px}
+.calc select{font:inherit;font-size:15px;min-height:44px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:inherit;width:100%}
+.crow{display:grid;gap:8px;margin-top:14px}
+.crow div{display:grid;grid-template-columns:92px minmax(0,1fr) 110px;gap:10px;align-items:center;font-size:15px}
+.crow span{height:12px;border-radius:99px;background:var(--panel2);overflow:hidden}
+.crow span i{display:block;height:100%;background:var(--yellow);border-radius:99px}
+.crow em{font-style:normal;font-weight:700;text-align:end}
+@media(max-width:560px){.calc{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-lesson="09">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i>ه</i>خودآموز کاربردی هوش مصنوعی</a>
+    <span class="sp"></span>
+    <button class="btn" data-present type="button">حالت ارائه</button>
+  </div>
+</header>
+
+<main>
+<section class="slide" id="s-intro" data-nav="شروع">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="../index.html#ch3">فصل ۳: محیط‌ها و هارنس</a><span>·</span><span>درس ۹ از ۳۱</span></div>
+      <h1 style="margin-top:12px">وقتی هیچ هارنسی در کار نیست، چه می‌ماند؟</h1>
+      <p class="lead">تا اینجا همیشه برنامه‌ای میان شما و مدل بود. در این درس آن را برمی‌داریم و خود درخواستی را می‌بینیم که به مدل می‌رسد. نام راه حرف زدن مستقیم یک نرم‌افزار با مدل، API است.</p>
+      <div class="meta"><span class="pill">حدود ۱۵ دقیقه</span><span class="pill">فنی؛ خواندنش برای همه مفید است</span><span class="pill">پیش‌نیاز: درس ۵ تا ۸</span></div>
+    </div>
+    <div class="key" style="margin-top:24px">پاسخ کوتاه این درس: در API نرم‌افزار شما یک درخواست متنی با قالب مشخص می‌فرستد و یک جواب با همان نظم می‌گیرد. مدل چیزی را به یاد نمی‌سپارد، ابزاری را اجرا نمی‌کند و اجازه‌ای نمی‌گیرد؛ همه‌ی این‌ها با شماست.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-goals">
+  <div class="wrap">
+    <div class="kick">در این درس</div>
+    <h2>پنج چیزی که یاد می‌گیرید</h2>
+<ul class="goals"><li><span>یک درخواست API چه بخش‌هایی دارد و جوابش چه شکلی است</span></li>
+<li><span>چرا تاریخچه را خودمان باید هر بار بفرستیم</span></li>
+<li><span>چطور با چند خط کد، یک هارنس کوچک ساخته می‌شود</span></li>
+<li><span>هزینه‌ی یک کار تکراری را چطور حساب کنیم</span></li>
+<li><span>کلید API چیست و چرا نباید در کد یا گفتگو بیاید</span></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-forwho">
+  <div class="wrap">
+    <div class="kick">پیش از شروع</div>
+    <h2>اگر برنامه‌نویس نیستید، چه چیزی را بردارید؟</h2>
+<p class="lead">لازم نیست کدهای این درس را حفظ کنید یا بنویسید. سه چیز برای شما مهم است:</p><ul class="goals"><li><span><b>چه کاری</b> را می‌شود به API سپرد، تا از تیم فنی درخواست درستی داشته باشید.</span></li>
+<li><span><b>چقدر</b> هزینه دارد، تا پیشنهاد فروشنده را بسنجید.</span></li>
+<li><span><b>کلید API</b> چیست، تا هیچ‌وقت آن را در گفتگو یا ایمیل نفرستید.</span></li></ul><p style="margin-top:14px">خود کد را هم Claude Code می‌تواند برایتان بنویسد.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-waiter" data-nav="API چیست">
+  <div class="wrap">
+    <div class="kick">تشبیه</div>
+    <h2>API مثل پیشخدمت رستوران است</h2>
+<div class="mapr"><div><b>شما پشت میز</b><small>نرم‌افزار شما: می‌داند چه می‌خواهد، ولی به آشپزخانه راه ندارد.</small></div>
+<div><b>پیشخدمت</b><small>API: سفارش را فقط در قالب مشخص می‌گیرد و غذا را برمی‌گرداند.</small></div>
+<div><b>آشپزخانه</b><small>مدل روی سرور شرکت: کار اصلی آنجا انجام می‌شود.</small></div></div><div class="note"><b>این پیشخدمت حافظه ندارد</b>اگر بگویید «همان قبلی را بیاور»، نمی‌داند چه می‌گویید. هر بار باید سفارش را کامل بگویید. چند اسلاید بعد همین را در عمل می‌بینیم.</div><p class="small muted">کوتاه‌شده‌ی Application Programming Interface: راه حرف زدن دو نرم‌افزار با هم. مخصوص هوش مصنوعی نیست؛ درگاه پرداخت و نقشه هم API دارند.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-req" data-nav="درخواست">
+  <div class="wrap">
+    <div class="kick">درخواست</div>
+    <h2>شش بخش یک درخواست</h2>
+<table class="cmp"><thead><tr><th>نام در API</th><th>یعنی چه</th><th>اجباری؟</th></tr></thead><tbody><tr><td><code dir="ltr">model</code></td><td>کدام مدل جواب بدهد (درس ۲)</td><td>بله</td></tr>
+<tr><td><code dir="ltr">max_tokens</code></td><td>جواب حداکثر چند توکن باشد</td><td>بله</td></tr>
+<tr><td><code dir="ltr">messages</code></td><td>پیام‌ها: حرف‌های کاربر و جواب‌های قبلی مدل</td><td>بله</td></tr>
+<tr><td><code dir="ltr">system</code></td><td>دستورالعمل سیستم (درس ۵)</td><td>نه</td></tr>
+<tr><td><code dir="ltr">effort</code></td><td>میزان تلاش (درس ۳)</td><td>نه</td></tr>
+<tr><td><code dir="ltr">tools</code></td><td>فهرست ابزارهایی که مدل می‌تواند بخواهد</td><td>نه</td></tr></tbody></table><p class="small muted" style="margin-top:12px">نام‌ها از Claude API است. OpenAI و Google همین مفهوم‌ها را با نام‌های کمی متفاوت دارند.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-req2">
+  <div class="wrap">
+    <div class="kick">درخواست واقعی</div>
+    <h2>کل چیزی که فرستاده می‌شود، همین است</h2>
+<pre class="code" dir="ltr"><code>{
+  "model": "claude-haiku-5-5",
+  "max_tokens": 2000,
+  "system": "<bdi>موضوع پیام مشتری را فقط با یکی از این‌ها بگو: مالی، فنی، ارسال.</bdi>",
+  "messages": [
+    { "role": "user", "content": "<bdi>بسته‌ام سه روز است نرسیده.</bdi>" }
+  ]
+}</code></pre><p style="margin-top:14px"><code dir="ltr">role</code> می‌گوید این پیام از کیست: <code dir="ltr">user</code> یعنی کاربر و <code dir="ltr">assistant</code> یعنی مدل. به این قالب نوشتن، JSON می‌گویند. کنار این متن، کلید API هم برای شناسایی شما فرستاده می‌شود.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-res" data-nav="پاسخ">
+  <div class="wrap">
+    <div class="kick">پاسخ</div>
+    <h2>جواب هم سه بخش مهم دارد</h2>
+<pre class="code" dir="ltr"><code>{
+  "content": [ { "type": "text", "text": "<bdi>ارسال</bdi>" } ],
+  "stop_reason": "end_turn",
+  "usage": { "input_tokens": 78, "output_tokens": 46 }
+}</code></pre><ul class="goals"><li><span><b>متن جواب</b> در <code dir="ltr">content</code> است.</span></li>
+<li><span><b>دلیل توقف</b> در <code dir="ltr">stop_reason</code>: چرا مدل دیگر ننوشت؟</span></li>
+<li><span><b>مصرف</b> در <code dir="ltr">usage</code>: پول را از روی همین دو عدد حساب می‌کنند.</span></li></ul><p class="small muted" style="margin-top:12px">پاسخ کوتاه‌شده و عددها نمایشی‌اند. خروجی از یک کلمه بیشتر است، چون فکر کردن هم توکن خروجی حساب می‌شود.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-stop">
+  <div class="wrap">
+    <div class="kick">دلیل توقف</div>
+    <h2>چرا مدل دیگر ننوشت؟</h2>
+<table class="cmp"><thead><tr><th>مقدار</th><th>یعنی</th><th>نرم‌افزار شما چه کند</th></tr></thead><tbody><tr><td><code dir="ltr">end_turn</code></td><td>حرفش تمام شد.</td><td>جواب را استفاده کند.</td></tr>
+<tr><td><code dir="ltr">max_tokens</code></td><td>به سقف رسید و وسط کار قطع شد.</td><td>سقف را بالا ببرد؛ جواب ناقص است.</td></tr>
+<tr><td><code dir="ltr">tool_use</code></td><td>ابزار می‌خواهد.</td><td>ابزار را اجرا کند و نتیجه را بفرستد.</td></tr>
+<tr><td><code dir="ltr">refusal</code></td><td>به دلیل ایمنی جواب نداد.</td><td>متن را جواب عادی حساب نکند.</td></tr></tbody></table><div class="note"><b>خطای رایج</b>نرم‌افزاری که دلیل توقف را نگاه نمی‌کند، جواب نصفه را مثل جواب کامل ذخیره می‌کند و کسی متوجه نمی‌شود.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-field" data-nav="بازی: کدام بخش؟">
+  <div class="wrap">
+    <div class="kick">اول حدس بزنید</div>
+    <h2>کدام بخش را باید عوض کرد؟</h2>
+<div class="demo" id="g1" aria-label="بازی بخش‌های درخواست"></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-mem" data-nav="شبیه‌سازی: حافظه">
+  <div class="wrap">
+    <div class="kick">شبیه‌سازی کنید</div>
+    <h2>حافظه را شما می‌سازید</h2>
+<div class="demo" aria-label="فرستادن پیام دوم با تاریخچه و بدون آن">
+<div class="dh"><b>پیام اول «من سارا هستم» بود. حالا می‌پرسیم: «اسمم چیست؟»</b><span class="small muted">نمایشی</span></div>
+<div class="ptabs" id="mT" role="group" aria-label="انتخاب درخواست"></div>
+<pre class="code" dir="ltr"><code id="mC"></code></pre>
+<div class="chat" style="margin-top:12px"><div class="bub a" id="mA"></div></div>
+<div class="why" id="mW" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-mem2">
+  <div class="wrap">
+    <div class="kick">نتیجه</div>
+    <h2>همان «بی‌حافظگی» درس ۵، این بار از نزدیک</h2>
+<p class="lead">اپ Claude و ChatGPT همین کار را پشت صحنه برایتان انجام می‌دهند. در API اگر برنامه‌نویس فراموش کند جواب‌های قبلی را هم بفرستد، چت‌بات «آلزایمر» می‌گیرد.</p><ul class="goals"><li><span>هر پیام تازه از قبلی گران‌تر است، چون تاریخچه بلندتر شده.</span></li>
+<li><span>می‌شود تاریخچه را کوتاه یا خلاصه کرد؛ تصمیمش با نرم‌افزار شماست.</span></li>
+<li><span>حتی می‌شود جواب‌هایی را فرستاد که مدل هرگز نداده؛ مدل نمی‌تواند تشخیص بدهد.</span></li></ul><p class="small muted" style="margin-top:12px">بعضی قابلیت‌های تازه (آزمایشی، دی ۱۴۰۵) تاریخچه را مدت کوتاهی روی سرور نگه می‌دارند تا دوباره فرستاده نشود. مدل همچنان کل آن را می‌خواند.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-loop" data-nav="ساختن هارنس">
+  <div class="wrap">
+    <div class="kick">هارنس کوچک</div>
+    <h2>ابزار را شما اجرا می‌کنید</h2>
+<ol class="todo"><li><div><b>درخواست را با فهرست ابزارها بفرستید.</b><br><span class="muted">مثلاً ابزار «وضعیت سفارش» که شماره‌ی سفارش می‌گیرد.</span></div></li>
+<li><div><b>مدل می‌نویسد: وضعیت سفارش ۴۱۲ را بده.</b><br><span class="muted">دلیل توقف <code dir="ltr">tool_use</code> است. هنوز چیزی اجرا نشده.</span></div></li>
+<li><div><b>کد شما در پایگاه داده نگاه می‌کند.</b><br><span class="muted">اینجا می‌توانید بررسی کنید که سفارش مال همین مشتری است.</span></div></li>
+<li><div><b>نتیجه را به پیام‌ها اضافه کنید و دوباره بفرستید.</b><br><span class="muted">این چرخه تا وقتی ادامه دارد که دلیل توقف <code dir="ltr">end_turn</code> شود.</span></div></li></ol><p style="margin-top:14px">همین چرخه‌ی چندخطی، ساده‌ترین هارنس است. Claude Code همین کار را با ده‌ها ابزار، مجوز و خلاصه‌سازی انجام می‌دهد.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-cost" data-nav="هزینه">
+  <div class="wrap">
+    <div class="kick">هزینه</div>
+    <h2>پول را از روی دو عدد حساب می‌کنند</h2>
+<p class="lead">ورودی و خروجی قیمت جدا دارند و قیمت برای هر یک میلیون توکن است:</p><table class="cmp"><thead><tr><th>مدل</th><th>ورودی</th><th>خروجی</th></tr></thead><tbody><tr><td>Haiku 5.5</td><td>۰٫۱۰ دلار</td><td>۰٫۵۰ دلار</td></tr>
+<tr><td>Sonnet 5.6</td><td>۲ دلار</td><td>۱۰ دلار</td></tr>
+<tr><td>Opus 5.6</td><td>۴ دلار</td><td>۲۰ دلار</td></tr>
+<tr><td>Fable 5.2</td><td>۸ دلار</td><td>۴۰ دلار</td></tr></tbody></table><p class="small muted" style="margin-top:12px">فهرست قیمت Claude API، دی ۱۴۰۵. قیمت Haiku برای درخواست‌های تا صد هزار توکن است. کش و پردازش دسته‌ای هزینه را کمتر می‌کنند. حساب API از اشتراک اپ جداست.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-calc">
+  <div class="wrap">
+    <div class="kick">حساب کنید</div>
+    <h2>هزینه‌ی یک کار تکراری</h2>
+<div class="demo" aria-label="ماشین حساب هزینه‌ی API">
+<div class="dh"><b>دسته‌بندی خودکار پیام‌های پشتیبانی</b><span class="small muted">دلار، بدون کش و تخفیف</span></div>
+<div class="calc"><label>تعداد پیام در ماه<select id="cN"></select></label><label>ورودی هر پیام<select id="cI"></select></label><label>خروجی هر پیام<select id="cO"></select></label></div>
+<div id="cR" class="crow" aria-live="polite"></div>
+<div class="why" id="cW"></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-key" data-nav="کلید API">
+  <div class="wrap">
+    <div class="kick">کلید API</div>
+    <h2>کلید یعنی کیف پول باز</h2>
+<p class="lead">کلید API رشته‌ی بلندی است که با هر درخواست می‌رود و می‌گوید هزینه پای کیست. هر کس آن را داشته باشد، می‌تواند به حساب شما خرج کند.</p><ul class="goals"><li><span><b>در کد ننویسید.</b> کدی که در GitHub گذاشته شود، کلیدش هم لو رفته است.</span></li>
+<li><span><b>در گفتگو نچسبانید.</b> نه در Claude، نه در پیام‌رسان؛ متن در تاریخچه می‌ماند (درس ۲۷).</span></li>
+<li><span><b>سقف خرج بگذارید</b> و برای هر نرم‌افزار کلید جدا بسازید.</span></li>
+<li><span><b>اگر لو رفت، باطلش کنید.</b> پاک کردن پیام کافی نیست (درس ۲۸).</span></li></ul>
+  </div>
+</section>
+
+<section class="slide alt" id="s-key2">
+  <div class="wrap">
+    <div class="kick">نمونه</div>
+    <h2>به مدل بگویید کلید کجاست، نه اینکه چیست</h2>
+<div class="ask bad">این کلیدم است: sk-ant-… با آن یک اسکریپت بنویس که پیام‌های مشتری‌ها را دسته‌بندی کند.</div>
+<div class="ask good">اسکریپتی بنویس که پیام‌های فایل messages.csv را دسته‌بندی کند. کلید API را از متغیر محیطی ANTHROPIC_API_KEY بخواند؛ خودت مقدارش را نخوان و جایی چاپ نکن. اول روی پنج پیام امتحان کن و هزینه‌ی تخمینی کل فایل را بگو.</div>
+<p style="margin-top:14px">«متغیر محیطی» <span class="en">Environment Variable</span> جایی در سیستم‌عامل است که مقدارهایی مثل کلید را بیرون از کد نگه می‌دارد. درس ۲۹ کامل درباره‌ی رمزهاست.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-when" data-nav="بازی: اپ یا API؟">
+  <div class="wrap">
+    <div class="kick">اول حدس بزنید</div>
+    <h2>اپ کافی است یا API لازم است؟</h2>
+<div class="demo" id="g2" aria-label="بازی اپ یا API"></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-err" data-nav="خطاها">
+  <div class="wrap">
+    <div class="kick">وقتی کار نمی‌کند</div>
+    <h2>چهار خطای رایج</h2>
+<table class="cmp"><thead><tr><th>شماره</th><th>یعنی</th><th>اولین کار</th></tr></thead><tbody><tr><td>۴۰۰</td><td>درخواست قالب درستی ندارد.</td><td>متن خطا را بخوانید؛ نام بخش اشتباه را می‌گوید.</td></tr>
+<tr><td>۴۰۱</td><td>کلید اشتباه است یا نیست.</td><td>متغیر محیطی را بررسی کنید.</td></tr>
+<tr><td>۴۲۹</td><td>درخواست زیاد، یا سقف خرج پر شده.</td><td>کمی صبر کنید؛ سقف حساب را ببینید.</td></tr>
+<tr><td>۵۲۹</td><td>سرور شرکت شلوغ است.</td><td>ایراد از شما نیست؛ بعداً دوباره.</td></tr></tbody></table><p class="small muted" style="margin-top:12px">این شماره‌ها در Claude API است؛ سه‌تای اول در بیشتر APIها همین معنی را دارند.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-others" data-nav="ChatGPT و Gemini">
+  <div class="wrap">
+    <div class="kick">ابزارهای دیگر</div>
+    <h2>همین ساختار در سه شرکت</h2>
+<table class="cmp"><thead><tr><th></th><th>Anthropic</th><th>OpenAI</th><th>Google</th></tr></thead><tbody><tr><td><b>نام</b></td><td><i class="lg lg-claude" aria-hidden="true"></i>Claude API</td><td><i class="lg lg-openai" aria-hidden="true"></i>OpenAI API</td><td><i class="lg lg-gemini" aria-hidden="true"></i>Gemini API</td></tr>
+<tr><td><b>ساخت کلید</b></td><td>Claude Console</td><td>OpenAI Platform</td><td>Google AI Studio</td></tr>
+<tr><td><b>پرداخت</b></td><td>به‌ازای توکن</td><td>به‌ازای توکن</td><td>به‌ازای توکن</td></tr>
+<tr><td><b>جدا از اشتراک اپ؟</b></td><td>بله</td><td>بله</td><td>بله</td></tr></tbody></table><p class="small muted" style="margin-top:12px">دی ۱۴۰۵. در Claude، بعضی اشتراک‌ها (Max، Ultra و Team) ماهانه مقداری اعتبار API هم دارند که باید جداگانه فعالش کنید.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-tomorrow" data-nav="از فردا">
+  <div class="wrap">
+    <div class="kick">از فردا</div>
+    <h2>چهار عادت</h2>
+<ol class="todo"><li><div><b>پیش از سفارش نرم‌افزار، کار را در اپ امتحان کنید</b><br><span class="muted">اگر با ده نمونه‌ی واقعی در گفتگو خوب جواب نداد، با API هم خوب نمی‌شود.</span></div></li>
+<li><div><b>با مدل کوچک شروع کنید</b><br><span class="muted">برای دسته‌بندی و استخراج، معمولاً کافی و ده‌ها برابر ارزان‌تر است.</span></div></li>
+<li><div><b>هزینه را برای یک ماه حساب کنید، نه یک درخواست</b><br><span class="muted">تعداد × (ورودی + خروجی).</span></div></li>
+<li><div><b>از فروشنده سه چیز بپرسید</b><br><span class="muted">کدام مدل؟ تاریخچه چطور نگه داشته می‌شود؟ کلید کجا ذخیره شده؟</span></div></li></ol>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz" data-nav="آزمونک">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۱ از ۴</div>
+<div class="quiz"><div class="q" data-a="1"><b>چت‌بات سازمان شما اسم مشتری را که یک پیام پیش گفته، نمی‌داند. محتمل‌ترین دلیل؟</b><div class="opts"><button class="o" type="button">مدل ضعیف است.</button><button class="o" type="button">نرم‌افزار پیام‌های قبلی را در messages نمی‌فرستد.</button><button class="o" type="button">max_tokens کم است.</button></div><div class="fb">مدل فقط چیزی را می‌داند که در همان درخواست آمده باشد.</div></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz2">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۲ از ۴</div>
+<div class="quiz"><div class="q" data-a="0"><b>جواب‌ها وسط جمله قطع می‌شوند و stop_reason برابر max_tokens است. چه باید کرد؟</b><div class="opts"><button class="o" type="button">سقف خروجی را بالا برد یا جواب کوتاه‌تر خواست.</button><button class="o" type="button">کلید را عوض کرد.</button><button class="o" type="button">دوباره همان درخواست را فرستاد.</button></div><div class="fb">مدل به سقفی رسیده که خودتان تعیین کرده‌اید.</div></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz3">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۳ از ۴</div>
+<div class="quiz"><div class="q" data-a="1"><b>مدل با tool_use جواب داده است. حالا چه کسی ابزار را اجرا می‌کند؟</b><div class="opts"><button class="o" type="button">خود مدل</button><button class="o" type="button">کد شما</button><button class="o" type="button">هیچ‌کس؛ کار تمام است.</button></div><div class="fb">در API، اجرای ابزارهای خودتان با نرم‌افزار شماست؛ بعد نتیجه را می‌فرستید.</div></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz4">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۴ از ۴</div>
+<div class="quiz"><div class="q" data-a="1"><b>متوجه شدید کلید API را دیروز در یک گروه پیام‌رسان فرستاده‌اید. اولین کار؟</b><div class="opts"><button class="o" type="button">پاک کردن پیام</button><button class="o" type="button">باطل کردن کلید و ساختن کلید تازه</button><button class="o" type="button">صبر کردن تا قبض ماه بعد</button></div><div class="fb">پیام را ممکن است کسی دیده یا کپی کرده باشد؛ فقط باطل کردن کلید جلوی خرج را می‌گیرد.</div></div></div><p class="muted" style="margin-top:14px"><span class="score" id="score"></span></p>
+  </div>
+</section>
+
+<section class="slide" id="s-words" data-nav="واژه‌نامه">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۱ از ۲</div>
+    <h2>درخواست و پاسخ</h2>
+<div class="gl"><div><b>رابط برنامه‌نویسی <i>API: Application Programming Interface</i></b><p>راهی با قالب مشخص که دو نرم‌افزار با آن حرف می‌زنند.</p><details name="s-words"><summary>بیشتر</summary><p>نرم‌افزار پرداخت، نقشه و پیامک هم API دارند. API هوش مصنوعی فرقش این است که جواب، متنی ساخته‌ی مدل است و هر بار ممکن است کمی فرق کند.</p></details></div><div><b>پیام‌ها <i>Messages</i></b><p>فهرست حرف‌های کاربر و جواب‌های مدل که با هر درخواست می‌رود.</p><details name="s-words"><summary>بیشتر</summary><p>تنها «حافظه»ی گفتگو همین فهرست است. اگر چیزی از آن حذف شود، مدل هم از آن خبر ندارد.</p></details></div><div><b>دلیل توقف <i>Stop Reason</i></b><p>بخشی از پاسخ که می‌گوید مدل چرا دیگر ننوشت.</p><details name="s-words"><summary>بیشتر</summary><p>با آن معلوم می‌شود جواب کامل است، نصفه مانده، یا مدل منتظر نتیجه‌ی ابزار است. برنامه باید پیش از استفاده از متن آن را ببیند.</p></details></div><div><b>جِیسان <i>JSON</i></b><p>قالبی ساده برای نوشتن داده که هم آدم می‌خواند، هم نرم‌افزار.</p><details name="s-words"><summary>بیشتر</summary><p>هر چیز یک نام و یک مقدار دارد، مثل «شهر: تهران». می‌شود از مدل هم خواست جواب را با همین قالب بدهد تا نرم‌افزار راحت بخواند.</p></details></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-words2">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۲ از ۲</div>
+    <h2>کلید و هزینه</h2>
+<div class="gl"><div><b>کلید API <i>API Key</i></b><p>رشته‌ای محرمانه که می‌گوید درخواست از طرف چه کسی و به حساب کیست.</p><details name="s-words2"><summary>بیشتر</summary><p>با رمز ورود فرق دارد: معمولاً تأیید دومرحله‌ای ندارد و هر کس آن را داشته باشد فوراً می‌تواند استفاده کند. برای همین باید بشود سریع باطلش کرد.</p></details></div><div><b>متغیر محیطی <i>Environment Variable</i></b><p>جایی بیرون از کد که مقدارهایی مثل کلید در آن نگه داشته می‌شود.</p><details name="s-words2"><summary>بیشتر</summary><p>کد فقط نام آن را می‌داند. پس می‌شود کد را به دیگران داد، بی‌آنکه کلید همراهش برود.</p></details></div><div><b>پردازش دسته‌ای <i>Batch</i></b><p>فرستادن یک‌جای درخواست‌های زیاد که جوابشان فوری لازم نیست.</p><details name="s-words2"><summary>بیشتر</summary><p>در Claude API نصف قیمت است. برای کار شبانه مثل برچسب زدن هزاران سند مناسب است، نه برای چت‌بات.</p></details></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-more" data-nav="مطالعه‌ی بیشتر">
+  <div class="wrap">
+    <div class="kick">برای مطالعه‌ی بیشتر</div>
+    <h2>اگر خواستید عمیق‌تر شوید</h2>
+<ul class="more"><li><a href="https://platform.claude.com/docs/en/build-with-claude/working-with-messages" target="_blank" rel="noopener"><b dir="auto">Using the Messages API</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: درخواست ساده و گفتگوی چندنوبتی.</small></a></li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons" target="_blank" rel="noopener"><b dir="auto">Stop reasons and fallback</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: همه‌ی دلیل‌های توقف و کار درست در هر کدام.</small></a></li>
+<li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works" target="_blank" rel="noopener"><b dir="auto">How tool use works</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: چرخه‌ی درخواست ابزار، اجرا و نتیجه.</small></a></li>
+<li><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener"><b dir="auto">Pricing</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>قیمت رسمی و به‌روز هر مدل.</small></a></li></ul>
+  </div>
+</section>
+
+<section class="slide alt" id="s-next" data-nav="پایان درس">
+  <div class="wrap">
+    <div class="kick">پایان درس ۹</div>
+    <h2>خلاصه در یک جمله</h2>
+    <div class="key">API یعنی مدل بدون هیچ همراهی: هرچه لازم دارد باید در همان درخواست باشد، و حافظه، ابزار، اجازه و کلید همه با شماست.</div>
+    <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn y" id="doneBtn" type="button">این درس را خواندم</button>
+      <a class="btn" href="../index.html#toc">بازگشت به فهرست</a>
+    </div>
+    <div class="pn" id="pn"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">درس ۹ از خودآموز کاربردی هوش مصنوعی. نام‌ها و قیمت‌ها مربوط به دی ۱۴۰۵ است و ممکن است تغییر کند.</div></footer>
+
+<div class="pbar" role="toolbar" aria-label="کنترل ارائه">
+  <button class="btn" id="pprev" type="button">قبلی</button>
+  <span class="cnt" id="pcnt"></span>
+  <div class="track"><i id="ptrack"></i></div>
+  <button class="btn" id="pfs" type="button">تمام‌صفحه</button>
+  <button class="btn" id="pexit" type="button">خروج</button>
+  <button class="btn main" id="pnext" type="button">بعدی</button>
+</div>
+
+<script src="../assets/site.js"></script>
+<script>
+{
+  const fa = window.COURSE.fa;
+  const $ = id => document.getElementById(id);
+  // ---- guess-first card game: one case at a time, answer first, then the reason
+  const game = (id, items, opts, cls) => {
+    const el = $(id), ans = {}; let c = 0;
+    el.innerHTML = `<div class="dh"><b data-no></b><span class="small muted" data-sc></span></div><div class="ptask" data-t></div><div class="${cls}" data-o></div><div class="why" data-w aria-live="polite" hidden></div><div class="pnav"><button class="btn" type="button" data-pv>قبلی</button><button class="btn y" type="button" data-nx>مورد بعدی</button></div>`;
+    const q = s => el.querySelector(s);
+    const paint = () => {
+      const it = items[c], g = ans[c], n = Object.keys(ans).length, ok = Object.entries(ans).filter(([i, v]) => v === items[i].a).length;
+      q("[data-no]").textContent = `مورد ${fa(c + 1)} از ${fa(items.length)}`;
+      q("[data-sc]").textContent = n ? `درست: ${fa(ok)} از ${fa(n)}` : "اول خودتان انتخاب کنید.";
+      q("[data-t]").textContent = it.t;
+      q("[data-o]").innerHTML = opts.map(([k, t]) => `<button type="button" data-y="${k}" class="${g ? (k === it.a ? "best" : k === g ? "miss" : "") : ""}"${g ? " disabled" : ""}>${t}</button>`).join("");
+      const w = q("[data-w]"); w.hidden = !g; w.innerHTML = g ? `<b>${g === it.a ? "درست است." : "نه."}</b>${it.w}` : "";
+      q("[data-pv]").disabled = c === 0;
+      q("[data-nx]").textContent = c === items.length - 1 ? "از اول" : "مورد بعدی";
+    };
+    el.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.y && !ans[c]) ans[c] = b.dataset.y;
+      else if ("pv" in b.dataset) c = Math.max(0, c - 1);
+      else if ("nx" in b.dataset) c = (c + 1) % items.length;
+      paint();
+    });
+    paint();
+  };
+
+  game("g1", [
+    { t: "چت‌بات باید همیشه مؤدب و کوتاه حرف بزند.", a: "s", w: "رفتار ثابت در دستورالعمل سیستم (system) نوشته می‌شود." },
+    { t: "جواب‌های بلند وسط راه قطع می‌شوند.", a: "x", w: "max_tokens سقف جواب است. بالاترش ببرید." },
+    { t: "کار ساده و تکراری است و هزینه زیاد شده.", a: "m", w: "model را به مدل کوچک‌تر تغییر دهید و با چند نمونه بسنجید که کیفیت مانده باشد." },
+    { t: "چت‌بات پرسش قبلی کاربر را فراموش می‌کند.", a: "g", w: "تاریخچه باید در messages فرستاده شود." },
+    { t: "چت‌بات باید بتواند وضعیت سفارش را از پایگاه داده بگیرد.", a: "t", w: "ابزار را در tools معرفی می‌کنید و اجرایش را در کد خودتان می‌نویسید." }
+  ], [["m", "model"], ["x", "max_tokens"], ["s", "system"], ["g", "messages"], ["t", "tools"]], "gopts five5");
+  game("g2", [
+    { t: "هفته‌ای یک بار خلاصه‌ی جلسه را می‌خواهید.", a: "p", w: "کم‌تکرار است و خودتان کنارش هستید؛ اپ راحت‌تر و ارزان‌تر است." },
+    { t: "هر پیام پشتیبانی که می‌رسد باید بی‌درنگ برچسب بخورد.", a: "a", w: "پرتکرار، خودکار و داخل نرم‌افزار سازمان؛ جای API همین‌جاست." },
+    { t: "می‌خواهید در فروشگاه اینترنتی‌تان دستیار خرید داشته باشید.", a: "a", w: "مشتری در سایت شما حرف می‌زند، نه در اپ Claude؛ نرم‌افزارتان باید مستقیم با مدل حرف بزند." },
+    { t: "یک بار باید ۳۰ قرارداد را مقایسه کنید.", a: "p", w: "کار یک‌باره است؛ اپ دسکتاپ با دسترسی به پوشه کافی است (درس ۸)." },
+    { t: "نرم‌افزار حسابداری باید هر شب هزار فاکتور را بخواند و ثبت کند.", a: "a", w: "حجم زیاد و زمان‌بندی‌شده است. چون جواب فوری لازم نیست، پردازش دسته‌ای هزینه را نصف می‌کند." }
+  ], [["p", "اپ کافی است"], ["a", "API لازم است"]], "yn");
+  const u = (r, t, m) => `  { "role": "${r}", "content": "${m ? "<mark>" : ""}<bdi>${t}</bdi>${m ? "</mark>" : ""}" }`;
+  const M = [
+    { n: "فقط پیام تازه", c: [u("user", "اسمم چیست؟", 1)], a: "اسمتان را به من نگفته‌اید. اگر بخواهید، بگویید تا با اسم صدایتان کنم.", w: "پیام اول در این درخواست نیست. از نگاه مدل، این اولین پیام یک گفتگوی تازه است." },
+    { n: "با کل تاریخچه", c: [u("user", "من سارا هستم."), u("assistant", "سلام سارا!"), u("user", "اسمم چیست؟", 1)], a: "اسمتان سارا است.", w: "مدل چیزی را به یاد نیاورد؛ جواب را در همین متن خواند. این سه خط را نرم‌افزار شما فرستاده است." },
+    { n: "با تاریخچه‌ی دست‌کاری‌شده", c: [u("user", "من مینا هستم."), u("assistant", "سلام مینا!"), u("user", "اسمم چیست؟", 1)], a: "اسمتان مینا است.", w: "مدل راهی ندارد بفهمد گفتگوی واقعی چیز دیگری بوده. هرچه در درخواست باشد، برایش همان گذشته است." }
+  ];
+  let mi = 0;
+  const mp = () => {
+    $("mT").innerHTML = M.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === mi}">${x.n}</button>`).join("");
+    $("mC").innerHTML = '"messages": [\n' + M[mi].c.join(",\n") + "\n]";
+    $("mA").textContent = M[mi].a;
+    $("mW").innerHTML = `<b class="tg">تحلیل</b>${M[mi].w}`;
+  };
+  $("mT").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) { mi = +b.dataset.i; mp(); } });
+  mp();
+  const P = [["Haiku 5.5", .1, .5], ["Sonnet 5.6", 2, 10], ["Opus 5.6", 4, 20], ["Fable 5.2", 8, 40]];
+  const nf = (v, d) => v.toLocaleString("fa-IR", { maximumFractionDigits: d });
+  const fill = (id, a, k, f) => { $(id).innerHTML = a.map(v => `<option value="${v}"${v === k ? " selected" : ""}>${f(v)}</option>`).join(""); $(id).addEventListener("change", cp); };
+  function cp() {
+    const n = +$("cN").value, i = +$("cI").value, o = +$("cO").value, R = P.map(p => n * (i * p[1] + o * p[2]) / 1e6), mx = Math.max(...R);
+    $("cR").innerHTML = P.map((p, k) => `<div><b>${p[0]}</b><span><i style="width:${Math.max(1, R[k] / mx * 100)}%"></i></span><em>${nf(R[k], R[k] < 10 ? 2 : 0)} دلار</em></div>`).join("");
+    $("cW").innerHTML = `<b class="tg">تحلیل</b>برای همین کار، مدل بزرگ‌تر تا ${nf(R[3] / R[0], 0)} برابر گران‌تر است. اگر مدل کوچک ده نمونه‌ی واقعی را درست دسته‌بندی کرد، دلیلی برای پرداخت بیشتر نیست.`;
+  }
+  fill("cN", [1000, 10000, 100000], 10000, v => nf(v, 0)); fill("cI", [300, 600, 3000], 600, v => nf(v, 0) + " توکن"); fill("cO", [50, 200, 1000], 200, v => nf(v, 0) + " توکن"); cp();
+}
+</script>
+</body>
+</html>

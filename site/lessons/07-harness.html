@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درس ۷: هارنس چیست؟</title>
+<meta name="claude:search" content="Lesson 7 of a Persian AI fundamentals course: the harness, the part of an app built around the model. Six jobs of a harness, a game that sorts the work of the model from the work of the harness, one request simulated in three setups, risks of more access, telling a model fault from a harness fault, what users can adjust, and the split in Claude, ChatGPT and Gemini. Readable lesson and slide deck with a quiz and glossary.">
+<link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/look.js"></script>
+<style>
+.ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
+.yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
+.yn button,.gopts button{border-radius:12px;padding:12px 10px;background:var(--panel);border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;color:inherit;line-height:1.5}
+.yn button:disabled,.gopts button:disabled{cursor:default}
+.yn .best,.gopts .best{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:var(--ok)}
+.yn .miss,.gopts .miss{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border-color:var(--bad)}
+.gopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:600px){.gopts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.why{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel);font-size:15px;line-height:1.8}
+.why b{display:block}
+.pnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.simm{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14.5px;color:var(--slate)}
+.simm b{color:var(--ink)}
+.ptabs{display:flex;flex-wrap:wrap;gap:6px}
+.ptabs button{min-height:40px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:14px;font-weight:700}
+.ptabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.five5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:600px){.five5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.desk{display:grid;gap:6px;margin-top:16px}
+.desk > div{display:grid;grid-template-columns:minmax(0,34px) minmax(0,1fr);gap:12px;align-items:start;padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.desk > div > i{font-style:normal;font-weight:700;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--panel2)}
+.desk > div.y > i{background:var(--yellow);color:var(--on-yellow)}
+.desk b{display:block}
+.desk small{display:block;color:var(--slate);font-size:14px;text-align:justify}
+.cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.cmp th{font-size:13px;color:var(--slate)}
+.bub.tc::before{content:"کارهایی که هارنس اجرا کرد"}
+</style>
+</head>
+<body data-lesson="07">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i>ه</i>خودآموز کاربردی هوش مصنوعی</a>
+    <span class="sp"></span>
+    <button class="btn" data-present type="button">حالت ارائه</button>
+  </div>
+</header>
+
+<main>
+<section class="slide" id="s-intro" data-nav="شروع">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="../index.html#ch3">فصل ۳: محیط‌ها و هارنس</a><span>·</span><span>درس ۷ از ۳۱</span></div>
+      <h1 style="margin-top:12px">چرا یک مدل در دو برنامه، دو جور رفتار می‌کند؟</h1>
+      <p class="lead">همان مدل Claude در یک برنامه فقط حرف می‌زند و در برنامه‌ی دیگر فایل‌ها را باز می‌کند، کد اجرا می‌کند و پیش از کار حساس اجازه می‌گیرد. مدل عوض نشده است؛ آنچه دور مدل ساخته‌اند فرق دارد. نام این بخش «هارنس» <span class="en">Harness</span> است.</p>
+      <div class="meta"><span class="pill">حدود ۱۵ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز: درس ۵ و ۶</span></div>
+    </div>
+    <div class="key" style="margin-top:24px">پاسخ کوتاه این درس: مدل فقط متن می‌خواند و می‌نویسد. هارنس بخشی از برنامه است که تصمیم می‌گیرد مدل چه ببیند، به چه ابزاری دسترسی داشته باشد و چه کاری نیاز به اجازه دارد. پس برای جواب بهتر، گاهی باید هارنس را درست کرد، نه مدل را.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-goals">
+  <div class="wrap">
+    <div class="kick">در این درس</div>
+    <h2>پنج چیزی که یاد می‌گیرید</h2>
+<ul class="goals"><li><span>هارنس چیست و شش کارش کدام است</span></li>
+<li><span>چه کاری از مدل است و چه کاری از هارنس</span></li>
+<li><span>چرا یک درخواست در سه برنامه سه نتیجه می‌دهد</span></li>
+<li><span>وقتی جواب بد است، از کجا بفهمیم ایراد از مدل است یا هارنس</span></li>
+<li><span>کدام بخش‌های هارنس را خودتان می‌توانید تنظیم کنید</span></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-def" data-nav="هارنس چیست">
+  <div class="wrap">
+    <div class="kick">تعریف</div>
+    <h2>هارنس یعنی هر چیزی که دور مدل ساخته‌اند</h2>
+<p class="lead">در درس ۶ دیدیم که «برنامه» بسته را می‌چیند و ابزارها را اجرا می‌کند. آن بخش از برنامه که این کارها را برای مدل انجام می‌دهد، هارنس است. دکمه‌ها و رنگ صفحه جزو هارنس نیست؛ انتخاب اینکه چه چیزی روی میز مدل بیاید، هست.</p>
+<div class="note"><b>این نام از کجا آمده؟</b>واژه‌ی Harness در انگلیسی یعنی افسار و یراق اسب: چیزی که نیروی اسب را به کار مفید وصل و مهار می‌کند. معادل فارسی جاافتاده‌ای ندارد، برای همین خود واژه را به کار می‌بریم.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-room" data-nav="اتاق کار">
+  <div class="wrap">
+    <div class="kick">تشبیه دوره</div>
+    <h2>میز کار، داخل اتاق کار</h2>
+<p class="lead">مدل همان مشاور فراموشکار پشت میز است. هارنس <b>اتاق کار</b> اوست: قفسه‌ی پرونده‌ها، تلفن، دستیار پشت در و قانون‌های محل کار.</p><ul class="goals"><li><span>مشاور فقط کاغذهای روی میز را می‌بیند؛ اتاق تعیین می‌کند چه کاغذی روی میز بیاید.</span></li>
+<li><span>اگر اتاق تلفن نداشته باشد، بهترین مشاور هم نمی‌تواند زنگ بزند.</span></li>
+<li><span>مشاور قوی در اتاق خالی، ممکن است از مشاور معمولی در اتاق مجهز کمتر به کار بیاید.</span></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-jobs" data-nav="شش کار">
+  <div class="wrap">
+    <div class="kick">کارهای هارنس</div>
+    <h2>شش کاری که هارنس انجام می‌دهد</h2>
+<div class="desk"><div><i>۱</i><div><b>چیدن میز</b><small>دستورالعمل‌ها، تاریخچه و فایل‌های لازم را در بسته می‌گذارد (درس ۵).</small></div></div>
+<div><i>۲</i><div><b>معرفی و اجرای ابزارها</b><small>به مدل می‌گوید چه ابزاری هست، و هر بار که مدل بخواهد، اجرایش می‌کند (درس ۶).</small></div></div>
+<div><i>۳</i><div><b>چرخاندن حلقه</b><small>نتیجه‌ی ابزار را برمی‌گرداند و مدل را دوباره صدا می‌زند تا کار تمام شود.</small></div></div>
+<div><i>۴</i><div><b>گرفتن اجازه</b><small>پیش از کارهای حساس از شما می‌پرسد یا جلوی آن را می‌گیرد (درس ۱۰).</small></div></div>
+<div><i>۵</i><div><b>خلوت کردن میز</b><small>گفتگوی بلند را خلاصه می‌کند تا جا باز شود (درس ۱۲).</small></div></div>
+<div><i>۶</i><div><b>حافظه</b><small>یادداشت‌های گفتگوهای قبلی را نگه می‌دارد و برمی‌گرداند (درس ۱۱).</small></div></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-who" data-nav="بازی: کار کیست؟">
+  <div class="wrap">
+    <div class="kick">اول حدس بزنید</div>
+    <h2>کار مدل است یا کار هارنس؟</h2>
+<div class="demo" id="g1" aria-label="بازی مدل یا هارنس"></div>
+  </div>
+</section>
+
+<section class="slide" id="s-compact" data-nav="خلاصه‌سازی">
+  <div class="wrap">
+    <div class="kick">همکاری هارنس و مدل</div>
+    <h2>خلاصه‌سازی: دستور از هارنس، نوشتن از مدل</h2>
+    <ol class="todo">
+<li><div><b>هارنس می‌بیند میز رو به پر شدن است.</b><br><span class="muted">توکن‌ها را می‌شمارد؛ خود مدل این تصمیم را نمی‌گیرد.</span></div></li>
+<li><div><b>گفتگو را با دستور «خلاصه کن» به مدل می‌دهد.</b><br><span class="muted">این یک درخواست اضافه است که خودتان نفرستاده‌اید.</span></div></li>
+<li><div><b>مدل خلاصه را می‌نویسد.</b><br><span class="muted">تصمیم‌ها، کارهای انجام‌شده و کارهای مانده.</span></div></li>
+<li><div><b>هارنس خلاصه را جای پیام‌های قدیمی روی میز می‌گذارد.</b><br><span class="muted">جزئیاتی که در خلاصه نیامده، دیگر جلوی مدل نیست.</span></div></li>
+</ol>
+    <div class="note"><b>سشن تازه‌ای باز می‌شود؟</b>در Claude Code نه؛ همان گفتگو ادامه پیدا می‌کند و فقط محتوای میز عوض می‌شود. درس ۱۲ می‌گوید کی خودتان این کار را بکنید.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-three" data-nav="شبیه‌سازی: سه اتاق">
+  <div class="wrap">
+    <div class="kick">شبیه‌سازی کنید</div>
+    <h2>یک مدل، یک درخواست، سه اتاق</h2>
+<div class="demo" aria-label="یک درخواست در سه هارنس">
+<div class="dh"><b>درخواست: «جمع فاکتورهای آذر چقدر شد؟»</b><span class="small muted">نمونه‌ی ساختگی برای آموزش</span></div>
+<div class="ptabs" id="hTabs" role="group" aria-label="انتخاب هارنس"></div>
+<div class="chat" id="hChat" style="margin-top:12px"></div>
+<div class="why" id="hWhy" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-lesson">
+  <div class="wrap">
+    <div class="kick">از شبیه‌سازی</div>
+    <h2>جواب بهتر، بدون مدل بهتر</h2>
+<p class="lead">در هر سه حالت مدل یکی بود. در اتاق خالی فقط می‌توانست بگوید نمی‌دانم یا حدس بزند. با فایل پیوست، متن را دید. با دسترسی به پوشه، خودش فایل‌ها را پیدا کرد و جمع را با کد حساب کرد.</p>
+<div class="note"><b>نتیجه‌ی عملی</b>پیش از پرداخت برای مدل قوی‌تر، بپرسید: آیا این مدل به داده و ابزار لازم دسترسی دارد؟</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-limits" data-nav="خطرها">
+  <div class="wrap">
+    <div class="kick">روی دیگر سکه</div>
+    <h2>اتاق مجهزتر، خطر بیشتر</h2>
+<p class="lead">هر ابزاری که توانایی می‌دهد، امکان خرابکاری هم می‌دهد. مدلی که فقط حرف می‌زند، حداکثر جواب غلط می‌دهد. مدلی که به ایمیل دسترسی دارد، می‌تواند ایمیل غلط بفرستد.</p><ul class="goals"><li><span><b>فقط خواندن</b> کم‌خطر است: جستجو، دیدن فایل.</span></li>
+<li><span><b>تغییر دادن</b> برگشت‌پذیر، خطر متوسط دارد: ویرایش فایلی که نسخه‌ی پشتیبان دارد.</span></li>
+<li><span><b>کار برگشت‌ناپذیر</b> پرخطر است: فرستادن ایمیل، پاک کردن، پرداخت. اجازه را برای این‌ها روشن نگه دارید.</span></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-diag" data-nav="بازی: ایراد کجاست؟">
+  <div class="wrap">
+    <div class="kick">عیب‌یابی</div>
+    <h2>ایراد از مدل است یا هارنس؟</h2>
+<div class="demo" id="g2" aria-label="بازی ایراد از کجاست"></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-diag2">
+  <div class="wrap">
+    <div class="kick">قاعده‌ی عملی</div>
+    <h2>سه پرسش پیش از مقصر دانستن مدل</h2>
+<ol class="todo"><li><div><b>آیا داده‌ی لازم روی میز بود؟</b><br><span class="muted">اگر نه، ایراد از بسته است: پیوست کنید یا دسترسی بدهید.</span></div></li>
+<li><div><b>آیا ابزار لازم روشن بود و درست اجرا شد؟</b><br><span class="muted">ردّ ابزار را در برنامه ببینید؛ خطا یا نتیجه‌ی خالی را پیدا کنید.</span></div></li>
+<li><div><b>آیا دستورالعملی خلاف خواسته‌ی شما فعال است؟</b><br><span class="muted">دستورالعمل پروژه یا حافظه‌ی قدیمی گاهی جواب را کج می‌کند.</span></div></li></ol><p class="muted" style="margin-top:12px">اگر جواب هر سه خوب بود و استدلال همچنان غلط است، حالا نوبت تلاش و مدل است (درس ۳).</p>
+  </div>
+</section>
+
+<section class="slide" id="s-ask" data-nav="از مدل بپرسید">
+  <div class="wrap">
+    <div class="kick">همان لحظه بپرسید</div>
+    <h2>از مدل بخواهید اتاقش را توصیف کند</h2>
+<div class="ask good">پیش از شروع بگو در این گفتگو به چه ابزارهایی دسترسی داری، چه فایل‌هایی از من دیده‌ای، و برای این کار چه چیزی کم داری. اگر کاری را نمی‌توانی انجام بدهی، همین حالا بگو.</div>
+<p style="margin-top:14px">مدل فهرست ابزارهایش را در بسته می‌بیند، پس معمولاً این را درست جواب می‌دهد. ولی درباره‌ی برنامه‌ای که در آن است همه‌چیز را نمی‌داند؛ مثلاً ممکن است نداند چه تنظیمی را خاموش کرده‌اید.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-tune" data-nav="چه چیزی دست شماست">
+  <div class="wrap">
+    <div class="kick">در دست شما</div>
+    <h2>کدام بخش‌های هارنس را می‌توانید تنظیم کنید؟</h2>
+<table class="cmp"><thead><tr><th>بخش</th><th>کجا</th><th>درس</th></tr></thead><tbody><tr><td>دستورالعمل شخصی و پروژه</td><td>تنظیمات و پروژه؛ در Claude Code فایل <code dir="ltr">CLAUDE.md</code></td><td>۵ و ۱۷</td></tr>
+<tr><td>ابزارها و اتصال‌دهنده‌ها</td><td>منوی ابزارها در کادر پیام، یا تنظیمات</td><td>۲۱</td></tr>
+<tr><td>حافظه</td><td>تنظیمات، بخش حافظه</td><td>۱۱</td></tr>
+<tr><td>اجازه‌ها</td><td>تنظیمات هر ابزار؛ در Claude Code حالت مجوز</td><td>۱۰</td></tr>
+<tr><td>مهارت‌ها</td><td>تنظیمات، بخش Skills</td><td>۱۹</td></tr></tbody></table>
+  </div>
+</section>
+
+<section class="slide" id="s-others" data-nav="ابزارهای دیگر">
+  <div class="wrap">
+    <div class="kick">فقط Claude نیست</div>
+    <h2>در ChatGPT و Gemini هم همین است</h2>
+<p class="lead">هر محصولی که با مدل زبانی کار می‌کند، هارنس خودش را دارد. شرکت‌ها هم معمولاً یکی برای گفتگو و یکی برای کار روی فایل و کد دارند:</p><table class="cmp"><thead><tr><th>شرکت</th><th>گفتگو</th><th>کار روی فایل و کد</th></tr></thead><tbody><tr><td>Anthropic</td><td><i class="lg lg-claude" aria-hidden="true"></i>اپ Claude</td><td><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code<br><i class="lg lg-claude" aria-hidden="true"></i>Cowork</td></tr>
+<tr><td>OpenAI</td><td><i class="lg lg-openai" aria-hidden="true"></i>ChatGPT</td><td><i class="lg lg-codex" aria-hidden="true"></i>Codex</td></tr>
+<tr><td>Google</td><td><i class="lg lg-gemini" aria-hidden="true"></i>اپ Gemini</td><td><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</td></tr></tbody></table><p class="small muted" style="margin-top:12px">برای همین مقایسه‌ی «ChatGPT با Claude» در واقع مقایسه‌ی دو مدل <b>و</b> دو هارنس است.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-tomorrow" data-nav="از فردا">
+  <div class="wrap">
+    <div class="kick">از فردا</div>
+    <h2>چهار عادت</h2>
+<ol class="todo"><li><div><b>پیش از کار، دسترسی را بررسی کنید</b><br><span class="muted">فایل، ابزار و دستورالعمل لازم روشن است؟</span></div></li>
+<li><div><b>برای کار روی چند فایل، از گفتگوی ساده بیرون بیایید</b><br><span class="muted">برنامه‌ای را انتخاب کنید که به پوشه دسترسی دارد (درس ۸).</span></div></li>
+<li><div><b>ابزاری را که لازم نیست خاموش کنید</b><br><span class="muted">در کادر پیام، دکمه‌ی + را بزنید و ابزار یا اتصال‌دهنده را خاموش کنید. میز خلوت‌تر و خطر کمتر می‌شود. آموزش کامل: درس ۲۱.</span></div></li>
+<li><div><b>در مقایسه‌ی دو مدل، شرایط را یکی کنید</b><br><span class="muted">همان فایل، همان ابزار، همان دستورالعمل؛ وگرنه هارنس را مقایسه کرده‌اید.</span></div></li></ol>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz" data-nav="آزمونک">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۱ از ۴</div>
+<div class="quiz"><div class="q" data-a="1"><b>یک مدل در سایت نتوانست فایل‌های پوشه‌ی شما را ببیند، ولی در Claude Code توانست. چرا؟</b><div class="opts"><button class="o" type="button">مدل در Claude Code باهوش‌تر است.</button><button class="o" type="button">هارنس Claude Code ابزار خواندن فایل دارد و به پوشه دسترسی داده‌اید.</button><button class="o" type="button">سایت از مدل قدیمی استفاده می‌کند.</button></div><div class="fb">مدل یکی است؛ ابزار و دسترسی فرق دارد.</div></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz2">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۲ از ۴</div>
+<div class="quiz"><div class="q" data-a="2"><b>کدام کار را خود مدل انجام می‌دهد؟</b><div class="opts"><button class="o" type="button">اجرای جستجوی وب</button><button class="o" type="button">نگه داشتن تاریخچه‌ی گفتگو</button><button class="o" type="button">تصمیم به اینکه حالا به جستجو نیاز است</button></div><div class="fb">مدل تصمیم می‌گیرد و درخواست می‌نویسد؛ اجرا و نگهداری با هارنس است.</div></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz3">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۳ از ۴</div>
+<div class="quiz"><div class="q" data-a="0"><b>جواب مدل با لحنی رسمی می‌آید که نخواسته‌اید. اول کجا را نگاه می‌کنید؟</b><div class="opts"><button class="o" type="button">دستورالعمل پروژه، دستورالعمل شخصی و حافظه</button><button class="o" type="button">انتخاب مدل</button><button class="o" type="button">سرعت اینترنت</button></div><div class="fb">احتمالاً متنی روی میز این لحن را خواسته است.</div></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz4">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۴ از ۴</div>
+<div class="quiz"><div class="q" data-a="1"><b>می‌خواهید ببینید کدام مدل گزارش بهتری می‌نویسد. مقایسه‌ی درست کدام است؟</b><div class="opts"><button class="o" type="button">یکی با فایل پیوست، دیگری بدون فایل</button><button class="o" type="button">هر دو با همان فایل، همان درخواست و همان ابزارها</button><button class="o" type="button">هر کدام در برنامه‌ای که بیشتر دوست دارید</button></div><div class="fb">اگر شرایط یکی نباشد، نمی‌دانید فرق از مدل است یا هارنس.</div></div></div><p class="muted" style="margin-top:14px"><span class="score" id="score"></span></p>
+  </div>
+</section>
+
+<section class="slide" id="s-words" data-nav="واژه‌نامه">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۱ از ۱</div>
+    <h2>واژه‌های این درس</h2>
+<div class="gl"><div><b>هارنس <i>Harness</i></b><p>بخشی از برنامه که بسته را می‌چیند، ابزارها را اجرا می‌کند و اجازه‌ها را کنترل می‌کند.</p><details name="s-words"><summary>بیشتر</summary><p>دستورالعمل سیستم، فهرست ابزارها، پنجره‌ی اجازه، خلاصه‌سازی و حافظه همه کار هارنس است. Claude Code و اپ Claude دو هارنس برای همان مدل‌ها هستند.</p></details></div><div><b>مجوز <i>Permission</i></b><p>اجازه‌ای که هارنس پیش از کار حساس از شما می‌گیرد.</p><details name="s-words"><summary>بیشتر</summary><p>هارنس‌ها معمولاً چند حالت دارند: پیش از هر تغییر بپرسد، ویرایش فایل را بی‌پرسش انجام بدهد، یا فقط برنامه بچیند و دست به چیزی نزند. درس ۱۰ می‌گوید کی کدام.</p></details></div><div><b>ایجنت <i>Agent</i></b><p>مدل به‌اضافه‌ی هارنس: مدل قدم بعدی را انتخاب می‌کند، هارنس اجرا می‌کند، و این تکرار می‌شود تا کار تمام شود. مدل به‌تنهایی فقط یک جواب متنی می‌دهد.</p><details name="s-words"><summary>بیشتر</summary><p>مثال: از مدل بپرسید «چطور فاکتورها را جمع بزنم؟» و یک توضیح می‌گیرید. به ایجنت بگویید «فاکتورهای این پوشه را جمع بزن»؛ فایل‌ها را پیدا می‌کند، می‌خواند، کد اجرا می‌کند و عدد را می‌دهد. مدل در هر دو یکی است؛ فرق در ابزار، حلقه و هدف است.</p></details></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-more" data-nav="مطالعه‌ی بیشتر">
+  <div class="wrap">
+    <div class="kick">برای مطالعه‌ی بیشتر</div>
+    <h2>اگر خواستید عمیق‌تر شوید</h2>
+<ul class="more"><li><a href="https://code.claude.com/docs/en/how-claude-code-works" target="_blank" rel="noopener"><b dir="auto">How Claude Code works</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: حلقه‌ی کار، ابزارها و نقش هارنس دور مدل.</small></a></li>
+<li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener"><b dir="auto">Effective context engineering for AI agents</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>یادداشت مهندسی Anthropic: هارنس چه چیزی را، کی روی میز بگذارد.</small></a></li>
+<li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works" target="_blank" rel="noopener"><b dir="auto">How tool use works</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: مدل درخواست می‌دهد و برنامه اجرا می‌کند.</small></a></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-next" data-nav="پایان درس">
+  <div class="wrap">
+    <div class="kick">پایان درس ۷</div>
+    <h2>خلاصه در یک جمله</h2>
+    <div class="key">مدل فکر می‌کند و می‌نویسد؛ هارنس تعیین می‌کند چه ببیند، چه بتواند و کی اجازه بگیرد. وقتی جواب خوب نیست، اول اتاق را بررسی کنید، بعد مشاور را.</div>
+    <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn y" id="doneBtn" type="button">این درس را خواندم</button>
+      <a class="btn" href="../index.html#toc">بازگشت به فهرست</a>
+    </div>
+    <div class="pn" id="pn"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">درس ۷ از خودآموز کاربردی هوش مصنوعی. نام محصول‌ها مربوط به دی ۱۴۰۵ است و ممکن است تغییر کند.</div></footer>
+
+<div class="pbar" role="toolbar" aria-label="کنترل ارائه">
+  <button class="btn" id="pprev" type="button">قبلی</button>
+  <span class="cnt" id="pcnt"></span>
+  <div class="track"><i id="ptrack"></i></div>
+  <button class="btn" id="pfs" type="button">تمام‌صفحه</button>
+  <button class="btn" id="pexit" type="button">خروج</button>
+  <button class="btn main" id="pnext" type="button">بعدی</button>
+</div>
+
+<script src="../assets/site.js"></script>
+<script>
+{
+  const fa = window.COURSE.fa;
+  const $ = id => document.getElementById(id);
+  // ---- guess-first card game: one case at a time, answer first, then the reason
+  const game = (id, items, opts, cls) => {
+    const el = $(id), ans = {}; let c = 0;
+    el.innerHTML = `<div class="dh"><b data-no></b><span class="small muted" data-sc></span></div><div class="ptask" data-t></div><div class="${cls}" data-o></div><div class="why" data-w aria-live="polite" hidden></div><div class="pnav"><button class="btn" type="button" data-pv>قبلی</button><button class="btn y" type="button" data-nx>مورد بعدی</button></div>`;
+    const q = s => el.querySelector(s);
+    const paint = () => {
+      const it = items[c], g = ans[c], n = Object.keys(ans).length, ok = Object.entries(ans).filter(([i, v]) => v === items[i].a).length;
+      q("[data-no]").textContent = `مورد ${fa(c + 1)} از ${fa(items.length)}`;
+      q("[data-sc]").textContent = n ? `درست: ${fa(ok)} از ${fa(n)}` : "اول خودتان انتخاب کنید.";
+      q("[data-t]").textContent = it.t;
+      q("[data-o]").innerHTML = opts.map(([k, t]) => `<button type="button" data-y="${k}" class="${g ? (k === it.a ? "best" : k === g ? "miss" : "") : ""}"${g ? " disabled" : ""}>${t}</button>`).join("");
+      const w = q("[data-w]"); w.hidden = !g; w.innerHTML = g ? `<b>${g === it.a ? "درست است." : "نه."}</b>${it.w}` : "";
+      q("[data-pv]").disabled = c === 0;
+      q("[data-nx]").textContent = c === items.length - 1 ? "از اول" : "مورد بعدی";
+    };
+    el.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.y && !ans[c]) ans[c] = b.dataset.y;
+      else if ("pv" in b.dataset) c = Math.max(0, c - 1);
+      else if ("nx" in b.dataset) c = (c + 1) % items.length;
+      paint();
+    });
+    paint();
+  };
+
+  game("g1", [
+    { t: "تصمیم می‌گیرد که برای این پرسش باید در وب جستجو شود.", a: "m", w: "مدل نیاز را تشخیص می‌دهد و درخواست ابزار را می‌نویسد." },
+    { t: "جستجو را واقعاً انجام می‌دهد و نتیجه را برمی‌گرداند.", a: "h", w: "اجرای هر ابزار با هارنس است؛ مدل فقط نتیجه را می‌خواند." },
+    { t: "نامتان را از گفتگوی هفته‌ی پیش به گفتگوی امروز می‌آورد.", a: "h", w: "حافظه یادداشتی است که هارنس نگه می‌دارد و روی میز می‌گذارد." },
+    { t: "متن قرارداد را خلاصه می‌کند.", a: "m", w: "فهمیدن و نوشتن متن، کار خود مدل است." },
+    { t: "پیش از پاک کردن فایل، پنجره‌ی «اجازه می‌دهید؟» را نشان می‌دهد.", a: "h", w: "مجوزها را هارنس کنترل می‌کند. برای همین حتی اگر مدل اشتباه کند، شما فرصت نه گفتن دارید." },
+    { t: "وقتی گفتگو خیلی بلند شد، تصمیم می‌گیرد خلاصه‌اش کند.", a: "h", w: "هارنس پر شدن میز را می‌بیند و خلاصه‌سازی را شروع می‌کند، ولی متن خلاصه را مدل می‌نویسد. اسلاید بعد این را قدم‌به‌قدم نشان می‌دهد." }
+  ], [["m", "کار مدل"], ["h", "کار هارنس"]], "yn");
+  game("g2", [
+    { t: "می‌گوید «به فایل شما دسترسی ندارم»، در حالی که فایل روی دسکتاپتان است.", a: "h", w: "فایل به مدل نرسیده است. پیوستش کنید یا از برنامه‌ای استفاده کنید که به پوشه دسترسی دارد." },
+    { t: "همه‌ی عددها را دارد و جمع را با کد هم حساب کرده، ولی نتیجه‌گیری‌اش از عددها غلط است.", a: "m", w: "داده و ابزار کامل بوده و استدلال ایراد دارد. تلاش را بالا ببرید یا مدل قوی‌تر انتخاب کنید." },
+    { t: "خبر دیروز را نمی‌داند و جستجوی وب خاموش است.", a: "h", w: "دانش مدل تاریخ پایان دارد (درس ۱). ابزار جستجو را روشن کنید." },
+    { t: "در سایت Claude پروژه‌ای به نام «بازاریابی» ساخته‌اید. هر سؤالی داخل این پروژه بپرسید، جواب با یک شعار تبلیغاتی شروع می‌شود. همان سؤال را در گفتگوی معمولی می‌پرسید و شعاری در کار نیست.", a: "h", w: "مدل در هر دو جا یکی است؛ پس فرق از چیزی است که پروژه روی میز می‌گذارد. احتمالاً در دستورالعمل پروژه (Instructions) نوشته شده «با شعار شروع کن»." },
+    { t: "با همان فایل و همان درخواست، مدل کوچک دو شرط قرارداد را جا می‌اندازد و مدل بزرگ نه.", a: "m", w: "شرایط یکسان بوده و فقط مدل عوض شده است؛ پس فرق از مدل است." }
+  ], [["m", "مدل"], ["h", "هارنس"]], "yn");
+  const H = [
+    { n: "اتاق خالی: فقط گفتگو", c: [["u", "جمع فاکتورهای آذر چقدر شد؟"], ["a", "من فاکتورهای شما را ندارم. اگر متن یا فایلشان را بفرستید، جمع می‌زنم."]], w: "نه فایلی روی میز است، نه ابزاری برای پیدا کردنش. بهترین جواب ممکن همین است؛ جواب بدتر، حدس زدن عدد بود." },
+    { n: "اتاق با فایل پیوست", c: [["u", "جمع فاکتورهای آذر چقدر شد؟ (سه فایل پیوست)"], ["a", "بر اساس سه فایل پیوست، جمع آذر ۲۴۸ میلیون تومان است."]], w: "مدل متن هر سه فایل را روی میز دارد. ولی اگر فاکتور چهارمی جا مانده باشد، خبر ندارد." },
+    { n: "اتاق مجهز: پوشه و اجرای کد", c: [["u", "جمع فاکتورهای آذر چقدر شد؟"], ["th tc", "فهرست پوشه ← خواندن چهار فایل آذر ← اجرای کد جمع"], ["a", "چهار فاکتور آذر پیدا کردم؛ جمعشان ۳۱۰ میلیون تومان است. فاکتور شماره‌ی ۴ مهر و امضا ندارد؛ بررسی‌اش کنید."]], w: "همان مدل، با ابزار، فاکتور جامانده را هم پیدا کرد و جمع را با کد زد، نه ذهنی." }
+  ];
+  let hi = 0;
+  const hp = () => {
+    $("hTabs").innerHTML = H.map((x, i) => `<button type="button" data-h="${i}" aria-pressed="${i === hi}">${x.n}</button>`).join("");
+    $("hChat").innerHTML = H[hi].c.map(([k, t]) => `<div class="bub ${k}">${t}</div>`).join("");
+    $("hWhy").innerHTML = `<b class="tg">تحلیل: چرا این جواب؟</b>${H[hi].w}`;
+  };
+  $("hTabs").addEventListener("click", e => { const b = e.target.closest("[data-h]"); if (b) { hi = +b.dataset.h; hp(); $("hTabs").children[hi].focus({ preventScroll: true }); } });
+  hp();
+}
+</script>
+</body>
+</html>

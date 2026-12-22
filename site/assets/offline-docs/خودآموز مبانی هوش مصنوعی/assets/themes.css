@@ -1,0 +1,80 @@
+/* Colour themes. The default (amber) lives in course.css; each theme below overrides the tokens.
+   Chosen with the picker in the top bar (theme.js), saved in the viewer's browser. */
+
+:root[data-palette=turquoise]{
+  --bg:light-dark(#fbfaf5,#0e191a);
+  --ink:light-dark(#11292a,#e8f2ef);
+  --slate:light-dark(#4f6b69,#98b4b0);
+  --line:light-dark(#dbe7e2,#1f3334);
+  --panel:light-dark(#eef5f1,#132324);
+  --panel2:light-dark(#dfece6,#1a2e2f);
+  --yellow:#2fb3a5;
+  --on-yellow:#0c2321;
+  --bad:light-dark(#c2410c,#ff9a6b);
+}
+:root[data-palette=lapis]{
+  --bg:light-dark(#fcf9f1,#0e1330);
+  --ink:light-dark(#18224d,#eeecf6);
+  --slate:light-dark(#5c6486,#a8acc9);
+  --line:light-dark(#e7e1d1,#252d55);
+  --panel:light-dark(#f4efe2,#141b3e);
+  --panel2:light-dark(#ece4d0,#1c2450);
+  --yellow:#e2b23a;
+  --on-yellow:#18224d;
+}
+:root[data-palette=pomegranate]{
+  --bg:light-dark(#fffaf7,#1a0d10);
+  --ink:light-dark(#2b1216,#f7eae8);
+  --slate:light-dark(#7b5a5d,#c4a3a5);
+  --line:light-dark(#f1dedb,#3b2226);
+  --panel:light-dark(#fcf0ed,#251417);
+  --panel2:light-dark(#f6e3df,#301a1e);
+  --yellow:#d23a4f;
+  --on-yellow:#ffffff;
+  --bad:light-dark(#b4232f,#ff8a8f);
+}
+:root[data-palette=olive]{
+  --bg:light-dark(#fbfaf2,#15170f);
+  --ink:light-dark(#23261a,#eff0e4);
+  --slate:light-dark(#676c52,#b2b69b);
+  --line:light-dark(#e4e4d2,#2c2f21);
+  --panel:light-dark(#f3f3e5,#1c1f15);
+  --panel2:light-dark(#e9e9d5,#26291c);
+  --yellow:#eea21f;
+  --on-yellow:#23261a;
+}
+:root[data-palette=graphite]{
+  --bg:light-dark(#ffffff,#131313);
+  --ink:light-dark(#1b1b1b,#eeeeee);
+  --slate:light-dark(#636363,#a6a6a6);
+  --line:light-dark(#e6e6e6,#2b2b2b);
+  --panel:light-dark(#f4f4f4,#1b1b1b);
+  --panel2:light-dark(#eaeaea,#252525);
+  --yellow:#ff6b3d;
+  --on-yellow:#1b1b1b;
+}
+
+/* light / dark choice made in the picker overrides the viewer's setting */
+:root[data-mode=light]{color-scheme:light}
+:root[data-mode=dark]{color-scheme:dark}
+
+/* picker */
+.look{position:relative}
+.look > .btn{gap:8px}
+.look .dots{display:inline-flex}
+.look .dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--bg);margin-inline-start:-5px}
+.look .dots i:first-child{margin-inline-start:0}
+.lookp{position:absolute;inset-inline-end:0;top:calc(100% + 8px);width:min(340px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 24px 60px -24px rgba(0,0,0,.35);z-index:50}
+.lookp[hidden]{display:none}
+@media(max-width:560px){.lookp{position:fixed;top:64px;left:16px;right:16px;width:auto}}
+.lookp h4{margin:0 0 10px;font-size:15px}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sw button{display:grid;gap:6px;justify-items:center;padding:10px 4px;border-radius:14px;border:2px solid transparent;background:var(--panel);cursor:pointer;font-size:13px;font-weight:700;min-height:44px}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.sw .chip{width:46px;height:30px;border-radius:9px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.sw .chip b{position:absolute;inset-block:0;inset-inline-start:0;width:45%}
+.sw .chip s{position:absolute;inset-inline-end:6px;top:9px;width:12px;height:12px;border-radius:50%}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--panel);padding:4px;border-radius:12px;margin-top:6px}
+.seg button{min-height:40px;border:0;border-radius:9px;background:transparent;cursor:pointer;font-size:14px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lookp .hint{font-size:13px;color:var(--slate);margin:10px 0 0}
