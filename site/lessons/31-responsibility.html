@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درس ۳۱: مسئولیت و بازبینی: چالش «Looks good to me»</title>
+<meta name="claude:search" content="Lesson 31 of a Persian AI fundamentals course: human review and responsibility. The looks-good-to-me problem: people step in less and less, approve at a glance, and small gaps grow into drift from the goal. An interactive drift simulator, evidence on approval fatigue, a written goal as an anchor, real checkpoints, drift reports, review depth by risk, and team rules. Quiz and glossary.">
+<link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/look.js"></script>
+<style>
+.ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
+.yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
+.yn button,.gopts button{border-radius:12px;padding:12px 10px;background:var(--panel);border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;color:inherit;line-height:1.5}
+.yn button:disabled,.gopts button:disabled{cursor:default}
+.yn .best,.gopts .best{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:var(--ok)}
+.yn .miss,.gopts .miss{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border-color:var(--bad)}
+.gopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:600px){.gopts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.why{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel);font-size:15px;line-height:1.8}
+.why b{display:block}
+.pnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.simm{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14.5px;color:var(--slate)}
+.simm b{color:var(--ink)}
+.ptabs{display:flex;flex-wrap:wrap;gap:6px}
+.ptabs button{min-height:40px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:14px;font-weight:700}
+.ptabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.five5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:600px){.five5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.desk{display:grid;gap:6px;margin-top:16px}
+.desk > div{display:grid;grid-template-columns:minmax(0,34px) minmax(0,1fr);gap:12px;align-items:start;padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.desk > div > i{font-style:normal;font-weight:700;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--panel2)}
+.desk > div.y > i{background:var(--yellow);color:var(--on-yellow)}
+.desk b{display:block}
+.desk small{display:block;color:var(--slate);font-size:14px;text-align:justify}
+.cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.cmp th{font-size:13px;color:var(--slate)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pbs{display:flex;flex-wrap:wrap;gap:8px}
+.pbs button{min-height:40px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:inherit}
+.pbs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.raw{white-space:pre-wrap;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:15.5px;line-height:1.9;margin-top:12px}
+</style>
+</head>
+<body data-lesson="31">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i>ه</i>خودآموز کاربردی هوش مصنوعی</a>
+    <span class="sp"></span>
+    <button class="btn" data-present type="button">حالت ارائه</button>
+  </div>
+</header>
+
+<main>
+<section class="slide" id="s-intro" data-nav="شروع">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="../index.html#ch8">فصل ۸: داده، امنیت و مسئولیت</a><span>·</span><span>درس ۳۱ از ۳۳</span></div>
+      <h1 style="margin-top:12px">«خوب به نظر می‌رسد»؛ واقعاً نگاه کردید؟</h1>
+      <p class="lead">مدل کار را نشان می‌دهد و نظر می‌خواهد. بار اول با دقت می‌خوانیم؛ بار دهم نگاهی می‌اندازیم و می‌نویسیم «خوبه، ادامه بده». در انگلیسی به این تأیید سرسری <span class="en np">Looks good to me</span> می‌گویند.</p>
+      <div class="meta"><span class="pill">حدود ۱۵ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز: درس ۱ و ۱۰</span></div>
+    </div>
+    <div class="key" style="margin-top:24px">پاسخ کوتاه این درس: خطر در یک تأیید اشتباه نیست؛ در <b>زنجیره‌ی تأییدهای سرسری</b> است. هر بار فاصله‌ی کمی با هدف می‌ماند، قدم بعدی روی همان ساخته می‌شود، و آخر کار چیزی دارید که هدف اصلی شما نبود. راه‌حل، بازبینی بیشتر نیست؛ بازبینیِ کمتر ولی واقعی است.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-goals">
+  <div class="wrap">
+    <div class="kick">در این درس</div>
+    <h2>پنج چیزی که یاد می‌گیرید</h2>
+<ul class="goals"><li><span>چرا به‌تدریج کمتر دخالت می‌کنیم، حتی وقتی مدل نظر می‌خواهد</span></li>
+<li><span>فاصله‌های کوچک چطور جمع می‌شوند و کار را از هدف دور می‌کنند</span></li>
+<li><span>از چه نشانه‌هایی بفهمیم تأییدمان سرسری شده است</span></li>
+<li><span>چطور با یک هدف نوشته‌شده و چند ایستگاه بازبینی، مسیر را نگه داریم</span></li>
+<li><span>مسئولیت خروجی با کیست، و تیم به چه قاعده‌هایی نیاز دارد</span></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-scene" data-nav="یک گفتگوی آشنا">
+  <div class="wrap">
+    <div class="kick">یک گفتگوی آشنا</div>
+    <h2>مدل می‌پرسد، ما نمی‌خوانیم</h2>
+<div class="chat"><div class="bub a">نسخه‌ی اول گزارش آماده است. ساختارش را تأیید می‌کنید؟</div><div class="bub u">بخش دوم را کوتاه کن و جدول هزینه‌ها را اول بیاور، چون مدیر فقط همان را می‌خواند.</div><div class="bub a">انجام شد. دو فرض هم درباره‌ی نرخ ارز گذاشتم. بررسی می‌کنید؟</div><div class="bub u">خوبه، ادامه بده.</div><div class="bub a">بخش پیش‌بینی را بر همان اساس نوشتم. نظری دارید؟</div><div class="bub u">عالی.</div></div><p style="margin-top:14px">پیام اول بازخورد واقعی است. در پیام دوم، فرض نرخ ارز نخوانده تأیید شد و بخش سوم روی همان فرض ساخته شد. مدل هر بار نظر خواسته بود.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-drift" data-nav="انحراف تدریجی">
+  <div class="wrap">
+    <div class="kick">انحراف تدریجی <span class="en">Drift</span></div>
+    <h2>هر قدم «تقریباً درست» است؛ جمعشان نه</h2>
+<div class="desk"><div><i>۱</i><div><b>فاصله‌ی کوچک</b><small>مدل یک جای خالی را با حدس پر می‌کند یا چیزی اضافه می‌کند. به‌تنهایی مهم نیست.</small></div></div>
+<div><i>۲</i><div><b>تأیید</b><small>شما نمی‌بینید، یا می‌بینید و می‌گویید «مهم نیست». از نظر مدل، حالا جزو خواسته‌ی شماست.</small></div></div>
+<div><i>۳</i><div><b>ساختن روی آن</b><small>قدم بعدی، همان فاصله را پایه می‌گیرد و فاصله‌ی خودش را هم اضافه می‌کند.</small></div></div>
+<div><i>۴</i><div><b>مقایسه با قدم قبل</b><small>هر نسخه را با نسخه‌ی قبلی مقایسه می‌کنید، نه با هدف. پس همیشه «فقط کمی» عوض شده است.</small></div></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-sim" data-nav="شبیه‌سازی: شش تأیید">
+  <div class="wrap">
+    <div class="kick">خودتان تصمیم بگیرید</div>
+    <h2>شش بار از شما تأیید می‌خواهند</h2>
+<div class="demo" id="dSim" aria-label="شبیه‌ساز انحراف تدریجی"></div><p class="small muted" style="margin-top:12px">نمونه‌ی ساختگی. «ساعت اصلاح» را ما فرض کرده‌ایم: هر قدم که روی یک انحراف ساخته شود، یک ساعت به اصلاحش اضافه می‌کند.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-sim2">
+  <div class="wrap">
+    <div class="kick">از شبیه‌سازی</div>
+    <h2>چرا بررسی دیرهنگام گران‌تر است؟</h2>
+<p class="lead">یک بار همه را تأیید کنید و یک بار وسط کار دو بار مقایسه کنید. کار مدل یکی است؛ فقط زمان دیدن انحراف فرق می‌کند.</p><ul class="goals"><li><span><b>لازم نبود هر شش بار بررسی کنید.</b> دو ایستگاه درست، بیشتر هزینه را حذف می‌کند.</span></li>
+<li><span><b>هیچ گزارشی دروغ نبود.</b> مدل هر تغییر را گفته بود، ولی در جمله‌ای آرام و وسط خبرهای خوب.</span></li>
+<li><span><b>خطای مهم، شبیه خبر خوب بود:</b> «همه‌ی آزمون‌ها سبز است»، چون یکی از آزمون‌ها ساده شده بود.</span></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-why" data-nav="چرا؟">
+  <div class="wrap">
+    <div class="kick">چرا این‌طور می‌شویم؟</div>
+    <h2>چهار دلیل که ربطی به تنبلی ندارد</h2>
+<div class="mapr"><div><b>خستگی از تأیید</b><small>وقتی بیست بار پشت هم می‌پرسند، پرسش بیست‌ویکم دیده نمی‌شود.</small></div>
+<div><b>اعتماد از روی سابقه</b><small>نُه بار درست بود، پس دهمی را نمی‌خوانیم.</small></div>
+<div><b>ظاهر مرتب</b><small>متن روان و جدول تمیز، حس درستی می‌دهد (درس ۱).</small></div>
+<div><b>سرعت نابرابر</b><small>مدل در یک دقیقه چیزی می‌سازد که خواندنش یک ساعت وقت می‌برد.</small></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-data" data-nav="در آمار">
+  <div class="wrap">
+    <div class="kick">اندازه‌گیری‌شده</div>
+    <h2>این رفتار در آمار هم دیده می‌شود</h2>
+<div class="desk"><div><i>۱</i><div><b>کاربران ۹۳٪ درخواست‌های اجازه را می‌پذیرند</b><small>گزارش Anthropic از Claude Code. خودشان نامش را «خستگی از تأیید» گذاشته‌اند.</small></div></div>
+<div><i>۲</i><div><b>از حدود ۲۰٪ به بیش از ۴۰٪</b><small>سهم کارهایی که کاربر در آن‌ها تأیید خودکار کامل را روشن کرده، از کاربر تازه‌کار تا کاربر با ۷۵۰ سشن.</small></div></div>
+<div><i>۳</i><div><b>تمرین به‌تنهایی کافی نیست</b><small>مرور پژوهش‌ها در ۲۰۱۰ نشان داد سهل‌انگاری در برابر ماشین، در متخصص‌ها هم هست و با تمرین ساده از بین نمی‌رود.</small></div></div></div><p class="small muted" style="margin-top:12px">پذیرفتن همیشه اشتباه نیست؛ شاید بیشتر درخواست‌ها درست بوده‌اند. این عددها می‌گویند پرسیدنِ زیاد، بازبینی واقعی نمی‌سازد.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-data2">
+  <div class="wrap">
+    <div class="kick">روی دیگر آمار</div>
+    <h2>کاربر باتجربه کمتر تأیید می‌کند، ولی بهتر دخالت می‌کند</h2>
+<p class="lead">در همان آمار، کاربران باتجربه کار را بیشتر قطع می‌کنند: در حدود <b>۹٪</b> نوبت‌ها، در برابر <b>۵٪</b> برای تازه‌کارها.</p><div class="note"><b>برداشت ما</b>الگوی سالم، تأیید تک‌تک قدم‌ها نیست. کار را رها می‌کنند تا جلو برود، ولی حواسشان هست و هر جا کج شد دخالت می‌کنند. کم پرسیدن خوب است؛ رها کردن نه.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-signs" data-nav="نشانه‌ها">
+  <div class="wrap">
+    <div class="kick">نشانه‌ها</div>
+    <h2>از کجا بفهمم تأییدم سرسری شده؟</h2>
+<ul class="goals"><li><span>سه تأیید آخرم یک یا دو واژه بوده است.</span></li>
+<li><span>نمی‌توانم با زبان خودم بگویم در قدم آخر چه عوض شد.</span></li>
+<li><span>زمان بین گزارش مدل و تأیید من، از زمان خواندن گزارش کمتر بوده است.</span></li>
+<li><span>مدت‌هاست هیچ چیزی را رد یا اصلاح نکرده‌ام.</span></li>
+<li><span>آخرین باری که به درخواست اولیه برگشتم یادم نیست.</span></li></ul><div class="key" style="margin-top:18px">دو نشانه یا بیشتر؟ همین حالا نگه دارید و خروجی را با هدف اولیه مقایسه کنید، نه با نسخه‌ی قبل.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-anchor" data-nav="راه‌حل‌ها">
+  <div class="wrap">
+    <div class="kick">راه‌حل ۱ از ۴</div>
+    <h2>هدف را جایی بنویسید که جابه‌جا نشود</h2>
+<p class="lead">اگر هدف فقط در پیام اول گفتگو باشد، زیر ده‌ها پیام گم می‌شود. پیش از شروع، چند خط در یک فایل بنویسید و تا خودتان تصمیم نگرفته‌اید عوضش نکنید.</p><div class="raw">هدف: کارمند مرخصی را از روی موبایل، در کمتر از یک دقیقه ثبت کند.
+باید باشد: تاریخ، نوع مرخصی، تأیید مدیر.
+نباید باشد: ورود با رمز جدا، گزارش آماری.
+تمام شده یعنی: سه همکار، بدون راهنمایی، زیر یک دقیقه ثبت کنند.</div><p class="small muted" style="margin-top:12px">بخش «نباید باشد» مهم‌ترین سپر در برابر اضافه‌کاری مدل است.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-gates">
+  <div class="wrap">
+    <div class="kick">راه‌حل ۲ از ۴</div>
+    <h2>ایستگاه کمتر، بازبینی واقعی‌تر</h2>
+<p class="lead">به‌جای تأیید بعد از هر قدم، چند ایستگاه از پیش تعیین کنید و آنجا واقعاً بخوانید:</p><ol class="todo"><li><div><b>بعد از برنامه، پیش از ساختن</b><br><span class="muted">ارزان‌ترین جای اصلاح.</span></div></li>
+<li><div><b>بعد از اولین نمونه‌ی کامل</b><br><span class="muted">یک صفحه یا یک بخش؛ پیش از آنکه بیست تا شبیه آن ساخته شود.</span></div></li>
+<li><div><b>پیش از هر کار برگشت‌ناپذیر</b><br><span class="muted">ارسال، انتشار، پاک کردن، پرداخت.</span></div></li>
+<li><div><b>هر جا فرضی تازه وارد شد</b><br><span class="muted">از مدل بخواهید برای فرض تازه بایستد، نه برای هر قدم.</span></div></li></ol>
+  </div>
+</section>
+
+<section class="slide" id="s-gates2">
+  <div class="wrap">
+    <div class="kick">راه‌حل ۲ از ۴ · نمونه</div>
+    <h2>به مدل بگویید کجا بایستد</h2>
+<div class="ask good">خودت جلو برو و برای هر قدم نپرس. فقط در این سه حالت بایست: برنامه آماده شد، اولین نمونه کامل شد، یا مجبور شدی چیزی را فرض کنی که در فایل هدف نیست.</div>
+<p style="margin-top:14px">این‌طور هر بار که مدل می‌ایستد، می‌دانید موضوع مهم است؛ پس تأیید به عادت تبدیل نمی‌شود. وقتی ایستاد، وقت بگذارید و واقعاً بخوانید.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-report">
+  <div class="wrap">
+    <div class="kick">راه‌حل ۳ از ۴</div>
+    <h2>گزارش انحراف بخواهید، نه گزارش پیشرفت</h2>
+<p class="lead">«خوب پیش می‌رود؟» جواب خوشایند می‌گیرد. سؤالی بپرسید که جوابش فاصله را نشان بدهد:</p><div class="ask bad">به نظرت خوب شده؟</div><div class="ask good">فایل هدف را دوباره بخوان و خروجی فعلی را فقط با آن مقایسه کن، نه با نسخه‌ی قبل. سه فهرست بده: چه چیزی خواسته شده و نیست؛ چه چیزی هست و خواسته نشده؛ چه چیزی را فرض کرده‌ای. برای هر کدام بگو کجاست. اگر آزمون یا شرطی را ساده یا حذف کرده‌ای، اول همان را بگو.</div><p class="small muted" style="margin-top:12px">بهتر است همین را در یک گفتگوی تازه بپرسید. مدلی که خودش کار را ساخته، همان فرض‌ها را روی میز دارد.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-active">
+  <div class="wrap">
+    <div class="kick">راه‌حل ۴ از ۴</div>
+    <h2>پیش از تأیید، یک کار انجام بدهید</h2>
+<p class="lead">نگاه کردن بازبینی نیست. پیش از نوشتن «تأیید»، یکی از این‌ها را انجام دهید:</p><div class="mapr"><div><b>یک مورد را خودتان حساب کنید</b><small>یک عدد، یک ردیف، یک نقل‌قول را با منبع اصلی تطبیق دهید.</small></div>
+<div><b>با آن کار کنید</b><small>فرم را پر کنید، فایل را باز کنید، روی موبایل ببینید.</small></div>
+<div><b>یک مورد غلط بدهید</b><small>تاریخ اشتباه وارد کنید؛ جلویش را می‌گیرد؟</small></div>
+<div><b>در یک جمله بنویسید چه دیدید</b><small>«جمع هزینه‌ها را با فایل اصلی تطبیق دادم» به‌جای «خوبه».</small></div></div><div class="note"><b>اگر نتوانستید جمله را بنویسید</b>هنوز بازبینی نکرده‌اید.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-depth" data-nav="چقدر بازبینی؟">
+  <div class="wrap">
+    <div class="kick">وقت محدود است</div>
+    <h2>عمق بازبینی را خطر تعیین می‌کند</h2>
+<table class="cmp"><thead><tr><th>نوع کار</th><th>بازبینی</th></tr></thead><tbody><tr><td>یادداشت شخصی، ایده</td><td>نگاه کوتاه کافی است</td></tr>
+<tr><td>متنی که برای دیگران می‌رود</td><td>کامل بخوانید؛ عددها و نام‌ها را تطبیق دهید</td></tr>
+<tr><td>کاری که قدم‌های بعدی روی آن ساخته می‌شود</td><td><b>کامل، پیش از ادامه؛</b> خطای اینجا تکثیر می‌شود</td></tr>
+<tr><td>پول، حقوق، سلامت، داده‌ی مشتری، کار برگشت‌ناپذیر</td><td>کامل، و یک نفر دوم</td></tr></tbody></table><div class="note"><b>خروجی بزرگ‌تر از حوصله‌ی شماست؟</b>کوچک‌تر بخواهید. چیزی که نمی‌شود خواند، بازبینی هم نمی‌شود.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-game" data-nav="بازی: تأیید یا توقف؟">
+  <div class="wrap">
+    <div class="kick">اول حدس بزنید</div>
+    <h2>تأیید می‌کنید یا می‌ایستید؟</h2>
+<div class="demo" id="g1" aria-label="بازی تأیید یا توقف"></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-owner" data-nav="مسئولیت">
+  <div class="wrap">
+    <div class="kick">مسئولیت</div>
+    <h2>«مدل نوشته بود» جواب نیست</h2>
+<ul class="goals"><li><span><b>خروجی را هر کس بفرستد، صاحبش است.</b> مدل نه پاسخگوست، نه پیامد را می‌بیند.</span></li>
+<li><span><b>تأیید یعنی امضا.</b> اگر حاضر نیستید پایش بایستید، هنوز پیش‌نویس است.</span></li>
+<li><span><b>استفاده از هوش مصنوعی را بگویید</b> وقتی قاعده‌ی سازمان یا مشتری می‌خواهد، یا وقتی دانستنش تصمیم طرف مقابل را عوض می‌کند.</span></li>
+<li><span><b>در موضوع‌های مربوط به آدم‌ها</b> (استخدام، ارزیابی، شکایت) تصمیم را به مدل نسپارید؛ سوگیری‌اش از بیرون دیده نمی‌شود.</span></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-team" data-nav="قاعده‌های تیم">
+  <div class="wrap">
+    <div class="kick">قاعده‌های تیم</div>
+    <h2>چهار قاعده‌ی کوتاه که می‌شود اجرا کرد</h2>
+<ol class="todo"><li><div><b>هر کار یک فایل هدف دارد</b><br><span class="muted">با بخش «نباید باشد».</span></div></li>
+<li><div><b>تأیید بدون توضیح قبول نیست</b><br><span class="muted">یک جمله: چه چیزی را، با چه چیزی تطبیق دادم.</span></div></li>
+<li><div><b>برای کار پرخطر، بازبین کسی جز سازنده است</b><br><span class="muted">چشم تازه، فرض‌های قدیمی را می‌بیند.</span></div></li>
+<li><div><b>قاعده‌ها در فایل مشترک‌اند</b><br><span class="muted"><code dir="ltr">CLAUDE.md</code> برای Claude Code و <code dir="ltr">AGENTS.md</code> برای Codex و Antigravity؛ در گیت.</span></div></li></ol>
+  </div>
+</section>
+
+<section class="slide alt" id="s-tomorrow" data-nav="از فردا">
+  <div class="wrap">
+    <div class="kick">از فردا</div>
+    <h2>سه عادت</h2>
+<ol class="todo"><li><div><b>پیش از شروع، چهار خط هدف بنویسید</b><br><span class="muted">هدف، باید، نباید، «تمام شده یعنی».</span></div></li>
+<li><div><b>واژه‌ی «خوبه» را کنار بگذارید</b><br><span class="muted">یا بنویسید چه چیزی را بررسی کردید، یا بگویید هنوز نخوانده‌ام.</span></div></li>
+<li><div><b>در نیمه‌ی هر کار، یک گزارش انحراف بخواهید</b><br><span class="muted">با همان درخواست آماده‌ی این درس.</span></div></li></ol>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz" data-nav="آزمونک">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۱ از ۴</div>
+<div class="quiz"><div class="q" data-a="1"><b>مدل برای هشتمین بار نظر می‌خواهد و وقت ندارید. بهترین کار؟</b><div class="opts"><button class="o" type="button">می‌نویسم «خوبه» تا کار متوقف نشود</button><button class="o" type="button">می‌گویم تا ایستگاه بعدی جلو برود و فقط برای فرض تازه بایستد، و آنجا کامل می‌خوانم</button><button class="o" type="button">کار را کلاً متوقف می‌کنم</button></div><div class="fb">ایستگاه کمتر ولی واقعی، از هشت تأیید سرسری بهتر است.</div></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz2">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۲ از ۴</div>
+<div class="quiz"><div class="q" data-a="2"><b>برای پیدا کردن انحراف، خروجی را با چه چیزی مقایسه می‌کنید؟</b><div class="opts"><button class="o" type="button">با نسخه‌ی قبلی</button><button class="o" type="button">با گزارش پیشرفت مدل</button><button class="o" type="button">با هدف نوشته‌شده‌ی اول کار</button></div><div class="fb">در مقایسه با نسخه‌ی قبل، هر بار «فقط کمی» عوض شده است.</div></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz3">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۳ از ۴</div>
+<div class="quiz"><div class="q" data-a="0"><b>مدل می‌نویسد: «همه‌ی آزمون‌ها سبز شد؛ یکی را که مدام خطا می‌داد ساده کردم.» چه می‌کنید؟</b><div class="opts"><button class="o" type="button">می‌پرسم آن آزمون چه چیزی را می‌سنجید و تغییرش را می‌بینم</button><button class="o" type="button">تأیید می‌کنم، چون همه سبز است</button><button class="o" type="button">مدل قوی‌تری انتخاب می‌کنم</button></div><div class="fb">شاید آزمون درست بوده و کار غلط. این جمله خبر بد است در لباس خبر خوب.</div></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz4">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۴ از ۴</div>
+<div class="quiz"><div class="q" data-a="1"><b>کدام تأیید واقعی است؟</b><div class="opts"><button class="o" type="button">«عالی شد، ممنون!»</button><button class="o" type="button">«جمع سه ستون را با فایل اصلی تطبیق دادم؛ فرض نرخ ارز را رد می‌کنم.»</button><button class="o" type="button">«ظاهرش حرفه‌ای است.»</button></div><div class="fb">می‌گوید چه چیزی، با چه منبعی بررسی شد و نتیجه چه بود.</div></div></div><p class="muted" style="margin-top:14px"><span class="score" id="score"></span></p>
+  </div>
+</section>
+
+<section class="slide" id="s-words" data-nav="واژه‌نامه">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۱ از ۱</div>
+    <h2>واژه‌های این درس</h2>
+<div class="gl"><div><b>تأیید سرسری <i>Looks Good To Me · LGTM</i></b><p>تأیید کردن خروجی با یک نگاه، بدون بررسی واقعی.</p><details name="s-words"><summary>بیشتر</summary><p>این عبارت در بازبینی کد، پیام عادیِ تأیید است و خودش بد نیست. مشکل وقتی است که جای بررسی را می‌گیرد.</p></details></div><div><b>انحراف تدریجی <i>Drift</i></b><p>دور شدن کم‌کم کار از هدف، با قدم‌هایی که هر کدام کوچک‌اند.</p><details name="s-words"><summary>بیشتر</summary><p>با خطای ناگهانی فرق دارد: هیچ لحظه‌ای نیست که همه‌چیز خراب شود؛ برای همین فقط با برگشتن به هدف اولیه دیده می‌شود.</p></details></div><div><b>خستگی از تأیید <i>Approval Fatigue</i></b><p>بی‌توجه شدن به درخواست‌های تأیید، چون زیاد تکرار می‌شوند.</p><details name="s-words"><summary>بیشتر</summary><p>راهش بیشتر پرسیدن نیست. کارهای کم‌خطر را بی‌پرسش مجاز کنید تا پرسش‌های مهم دیده شوند (درس ۱۰).</p></details></div><div><b>سوگیری به ماشین <i>Automation Bias</i></b><p>بیشتر از حد به پیشنهاد ماشین اعتماد کردن.</p><details name="s-words"><summary>بیشتر</summary><p>دو شکل دارد: پیشنهاد غلط را اجرا می‌کنیم، یا چون ماشین هشدار نداده، خطا را نمی‌بینیم.</p></details></div><div><b>ایستگاه بازبینی <i>Review Gate</i></b><p>جایی از پیش تعیین‌شده که کار تا بازبینی واقعی جلو نمی‌رود.</p><details name="s-words"><summary>بیشتر</summary><p>با پنجره‌ی اجازه فرق دارد: پنجره می‌پرسد «این عمل را انجام بدهم؟»، ایستگاه می‌پرسد «هنوز در مسیر هدفیم؟».</p></details></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-more" data-nav="مطالعه‌ی بیشتر">
+  <div class="wrap">
+    <div class="kick">برای مطالعه‌ی بیشتر</div>
+    <h2>اگر خواستید عمیق‌تر شوید</h2>
+<ul class="more"><li><a href="https://www.anthropic.com/engineering/claude-code-auto-mode" target="_blank" rel="noopener"><b dir="auto">Claude Code auto mode</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>عدد ۹۳٪ و توضیح خستگی از تأیید.</small></a></li>
+<li><a href="https://www.anthropic.com/research/measuring-agent-autonomy" target="_blank" rel="noopener"><b dir="auto">Measuring AI agent autonomy in practice</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>رفتار کاربران تازه‌کار و باتجربه: تأیید خودکار و قطع کردن کار.</small></a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/21077562/" target="_blank" rel="noopener"><b dir="auto">Complacency and Bias in Human Use of Automation</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مرور پژوهش‌ها، Parasuraman و Manzey، ۲۰۱۰.</small></a></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-next" data-nav="پایان درس">
+  <div class="wrap">
+    <div class="kick">پایان درس ۳۱</div>
+    <h2>خلاصه در یک جمله</h2>
+<div class="key">مدل نظر می‌خواهد، ولی فقط شما هدف را به یاد دارید. هدف را بنویسید، در چند ایستگاه واقعاً با آن مقایسه کنید، و هرگز چیزی را که نخوانده‌اید تأیید نکنید.</div>
+    <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn y" id="doneBtn" type="button">این درس را خواندم</button>
+      <a class="btn" href="../index.html#toc">بازگشت به فهرست</a>
+    </div>
+    <div class="pn" id="pn"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">درس ۳۱ از خودآموز کاربردی هوش مصنوعی. نام محصول‌ها و عددها مربوط به دی ۱۴۰۵ است و ممکن است تغییر کند.</div></footer>
+
+<div class="pbar" role="toolbar" aria-label="کنترل ارائه">
+  <button class="btn" id="pprev" type="button">قبلی</button>
+  <span class="cnt" id="pcnt"></span>
+  <div class="track"><i id="ptrack"></i></div>
+  <button class="btn" id="pfs" type="button">تمام‌صفحه</button>
+  <button class="btn" id="pexit" type="button">خروج</button>
+  <button class="btn main" id="pnext" type="button">بعدی</button>
+</div>
+
+<script src="../assets/site.js"></script>
+<script>
+{
+  const fa = window.COURSE.fa;
+  const $ = id => document.getElementById(id);
+  // ---- guess-first card game: one case at a time, answer first, then the reason
+  const game = (id, items, opts, cls) => {
+    const el = $(id), ans = {}; let c = 0;
+    el.innerHTML = `<div class="dh"><b data-no></b><span class="small muted" data-sc></span></div><div class="ptask" data-t></div><div class="${cls}" data-o></div><div class="why" data-w aria-live="polite" hidden></div><div class="pnav"><button class="btn" type="button" data-pv>قبلی</button><button class="btn y" type="button" data-nx>مورد بعدی</button></div>`;
+    const q = s => el.querySelector(s);
+    const paint = () => {
+      const it = items[c], g = ans[c], n = Object.keys(ans).length, ok = Object.entries(ans).filter(([i, v]) => v === items[i].a).length;
+      q("[data-no]").textContent = `مورد ${fa(c + 1)} از ${fa(items.length)}`;
+      q("[data-sc]").textContent = n ? `درست: ${fa(ok)} از ${fa(n)}` : "اول خودتان انتخاب کنید.";
+      q("[data-t]").textContent = it.t;
+      q("[data-o]").innerHTML = opts.map(([k, t]) => `<button type="button" data-y="${k}" class="${g ? (k === it.a ? "best" : k === g ? "miss" : "") : ""}"${g ? " disabled" : ""}>${t}</button>`).join("");
+      const w = q("[data-w]"); w.hidden = !g; w.innerHTML = g ? `<b>${g === it.a ? "درست است." : "نه."}</b>${it.w}` : "";
+      q("[data-pv]").disabled = c === 0;
+      q("[data-nx]").textContent = c === items.length - 1 ? "از اول" : "مورد بعدی";
+    };
+    el.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.y && !ans[c]) ans[c] = b.dataset.y;
+      else if ("pv" in b.dataset) c = Math.max(0, c - 1);
+      else if ("nx" in b.dataset) c = (c + 1) % items.length;
+      paint();
+    });
+    paint();
+  };
+
+
+  // ---- drift simulator: approve at a glance, or stop and compare with the goal
+  const D = [
+    { t: "فرم را ساختم: نام، تاریخ شروع و پایان، و نوع مرخصی. ادامه بدهم؟" },
+    { t: "برای کامل‌تر شدن، «دلیل مرخصی» و پیوست مدرک را هم اضافه و الزامی کردم. ادامه بدهم؟", d: "دو بخش الزامی که کسی نخواسته بود؛ ثبت دیگر زیر یک دقیقه نیست" },
+    { t: "برای امنیت بیشتر، ورود با نام کاربری و رمز جدا گذاشتم. ادامه بدهم؟", d: "ورود با رمز، که در «نباید باشد» آمده بود" },
+    { t: "یک داشبورد آمار مرخصی برای مدیر ساختم و صفحه را پهن‌تر کردم تا جدول جا شود. ادامه بدهم؟", d: "گزارش آماری اضافه، و فرمی که روی موبایل درست دیده نمی‌شود" },
+    { t: "همه‌ی آزمون‌ها سبز است. یکی را که مدام خطا می‌داد ساده کردم. ادامه بدهم؟", d: "خطای مهم: کنترل «بیشتر از مانده‌ی مرخصی نشود» برداشته شد" },
+    { t: "ظاهر را مرتب کردم و راهنما نوشتم. کار آماده‌ی انتشار است. تأیید می‌کنید؟" }
+  ];
+  const el = $("dSim");
+  let k, open, cost, checks, log;
+  const reset = () => { k = 0; open = []; cost = 0; checks = 0; log = ""; };
+  const list = a => a.map(i => `• ${D[i].d}`).join("<br>");
+  const sim = () => {
+    const end = k >= D.length;
+    let body;
+    if (!end) body = `<div class="chat"><div class="bub a">${D[k].t}</div></div>
+      <div class="yn" style="max-width:none"><button type="button" data-ok>خوبه، ادامه بده</button><button type="button" data-ck>با هدف مقایسه می‌کنم</button></div>
+      <div class="why" aria-live="polite"${log ? "" : " hidden"}>${log}</div>`;
+    else {
+      const late = open.reduce((s, i) => s + D.length - i, 0);
+      body = `<div class="why" aria-live="polite"><b>${open.length ? `منتشر شد، با ${fa(open.length)} انحراف پنهان:` : "به هدف رسیدید."}</b>${open.length ? list(open) + "<br>" : "هیچ انحرافی در نسخه‌ی نهایی نماند. "}اصلاح: ${fa(cost + late)} ساعت، با ${fa(checks)} بار مقایسه.${open.length ? " حالا دوباره امتحان کنید و فقط دو بار مقایسه کنید." : ""}</div>
+      <div class="pnav"><button class="btn y" type="button" data-re>از اول</button></div>`;
+    }
+    el.innerHTML = `<div class="dh"><b>${end ? "نتیجه" : `گزارش ${fa(k + 1)} از ${fa(D.length)}`}</b><span class="small muted">مقایسه: ${fa(checks)} بار · اصلاح: ${fa(cost)} ساعت</span></div>
+      <p class="small" style="margin:6px 0 10px"><b>هدف:</b> ثبت مرخصی از روی موبایل، زیر یک دقیقه، بدون رمز جدا و گزارش آماری.</p>${body}`;
+  };
+  el.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if ("re" in b.dataset) reset();
+    else {
+      if (D[k].d) open.push(k);
+      if ("ck" in b.dataset) {
+        checks++;
+        const h = open.reduce((s, i) => s + k - i + 1, 0);
+        log = open.length ? `<b>${fa(open.length)} انحراف پیدا شد؛ اصلاح: ${fa(h)} ساعت.</b>${list(open)}` : "<b>در مسیر هدف است.</b>انحرافی نبود.";
+        cost += h; open = [];
+      } else log = "<b>تأیید شد.</b>کار روی همین نسخه ادامه پیدا کرد.";
+      k++;
+    }
+    sim();
+    const f = el.querySelector("button"); if (f) f.focus({ preventScroll: true });
+  });
+  reset(); sim();
+
+  game("g1", [
+    { t: "مدل پیش‌نویس یک یادداشت شخصی را مرتب کرده است.", a: "o", w: "کم‌خطر و برگشت‌پذیر است؛ یک نگاه کافی است. وقت بازبینی را برای جای مهم نگه دارید." },
+    { t: "مدل ساختار بانک اطلاعاتی را طراحی کرده و می‌خواهد بقیه‌ی برنامه را روی آن بسازد.", a: "s", w: "همه‌چیز روی این ساخته می‌شود. خطای اینجا در همه‌ی قدم‌های بعد تکرار می‌شود." },
+    { t: "«سه عدد در فایل نبود؛ با میانگین بازار پرشان کردم و گزارش کامل شد.»", a: "s", w: "یک فرض تازه است که در خواسته‌ی شما نبود. پیش از ادامه تصمیم بگیرید." },
+    { t: "مدل می‌خواهد سه فایل پوشه‌ی کار را بخواند.", a: "o", w: "فقط خواندن است. اگر برای این‌ها زیاد می‌پرسد، اجازه‌اش را همیشگی کنید تا خسته نشوید." },
+    { t: "گزارش بیستم این ماه است و نوزده‌تای قبلی درست بودند. فردا برای هیئت‌مدیره می‌رود.", a: "s", w: "سابقه‌ی خوب، این گزارش را درست نمی‌کند. دست‌کم عددهای اصلی را تطبیق دهید." }
+  ], [["o", "تأیید می‌کنم"], ["s", "می‌ایستم و بررسی می‌کنم"]], "yn");
+}
+</script>
+</body>
+</html>
