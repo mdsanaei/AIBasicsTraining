@@ -95,7 +95,7 @@
     <div class="kick">تعریف</div>
     <h2>پنجره‌ی زمینه یعنی هرچه مدل در یک نوبت می‌بیند</h2>
     <p class="lead">وقتی پیامی می‌فرستید، برنامه یک بسته‌ی متن می‌سازد و برای مدل می‌فرستد. مدل فقط همین بسته را می‌بیند. اندازه‌ی بسته با توکن سنجیده می‌شود (درس ۴) و سقف دارد؛ این سقف همان اندازه‌ی پنجره‌ی زمینه است.</p>
-    <div class="note"><b>منظور از «برنامه» چیست؟</b>نرم‌افزاری که پیامتان را در آن می‌نویسید: سایت و اپ Claude، سایت و اپ ChatGPT، اپ Gemini، یا Claude Code. در درس ۱ به آن «محصول» گفتیم. مدل جدا از برنامه است: روی سرور شرکت سازنده اجرا می‌شود و فقط چیزی را می‌بیند که برنامه برایش بفرستد.</div>
+    <div class="note"><b>منظور از «برنامه» چیست؟</b>نرم‌افزاری که پیامتان را در آن می‌نویسید: سایت و اپ Claude، سایت و اپ ChatGPT، اپ Gemini، یا ابزارهای کار روی پوشه مثل Claude Code، Codex و Antigravity. در درس ۱ به آن «محصول» گفتیم. مدل جدا از برنامه است: روی سرور شرکت سازنده اجرا می‌شود و فقط چیزی را می‌بیند که برنامه برایش بفرستد.</div>
   </div>
 </section>
 
@@ -147,7 +147,7 @@
     <p class="lead">بسته‌ی اسلاید قبل کوتاه شده بود. لایه‌ی ۱ در واقعیت خیلی بلندتر است: دستورالعمل سیستم Claude Opus 5.6 که Anthropic منتشر کرده، بیش از ۶ هزار واژه‌ی انگلیسی است.</p>
     <ul class="goals">
       <li><span><b>Claude:</b> متن دستورالعمل سیستم در <a href="https://platform.claude.com/docs/en/release-notes/system-prompts" target="_blank" rel="noopener">صفحه‌ی رسمی</a> هست؛ ولی فقط نسخه‌ی گفتگوهایی که جستجوی وب در آن‌ها خاموش است.</span></li>
-      <li><span><b>ابزار Claude Code:</b> دستور <code dir="ltr">/context</code> سهم هر لایه را به توکن نشان می‌دهد، نه متن کاملش را.</span></li>
+      <li><span><b>ابزار Claude Code:</b> دستور <code dir="ltr">/context</code> سهم هر لایه را به توکن نشان می‌دهد، نه متن کاملش را. خط فرمان Antigravity هم <code dir="ltr">/context</code> دارد؛ در Codex دستور <code dir="ltr">/status</code> می‌گوید میز چقدر پر است.</span></li>
       <li><span><b>در ChatGPT و Gemini:</b> صفحه‌ی رسمی مشابهی پیدا نکردیم. متن‌هایی که در اینترنت می‌چرخد غیررسمی است.</span></li>
       <li><span><b>با API:</b> بسته را خودتان می‌سازید، پس همه‌اش را می‌بینید (درس ۹).</span></li>
     </ul>
@@ -164,11 +164,20 @@
       <div class="y"><i>۲</i><div><b>دستورالعمل شخصی شما</b><small>خودتان در تنظیمات می‌نویسید؛ در همه‌ی گفتگوهایتان اثر دارد. در ChatGPT نامش Custom instructions است؛ در Claude و Gemini هم در تنظیمات جای مشابهی هست. در Claude Code فایل <code dir="ltr">CLAUDE.md</code> در پوشه‌ی کاربری‌تان است.</small></div></div>
       <div class="y"><i>۳</i><div><b>دستورالعمل پروژه <span class="en">Project Instructions</span></b><small>خودتان برای یک پروژه می‌نویسید؛ فقط در گفتگوهای همان پروژه اثر دارد. در Claude و ChatGPT بخش Instructions پروژه، و در Claude Code فایل <code dir="ltr">CLAUDE.md</code> در پوشه‌ی پروژه است.</small></div></div>
     </div>
-    <p class="small muted" style="margin-top:12px">پس <code dir="ltr">CLAUDE.md</code> یکی از شکل‌های «دستورالعمل» است، مخصوص Claude Code. درس ۱۷ نوشتنش را نشان می‌دهد.</p>
+    <p class="small muted" style="margin-top:12px">پس <code dir="ltr">CLAUDE.md</code> یکی از شکل‌های «دستورالعمل» است. نامش در ابزارهای دیگر فرق دارد (اسلاید بعد) و درس ۱۷ نوشتنش را نشان می‌دهد.</p>
   </div>
 </section>
 
-<section class="slide" id="s-game" data-nav="بازی: روی میز هست؟">
+<section class="slide" id="s-instr2">
+  <div class="wrap">
+    <div class="kick">همین در ChatGPT و Antigravity</div>
+    <h2>فایل دستورالعمل در سه ابزار</h2>
+<p class="lead">ابزارهایی که روی پوشه کار می‌کنند، دستورالعمل را از یک فایل متنی می‌خوانند. فقط نام و جای فایل فرق دارد:</p><table class="cmp"><thead><tr><th>دستورالعمل</th><th><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code</th><th><i class="lg lg-codex" aria-hidden="true"></i>Codex</th><th><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</th></tr></thead><tbody><tr><td><b>شخصی، برای همه‌ی کارها</b></td><td><code dir="ltr">~/.claude/<wbr><span style="white-space:nowrap">CLAUDE.md</span></code></td><td><code dir="ltr">~/.codex/<wbr><span style="white-space:nowrap">AGENTS.md</span></code></td><td><code dir="ltr">~/.gemini/<wbr><span style="white-space:nowrap">GEMINI.md</span></code> یا <code dir="ltr">AGENTS.md</code> در همان‌جا</td></tr>
+<tr><td><b>پروژه، در پوشه‌ی کار</b></td><td><code dir="ltr">CLAUDE.md</code></td><td><code dir="ltr">AGENTS.md</code></td><td><code dir="ltr">AGENTS.md</code> یا <code dir="ltr">GEMINI.md</code></td></tr></tbody></table><div class="note"><b>اگر تیم از چند ابزار استفاده می‌کند</b>دستورالعمل پروژه را در <code dir="ltr">AGENTS.md</code> بنویسید: Codex و Antigravity آن را می‌خوانند، و Claude Code هم اگر <code dir="ltr">CLAUDE.md</code> نباشد همین فایل را می‌خواند. یک متن، سه ابزار.</div><p class="small muted" style="margin-top:12px">نشانه‌ی <code dir="ltr">~</code> یعنی پوشه‌ی کاربری شما. از مستندات سه شرکت، دی ۱۴۰۵.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-game" data-nav="بازی: روی میز هست؟">
   <div class="wrap">
     <div class="kick">اول حدس بزنید</div>
     <h2>این روی میز مدل هست یا نیست؟</h2>
@@ -183,7 +192,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-past" data-nav="گفتگوهای قبلی">
+<section class="slide" id="s-past" data-nav="گفتگوهای قبلی">
   <div class="wrap">
     <div class="kick">یک پرسش بجا</div>
     <h2>پس چرا ChatGPT گفتگوهای قبلی‌ام را می‌داند؟</h2>
@@ -196,20 +205,30 @@
   </div>
 </section>
 
-<section class="slide" id="s-past2">
+<section class="slide alt" id="s-past2">
   <div class="wrap">
     <div class="kick">گفتگوهای قبلی</div>
     <h2>در هر ابزار، چه چیزی از قبل می‌آید؟</h2>
     <table class="cmp">
       <thead><tr><th>ابزار</th><th>رفتار</th><th>خاموش کردن</th></tr></thead>
       <tbody>
-        <tr><td>ChatGPT</td><td>با روشن بودن حافظه، از گفتگوهای گذشته‌تان هم کمک می‌گیرد. گفتگوهای هر پروژه می‌توانند به هم ارجاع بدهند.</td><td>تنظیمات، بخش حافظه</td></tr>
+        <tr><td>ChatGPT</td><td>با روشن بودن حافظه، از گفتگوهای گذشته‌تان هم کمک می‌گیرد. گفتگوهای هر پروژه می‌توانند به هم ارجاع بدهند.</td><td>تنظیمات، Personalization، بخش Memory</td></tr>
         <tr><td>Claude</td><td>حافظه در حساب‌های شخصی پیش‌فرض روشن است. جستجو در گفتگوهای قبلی برای اشتراک‌های پولی است و وقتی انجام شود، در گفتگو به شکل یک ابزار دیده می‌شود.</td><td>تنظیمات، «Search and reference chats» و بخش حافظه</td></tr>
         <tr><td>Gemini</td><td>با روشن بودن حافظه، از گفتگوهای گذشته برای شخصی‌تر کردن جواب استفاده می‌کند.</td><td>تنظیمات، بخش شخصی‌سازی</td></tr>
       </tbody>
     </table>
     <p class="small muted" style="margin-top:12px">از صفحه‌های راهنمای OpenAI، Anthropic و Google، دی ۱۴۰۵. نام گزینه‌ها ممکن است عوض شود.</p>
     <div class="ask good">در این گفتگو از گفتگوهای قبلی یا حافظه‌ات چه چیزی درباره‌ی من می‌دانی؟ فهرست کن تا اگر چیزی قدیمی یا نامربوط است، بگویم.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-past3">
+  <div class="wrap">
+    <div class="kick">گفتگوهای قبلی</div>
+    <h2>در ابزارهای کار روی پوشه، از قبل چه می‌ماند؟</h2>
+<table class="cmp"><thead><tr><th>ابزار</th><th>یادداشت خودکار از کارهای قبلی</th><th>چیزی که همیشه می‌آید</th></tr></thead><tbody><tr><td><b><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code</b></td><td>برای هر پروژه یادداشت برمی‌دارد و در گفتگوی بعدی همان پروژه می‌آورد.</td><td><code dir="ltr">CLAUDE.md</code> یا <code dir="ltr">AGENTS.md</code></td></tr>
+<tr><td><b><i class="lg lg-codex" aria-hidden="true"></i>Codex</b></td><td>حافظه‌ی خودش را دارد، جدا از حافظه‌ی ChatGPT؛ پیش‌فرض خاموش است و در تنظیمات با «Enable Codex memories» روشن می‌شود.</td><td><code dir="ltr">AGENTS.md</code></td></tr>
+<tr><td><b><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</b></td><td>در مستنداتی که بررسی کردیم توضیح روشنی نیست؛ رویش حساب نکنید.</td><td><code dir="ltr">AGENTS.md</code> یا <code dir="ltr">GEMINI.md</code></td></tr></tbody></table><p style="margin-top:14px">راه مطمئن در هر سه یکی است: چیزی را که باید همیشه بداند، در فایل دستورالعمل بنویسید، نه در گفتگو.</p><p class="small muted" style="margin-top:12px">از مستندات سه شرکت، دی ۱۴۰۵.</p>
   </div>
 </section>
 
@@ -235,11 +254,12 @@
       <tbody>
         <tr><td>گفتگو در Claude، اشتراک پولی</td><td>یک میلیون برای مدل‌های تازه (Fable، Opus، Sonnet و Haiku نسل ۵)؛ برای برخی مدل‌های قدیمی‌تر ۵۰۰ یا ۲۰۰ هزار.</td></tr>
         <tr><td>Claude Code و API</td><td>یک میلیون برای مدل‌های تازه.</td></tr>
-        <tr><td>ChatGPT</td><td>به اشتراک و حالت بستگی دارد. در حالت Thinking، از اسفند ۱۴۰۴، کل پنجره ۲۵۶ هزار توکن است که حداکثر ۱۲۸ هزارش برای ورودی است؛ در حالت سریع کمتر.</td></tr>
+        <tr><td>ChatGPT و Codex</td><td>به مدل و اشتراک بستگی دارد. تنها عددی که در راهنمای فعلی پیدا کردیم: ۵۰۰ هزار توکن برای GPT-6.1 Sol، در ChatGPT و Codex.</td></tr>
         <tr><td>اپ Gemini</td><td>بی‌اشتراک ۳۲ هزار، Google AI Plus ۱۲۸ هزار، Google AI Pro و Ultra یک میلیون.</td></tr>
+        <tr><td>Antigravity</td><td>به مدلی که انتخاب می‌کنید بستگی دارد؛ برای Gemini Neon و Gemini Helium تا ۵۱۲ هزار.</td></tr>
       </tbody>
     </table>
-    <p class="small muted" style="margin-top:12px">از صفحه‌های پشتیبانی Anthropic و Google و یادداشت‌های انتشار OpenAI، آذر ۱۴۰۵. این عددها زیاد عوض می‌شوند.</p>
+    <p class="small muted" style="margin-top:12px">از صفحه‌های رسمی Anthropic، OpenAI و Google، دی ۱۴۰۵. این عددها زیاد عوض می‌شوند.</p>
   </div>
 </section>
 
@@ -350,7 +370,7 @@
     <h2>هر ابزار کار متفاوتی می‌کند</h2>
     <div class="mapr">
       <div><b>گفتگو در Claude، اشتراک پولی</b><small>اگر اجرای کد روشن باشد، Claude نزدیک سقف، پیام‌های قدیمی‌تر را خودکار خلاصه می‌کند تا گفتگو ادامه پیدا کند. متن کامل گفتگو برای شما می‌ماند، ولی مدل از آن بخش فقط خلاصه را می‌بیند؛ و گفتگوی طولانی سقف استفاده را زودتر پر می‌کند.</small></div>
-      <div><b>Claude Code</b><small>نزدیک سقف، گفتگو را خودکار فشرده می‌کند؛ با دستور <code dir="ltr">/compact</code> هم می‌شود خودتان این کار را بکنید (درس ۱۲).</small></div>
+      <div><b>Claude Code، Codex و Antigravity</b><small>نزدیک سقف، گفتگو را خودکار فشرده می‌کنند؛ در هر سه با دستور <code dir="ltr">/compact</code> هم می‌شود خودتان این کار را بکنید (درس ۱۲).</small></div>
       <div><b>ChatGPT</b><small>وقتی پنجره پر شود، پیام «Context window full» می‌دهد و در آن گفتگو جای پیام تازه نمی‌ماند.</small></div>
     </div>
     <p class="small muted">خلاصه یعنی جزئیات از دست می‌رود. اگر جزئیاتی مهم است، آن را در یک فایل یا دستورالعمل پروژه نگه دارید، نه فقط در گفتگو.</p>
@@ -479,11 +499,11 @@
     <div class="kick">واژه‌نامه · ۱ از ۲</div>
     <h2>میز و لایه‌هایش</h2>
     <div class="gl">
-      <div><b>پنجره‌ی زمینه <i>Context Window</i></b><p>هرچه مدل در یک نوبت می‌بیند، با سقفی که با توکن سنجیده می‌شود.</p></div>
-      <div><b>دستورالعمل سیستم <i>System Prompt</i></b><p>متنی که سازنده‌ی برنامه نوشته و پیش از پیام شما روی میز است.</p></div>
-      <div><b>دستورالعمل پروژه <i>Project Instructions</i></b><p>متن ثابتی که خودتان برای یک پروژه می‌نویسید؛ در Claude Code فایل CLAUDE.md.</p></div>
-      <div><b>اتصال‌دهنده <i>Connector</i></b><p>راه وصل شدن برنامه به سرویس‌های دیگر، مثل Gmail یا Google Drive.</p></div>
-      <div><b>بی‌حافظگی <i>Stateless</i></b><p>مدل بین دو پیام چیزی نگه نمی‌دارد؛ برنامه هر بار کل گفتگو را می‌فرستد.</p></div>
+      <div><b>پنجره‌ی زمینه <i>Context Window</i></b><p>هرچه مدل در یک نوبت می‌بیند، با سقفی که با توکن سنجیده می‌شود.</p><details name="s-words"><summary>بیشتر</summary><p>در این دوره به آن «میز کار» می‌گوییم. دستورالعمل‌ها، ابزارها، تاریخچه، پیوست‌ها و خود جواب همه در همین سقف جا می‌گیرند. چیزی که روی میز نباشد، برای مدل وجود ندارد.</p></details></div>
+      <div><b>دستورالعمل سیستم <i>System Prompt</i></b><p>متنی که سازنده‌ی برنامه نوشته و پیش از پیام شما روی میز است.</p><details name="s-words"><summary>بیشتر</summary><p>با دستورالعمل پروژه فرق دارد: این را سازنده‌ی برنامه می‌نویسد، آن را شما. معمولاً نمی‌توانید تغییرش بدهید، ولی می‌توانید کنار آن دستورالعمل خودتان را اضافه کنید.</p></details></div>
+      <div><b>دستورالعمل پروژه <i>Project Instructions</i></b><p>متن ثابتی که خودتان برای یک پروژه می‌نویسید؛ در Claude Code فایل CLAUDE.md و در Codex و Antigravity فایل AGENTS.md.</p><details name="s-words"><summary>بیشتر</summary><p>جای چیزهایی است که هر بار تکرار می‌کنید: لحن، قالب خروجی، واژه‌های ممنوع. در هر پیام پروژه دوباره خوانده می‌شود، پس کوتاه و دقیق بنویسید.</p></details></div>
+      <div><b>اتصال‌دهنده <i>Connector</i></b><p>راه وصل شدن برنامه به سرویس‌های دیگر، مثل Gmail یا Google Drive.</p><details name="s-words"><summary>بیشتر</summary><p>مثلاً با اتصال Gmail، مدل می‌تواند درخواست جستجو در ایمیل‌ها بدهد. فقط سرویسی را وصل کنید که لازم دارید و ببینید فقط اجازه‌ی خواندن دارد یا نوشتن هم (درس ۲۱).</p></details></div>
+      <div><b>بی‌حافظگی <i>Stateless</i></b><p>مدل بین دو پیام چیزی نگه نمی‌دارد؛ برنامه هر بار کل گفتگو را می‌فرستد.</p><details name="s-words"><summary>بیشتر</summary><p>حس «یادش مانده» از این می‌آید که برنامه کل گفتگو را دوباره می‌فرستد. اگر برنامه بخشی را نفرستد، مدل از آن خبر ندارد و خودش هم متوجه نمی‌شود.</p></details></div>
     </div>
   </div>
 </section>
@@ -493,9 +513,9 @@
     <div class="kick">واژه‌نامه · ۲ از ۲</div>
     <h2>وقتی میز پر می‌شود</h2>
     <div class="gl">
-      <div><b>فرسایش زمینه <i>Context Rot</i></b><p>کم شدن دقت مدل وقتی توکن‌های روی میز زیاد می‌شوند.</p></div>
-      <div><b>فشرده‌سازی <i>Compaction</i></b><p>خلاصه کردن بخش قدیمی گفتگو تا جا باز شود.</p></div>
-      <div><b>بازیابی <i>RAG: Retrieval-Augmented Generation</i></b><p>جستجوی تکه‌های مرتبط در اسناد و گذاشتن فقط همان‌ها روی میز.</p></div>
+      <div><b>فرسایش زمینه <i>Context Rot</i></b><p>کم شدن دقت مدل وقتی توکن‌های روی میز زیاد می‌شوند.</p><details name="s-words2"><summary>بیشتر</summary><p>یعنی میز پر الزاماً بهتر نیست: نکته‌ی مهم میان متن‌های نامربوط گم می‌شود. راهش گذاشتن فقط چیزهای لازم و شروع گفتگوی تازه برای کار تازه است.</p></details></div>
+      <div><b>فشرده‌سازی <i>Compaction</i></b><p>خلاصه کردن بخش قدیمی گفتگو تا جا باز شود.</p><details name="s-words2"><summary>بیشتر</summary><p>هارنس آن را شروع می‌کند و مدل خلاصه را می‌نویسد. گفتگو ادامه پیدا می‌کند، ولی جزئیاتی که در خلاصه نیامده از دید مدل می‌رود (درس‌های ۷ و ۱۲).</p></details></div>
+      <div><b>بازیابی <i>RAG: Retrieval-Augmented Generation</i></b><p>جستجوی تکه‌های مرتبط در اسناد و گذاشتن فقط همان‌ها روی میز.</p><details name="s-words2"><summary>بیشتر</summary><p>وقتی اسناد از میز بزرگ‌ترند، برنامه اول تکه‌های مرتبط را پیدا می‌کند و فقط آن‌ها را می‌دهد. ضعفش این است که اگر جستجو تکه‌ی درست را پیدا نکند، مدل هم آن را نمی‌بیند.</p></details></div>
     </div>
   </div>
 </section>
@@ -510,12 +530,23 @@
       <li><a href="https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans" target="_blank" rel="noopener"><b dir="auto">How large is the context window on paid Claude plans?</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>راهنمای رسمی: اندازه‌ی پنجره برای هر مدل در گفتگو، Claude Code و Cowork، و خلاصه‌سازی خودکار.</small></a></li>
       <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener"><b dir="auto">Effective context engineering for AI agents</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>یادداشت مهندسی Anthropic: چرا میز پر دقت را کم می‌کند و چطور فقط چیز لازم را روی میز بگذاریم.</small></a></li>
       <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener"><b dir="auto">Context windows</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی API: پنجره‌ی زمینه، رشد آن در گفتگو و نقش «فکر کردن».</small></a></li>
-      <li><a href="https://support.google.com/gemini/answer/16275805" target="_blank" rel="noopener"><b dir="auto">Gemini Apps limits &amp; feature availability</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>راهنمای Google: اندازه‌ی پنجره‌ی اپ Gemini در هر اشتراک.</small></a></li>
     </ul>
   </div>
 </section>
 
-<section class="slide alt" id="s-next" data-nav="پایان درس">
+<section class="slide alt" id="s-more2">
+  <div class="wrap">
+    <div class="kick">برای مطالعه‌ی بیشتر</div>
+    <h2>منبع‌های OpenAI و Google</h2>
+    <ul class="more">
+      <li><a href="https://support.google.com/gemini/answer/16275805" target="_blank" rel="noopener"><b dir="auto">Gemini Apps limits &amp; feature availability</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>راهنمای Google: اندازه‌ی پنجره‌ی اپ Gemini در هر اشتراک.</small></a></li>
+      <li><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener"><b dir="auto">Custom instructions with AGENTS.md</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات OpenAI: Codex این فایل را از کجا و به چه ترتیبی می‌خواند.</small></a></li>
+      <li><a href="https://antigravity.google/docs/rules/" target="_blank" rel="noopener"><b dir="auto">Antigravity rules</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات Google: فایل‌های دستورالعمل در Antigravity.</small></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="s-next" data-nav="پایان درس">
   <div class="wrap">
     <div class="kick">پایان درس ۵</div>
     <h2>خلاصه در یک جمله</h2>

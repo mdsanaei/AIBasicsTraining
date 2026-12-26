@@ -46,6 +46,7 @@
 .acts b.bad{background:color-mix(in srgb,var(--bad) 18%,var(--bg));color:var(--bad)}
 .bub.tr{justify-self:start}
 .bub.tr::before{content:"نتیجه‌ی ابزار: متن فایل"}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 </style>
 </head>
 <body data-lesson="10">
@@ -61,7 +62,7 @@
 <section class="slide" id="s-intro" data-nav="شروع">
   <div class="wrap">
     <div>
-      <div class="crumb"><a href="../index.html#ch3">فصل ۳: محیط‌ها و هارنس</a><span>·</span><span>درس ۱۰ از ۳۱</span></div>
+      <div class="crumb"><a href="../index.html#ch3">فصل ۳: محیط‌ها و هارنس</a><span>·</span><span>درس ۱۰ از ۳۳</span></div>
       <h1 style="margin-top:12px">چطور کار را بسپارم، بی‌آنکه کنترل را از دست بدهم؟</h1>
       <p class="lead">وقتی مدل فقط حرف می‌زد، بدترین اتفاق یک جواب غلط بود. حالا که فایل عوض می‌کند، دستور اجرا می‌کند و در مرورگر کلیک می‌کند، باید بدانید کی از شما اجازه می‌گیرد و اگر خراب کرد چطور برگردید.</p>
       <div class="meta"><span class="pill">حدود ۱۵ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز: درس ۷ و ۸</span></div>
@@ -73,12 +74,12 @@
 <section class="slide alt" id="s-goals">
   <div class="wrap">
     <div class="kick">در این درس</div>
-    <h2>پنج چیزی که یاد می‌گیرید</h2>
-<ul class="goals"><li><span>پنج حالت مجوز در Claude Code و فرقشان</span></li>
+    <h2>شش چیزی که یاد می‌گیرید</h2>
+<ul class="goals"><li><span>پنج حالت مجوز در Claude Code، و معادلشان در Codex و Antigravity</span></li>
 <li><span>کدام حالت برای کدام کار مناسب است</span></li>
 <li><span>برگشت به عقب چه چیزی را برمی‌گرداند و چه چیزی را نه</span></li>
 <li><span>کنترل مرورگر و کامپیوتر کی به کار می‌آید</span></li>
-<li><span>تزریق دستور چیست و چطور خطرش را کم کنیم</span></li></ul>
+<li><span>تزریق دستور چیست و چطور خطرش را کم کنیم</span></li><li><span>وقتی وسط کار پیام می‌فرستید چه می‌شود: صف، ارسال فوری یا توقف</span></li></ul>
   </div>
 </section>
 
@@ -153,9 +154,29 @@
   <div class="wrap">
     <div class="kick">ابزارهای دیگر</div>
     <h2>همین سه پله در Codex و Antigravity</h2>
-<table class="cmp"><thead><tr><th>پله</th><th>Claude Code</th><th>Codex</th><th>Antigravity</th></tr></thead><tbody><tr><td><b>محتاط</b></td><td><i class="lg lg-claudecode" aria-hidden="true"></i>Manual یا Plan</td><td><i class="lg lg-codex" aria-hidden="true"></i>Read-only</td><td><i class="lg lg-antigravity" aria-hidden="true"></i>Request Review</td></tr>
-<tr><td><b>میانه</b></td><td>Accept edits یا Auto</td><td>Auto</td><td>Auto</td></tr>
-<tr><td><b>بی‌پرسش</b></td><td>Bypass permissions</td><td>Full access</td><td>Turbo</td></tr></tbody></table><p class="small muted" style="margin-top:12px">هم‌ارزی تقریبی، از مستندات سه شرکت، دی ۱۴۰۵. Codex و Antigravity بیشتر به «محیط محدود» <span class="en">Sandbox</span> تکیه دارند: دستور اجرا می‌شود، ولی دسترسی‌اش به بیرون از پوشه و اینترنت بسته است.</p>
+<table class="cmp"><thead><tr><th>پله</th><th>Claude Code</th><th>Codex</th><th>Antigravity</th></tr></thead><tbody><tr><td><b>محتاط</b></td><td><i class="lg lg-claudecode" aria-hidden="true"></i>Manual یا Plan</td><td><i class="lg lg-codex" aria-hidden="true"></i>Ask for approval</td><td><i class="lg lg-antigravity" aria-hidden="true"></i>Request Review</td></tr>
+<tr><td><b>میانه</b></td><td>Accept edits یا Auto</td><td>Approve for me</td><td>Auto</td></tr>
+<tr><td><b>بی‌پرسش</b></td><td>Bypass permissions</td><td>Full access</td><td>Turbo</td></tr></tbody></table><p class="small muted" style="margin-top:12px">هم‌ارزی تقریبی، از مستندات سه شرکت، دی ۱۴۰۵. Codex و Antigravity بیشتر به «محیط محدود» <span class="en">Sandbox</span> تکیه دارند: دستور اجرا می‌شود، ولی دسترسی‌اش به بیرون از پوشه و اینترنت بسته است. دو اسلاید بعد هر کدام را باز می‌کند.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-codex">
+  <div class="wrap">
+    <div class="kick">ابزارهای دیگر · Codex</div>
+    <h2>در Codex: دیوار محیط، و کسی که اجازه می‌دهد</h2>
+<p class="lead">در Codex ایجنت داخل «محیط محدود» کار می‌کند: پوشه‌ی کار باز است، بیرون و اینترنت بسته. حالت مجوز می‌گوید برای رد شدن از این دیوار چه کسی اجازه بدهد:</p><div class="desk"><div><i>۱</i><div><b>از من بپرس <span class="en np">Ask for approval</span></b><small>برای ویرایش بیرون از پوشه و استفاده از اینترنت همیشه از خودتان می‌پرسد.</small></div></div>
+<div><i>۲</i><div><b>به‌جای من تأیید کن <span class="en np">Approve for me</span></b><small>یک مدل بررسی‌کننده‌ی جدا درخواست‌ها را می‌سنجد و فقط برای موارد مشکوک می‌پرسد. پیش‌فرض اپ دسکتاپ همین است.</small></div></div>
+<div><i>۳</i><div><b>دسترسی کامل <span class="en np">Full access</span></b><small>دیواری نیست: همه‌ی فایل‌های کامپیوتر و اینترنت.</small></div></div></div><p class="small muted" style="margin-top:12px">این منو زیر کادر پیام است. حالت برنامه‌ریزی جداست: دستور <code dir="ltr">/plan</code>. از مستندات OpenAI، دی ۱۴۰۵.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-ag">
+  <div class="wrap">
+    <div class="kick">ابزارهای دیگر · Antigravity</div>
+    <h2>در Antigravity: سه پیش‌تنظیم و سه فهرست</h2>
+<div class="mapr"><div><b>بازبینی <span class="en np">Request Review</span></b><small>پیش‌فرض است: پیش از کار حساس می‌پرسد و دستورها، اگر سیستم پشتیبانی کند، در محیط محدود اجرا می‌شوند.</small></div>
+<div><b>خودکار <span class="en np">Auto</span></b><small>کار امن را خودش پیش می‌برد و کمتر می‌پرسد.</small></div>
+<div><b>بی‌پرسش <span class="en np">Turbo</span></b><small>محیط محدود خاموش است و تقریباً نمی‌پرسد؛ فقط برای جایی که خراب شدنش مهم نیست.</small></div></div><p style="margin-top:14px">کنار این‌ها سه فهرست هم هست: <b>ممنوع</b> <span class="en">Deny</span>، <b>بپرس</b> <span class="en">Ask</span> و <b>مجاز</b> <span class="en">Allow</span>. اگر کاری در دو فهرست باشد، ممنوع برنده است؛ همان قاعده‌ی «هرگز» که در Claude Code دیدیم.</p><p class="small muted" style="margin-top:12px">مسیر: Settings، بعد Permissions. برنامه‌ریزی با دستور <code dir="ltr">/plan</code> است. از مستندات Google، دی ۱۴۰۵.</p>
   </div>
 </section>
 
@@ -166,6 +187,44 @@
 <p class="lead">اگر می‌بینید مسیر اشتباه است، منتظر پایان نمانید. دکمه‌ی توقف یا کلید Esc کار را نگه می‌دارد؛ آنچه تا اینجا انجام شده سر جایش می‌ماند.</p><ul class="goals"><li><span><b>فایلی را باز می‌کند که ربطی ندارد؟</b> نگه دارید و محدوده را بگویید.</span></li>
 <li><span><b>یک راه را سه بار امتحان کرده؟</b> نگه دارید و راه دیگری پیشنهاد کنید.</span></li>
 <li><span><b>چیزی یادتان افتاد؟</b> لازم نیست نگه دارید؛ وسط کار هم می‌توانید پیام بفرستید.</span></li></ul><div class="ask good">صبر کن. فقط روی فایل بودجه کار کن و به بقیه‌ی فایل‌ها دست نزن. تا اینجا چه چیزهایی را عوض کرده‌ای؟</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-mid" data-nav="پیام وسط کار">
+  <div class="wrap">
+    <div class="kick">پیام وسط کار · ۱ از ۳</div>
+    <h2>پیامتان همان لحظه به مدل نمی‌رسد</h2>
+<p class="lead">مدل وقتی دارد می‌نویسد، پیام تازه را نمی‌بیند. هارنس پیام را نگه می‌دارد و در یک فاصله روی میز می‌گذارد. فرق سه راه، در همین «کی» است:</p><div class="desk"><div><i>۱</i><div><b>صف <span class="en">Queue</span></b><small>پیام منتظر می‌ماند تا کار فعلی تمام شود و بعد به‌عنوان کار بعدی خوانده می‌شود.</small></div></div>
+<div><i>۲</i><div><b>هدایت، یا ارسال فوری <span class="en">Steer · Send Now</span></b><small>پیام در اولین فاصله‌ی ممکن، وسط همان کار، به مدل می‌رسد و مسیر را عوض می‌کند. کار از اول شروع نمی‌شود.</small></div></div>
+<div><i>۳</i><div><b>توقف <span class="en">Stop</span></b><small>کار همان‌جا قطع می‌شود. آنچه انجام شده می‌ماند و مدل منتظر شماست.</small></div></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-mid2">
+  <div class="wrap">
+    <div class="kick">پیام وسط کار · ۲ از ۳</div>
+    <h2>در هر ابزار، کدام کلید؟</h2>
+<table class="cmp"><thead><tr><th>ابزار</th><th>با Enter</th><th>راه دیگر</th></tr></thead><tbody><tr><td><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code، خط فرمان</td><td>در صف دیده می‌شود، ولی همین که ابزار در حال اجرا تمام شد، در همان کار به مدل می‌رسد</td><td>ارسال فوری: <span dir="ltr">Ctrl + Enter</span><br>پس گرفتن از صف: کلید ↑<br>توقف: Esc</td></tr>
+<tr><td><i class="lg lg-claude" aria-hidden="true"></i>اپ دسکتاپ Claude</td><td>بدون توقف فرستاده می‌شود و پس از تمام شدن عمل جاری خوانده می‌شود</td><td>توقف: دکمه‌ی توقف</td></tr>
+<tr><td><i class="lg lg-codex" aria-hidden="true"></i>Codex</td><td>در خط فرمان: هدایت</td><td>صف: کلید Tab<br>در اپ: Settings، General، Follow-up behavior</td></tr>
+<tr><td><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</td><td>به تنظیم پیام‌های صف بستگی دارد</td><td>گزینه‌ی «send now»<br>در خط فرمان: <span dir="ltr">Alt + M</span></td></tr></tbody></table><p class="small muted" style="margin-top:12px">از مستندات سه شرکت، دی ۱۴۰۵. این رفتارها در همین سال چند بار عوض شده‌اند؛ در ابزار خودتان یک بار امتحان کنید.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-mid3" data-nav="بازی: صف یا هدایت؟">
+  <div class="wrap">
+    <div class="kick">پیام وسط کار · ۳ از ۳</div>
+    <h2>صف، هدایت یا توقف؟</h2>
+<div class="demo" id="gMid" aria-label="بازی صف یا هدایت یا توقف"></div>
+  </div>
+</section>
+
+<section class="slide" id="s-mid4">
+  <div class="wrap">
+    <div class="kick">دو نکته‌ی عملی</div>
+    <h2>در پیام وسط کار، بگویید با کار فعلی چه کند</h2>
+<div class="ask bad">راستی نمودار هم می‌خواهم.</div><div class="ask good">کار فعلی را ادامه بده و چیزی را از نو نساز. وقتی جدول تمام شد، یک نمودار میله‌ای هم از ستون فروش اضافه کن.</div><ul class="goals"><li><span><b>چند پیام پشت سر هم نفرستید.</b> ممکن است با هم ناسازگار شوند؛ یک پیام کامل بهتر است.</span></li>
+<li><span><b>خطر جدی است؟ هدایت کافی نیست.</b> اول نگه دارید؛ پیام شاید بعد از همان عمل خطرناک برسد.</span></li></ul>
   </div>
 </section>
 
@@ -205,7 +264,17 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-browser" data-nav="مرورگر">
+<section class="slide alt" id="s-undo">
+  <div class="wrap">
+    <div class="kick">همین در Codex و Antigravity</div>
+    <h2>برگشت به عقب در سه ابزار</h2>
+<table class="cmp"><thead><tr><th>ابزار</th><th>چطور</th><th>فایل‌ها هم برمی‌گردند؟</th></tr></thead><tbody><tr><td><b><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code</b></td><td>دستور <code dir="ltr">/rewind</code></td><td>به انتخاب شما</td></tr>
+<tr><td><b><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</b></td><td>دکمه‌ی Undo روی همان نوبت؛ در خط فرمان <code dir="ltr">/rewind</code></td><td>در اپ با گزینه‌ی «Revert file changes»؛ در خط فرمان بله</td></tr>
+<tr><td><b><i class="lg lg-codex" aria-hidden="true"></i>Codex</b></td><td>دستور برگشت در فهرست رسمی دستورهایش پیدا نکردیم</td><td>با گیت؛ خود OpenAI هم همین را توصیه می‌کند</td></tr></tbody></table><div class="key" style="margin-top:18px">گیت در هر سه یک‌جور کار می‌کند. اگر با چند ابزار کار می‌کنید، روی گیت حساب کنید، نه روی دکمه‌ی یک ابزار.</div><p class="small muted" style="margin-top:12px">از مستندات سه شرکت، دی ۱۴۰۵.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-browser" data-nav="مرورگر">
   <div class="wrap">
     <div class="kick">مرورگر</div>
     <h2>دو راه برای کار در مرورگر</h2>
@@ -214,13 +283,23 @@
   </div>
 </section>
 
-<section class="slide" id="s-computer" data-nav="کنترل کامپیوتر">
+<section class="slide alt" id="s-computer" data-nav="کنترل کامپیوتر">
   <div class="wrap">
     <div class="kick">کنترل کامپیوتر</div>
     <h2>دیدن صفحه و کلیک کردن</h2>
 <p class="lead">در «کنترل کامپیوتر» <span class="en">Computer Use</span>، مدل از صفحه عکس می‌بیند و موس و صفحه‌کلید را حرکت می‌دهد. برای برنامه‌ای خوب است که راه دیگری برای وصل شدن ندارد، مثل یک نرم‌افزار قدیمی حسابداری.</p><ul class="goals"><li><span><b>کند است:</b> برای هر قدم باید عکس تازه ببیند.</span></li>
 <li><span><b>برای هر برنامه جدا</b> اجازه می‌گیرد؛ مرورگرها را فقط می‌بیند و در آن‌ها کلیک نمی‌کند.</span></li>
 <li><span><b>خاموش است</b> تا در اپ دسکتاپ، بخش Capabilities تنظیمات، روشنش کنید.</span></li></ul><p class="small muted" style="margin-top:12px">ویندوز و مک، اشتراک پولی. دی ۱۴۰۵.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-computer2">
+  <div class="wrap">
+    <div class="kick">همین در ChatGPT و Antigravity</div>
+    <h2>مرورگر و کنترل کامپیوتر در سه ابزار</h2>
+<table class="cmp"><thead><tr><th></th><th><i class="lg lg-claude" aria-hidden="true"></i>Claude</th><th><i class="lg lg-openai" aria-hidden="true"></i>ChatGPT و Codex</th><th><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</th></tr></thead><tbody><tr><td><b>مرورگر داخل اپ</b></td><td>دارد</td><td>دارد؛ با <code dir="ltr">@Browser</code></td><td>دارد؛ با <code dir="ltr">/browser</code></td></tr>
+<tr><td><b>مرورگر خودتان</b></td><td>افزونه‌ی Claude in Chrome</td><td>افزونه؛ با <code dir="ltr">@Chrome</code></td><td>در خط فرمان، Chrome همان کامپیوتر</td></tr>
+<tr><td><b>کنترل کامپیوتر</b></td><td>ویندوز و مک</td><td>ویندوز و مک؛ Settings، بعد Computer use</td><td>در مستندات پیدا نکردیم</td></tr></tbody></table><p style="margin-top:14px">خطرها هم مشترک است: هر ابزاری که با ورودهای شما وارد سایت‌ها شود، به همان چیزهایی می‌رسد که شما می‌رسید.</p><p class="small muted" style="margin-top:12px">از مستندات سه شرکت، دی ۱۴۰۵. مرورگر داخل اپ ChatGPT در بخش Codex است.</p>
   </div>
 </section>
 
@@ -319,7 +398,8 @@
 <li><a href="https://code.claude.com/docs/en/checkpointing" target="_blank" rel="noopener"><b dir="auto">Checkpointing</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: برگشت به عقب و محدودیت‌هایش.</small></a></li>
 <li><a href="https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely" target="_blank" rel="noopener"><b dir="auto">Using Claude in Chrome safely</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>راهنمای رسمی: خطرهای کار در مرورگر و توصیه‌ها.</small></a></li>
 <li><a href="https://learn.chatgpt.com/docs/agent-approvals-security" target="_blank" rel="noopener"><b dir="auto">Codex approvals and security</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات OpenAI: محیط محدود و حالت‌های اجازه در Codex.</small></a></li>
-<li><a href="https://antigravity.google/docs/permissions" target="_blank" rel="noopener"><b dir="auto">Antigravity agent permissions</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات Google: سه حالت Request Review، Auto و Turbo.</small></a></li></ul>
+<li><a href="https://antigravity.google/docs/permissions" target="_blank" rel="noopener"><b dir="auto">Antigravity agent permissions</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات Google: سه حالت Request Review، Auto و Turbo.</small></a></li>
+      <li><a href="https://learn.chatgpt.com/codex/permission-modes" target="_blank" rel="noopener"><b dir="auto">Codex permission modes</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>مستندات OpenAI: سه حالت اجازه در اپ دسکتاپ.</small></a></li></ul>
   </div>
 </section>
 
@@ -409,6 +489,13 @@
   };
   $("pT").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) { k = +b.dataset.i; pp(); } });
   pp();
+  game("gMid", [
+    { t: "ایجنت دارد گزارش را می‌نویسد. یادتان می‌آید که بعدش ترجمه‌ی انگلیسی هم لازم دارید.", a: "q", w: "کار بعدی است و به کار فعلی ربطی ندارد. در صف بگذارید تا تمرکز به هم نخورد." },
+    { t: "ایجنت دارد با فایل بودجه‌ی پارسال کار می‌کند. فایل امسال کنار آن است.", a: "s", w: "مسیر اشتباه است ولی خطری ندارد. زود خبر بدهید تا بقیه‌ی کار روی فایل درست برود." },
+    { t: "ایجنت شروع به پاک کردن فایل‌هایی کرده که لازم دارید.", a: "x", w: "اول قطع کنید. پیام هدایت شاید بعد از پاک شدن چند فایل دیگر برسد." },
+    { t: "می‌بینید ایجنت قیمت‌ها را به دلار نوشته و شما تومان می‌خواهید.", a: "s", w: "شرطی برای همین کار است. هرچه زودتر برسد، دوباره‌کاری کمتر می‌شود." },
+    { t: "مشتری زنگ زده و کل درخواست را پس گرفته است.", a: "x", w: "ادامه دادن فقط سقف استفاده را مصرف می‌کند." }
+  ], [["q", "صف"], ["s", "هدایت"], ["x", "توقف"]], "gopts g3");
 }
 </script>
 </body>

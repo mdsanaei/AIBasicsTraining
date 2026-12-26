@@ -52,7 +52,7 @@
 <section class="slide" id="s-intro" data-nav="شروع">
   <div class="wrap">
     <div>
-      <div class="crumb"><a href="../index.html#ch3">فصل ۳: محیط‌ها و هارنس</a><span>·</span><span>درس ۷ از ۳۱</span></div>
+      <div class="crumb"><a href="../index.html#ch3">فصل ۳: محیط‌ها و هارنس</a><span>·</span><span>درس ۷ از ۳۳</span></div>
       <h1 style="margin-top:12px">چرا یک مدل در دو برنامه، دو جور رفتار می‌کند؟</h1>
       <p class="lead">همان مدل Claude در یک برنامه فقط حرف می‌زند و در برنامه‌ی دیگر فایل‌ها را باز می‌کند، کد اجرا می‌کند و پیش از کار حساس اجازه می‌گیرد. مدل عوض نشده است؛ آنچه دور مدل ساخته‌اند فرق دارد. نام این بخش «هارنس» <span class="en">Harness</span> است.</p>
       <div class="meta"><span class="pill">حدود ۱۵ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز: درس ۵ و ۶</span></div>
@@ -189,10 +189,10 @@
   <div class="wrap">
     <div class="kick">در دست شما</div>
     <h2>کدام بخش‌های هارنس را می‌توانید تنظیم کنید؟</h2>
-<table class="cmp"><thead><tr><th>بخش</th><th>کجا</th><th>درس</th></tr></thead><tbody><tr><td>دستورالعمل شخصی و پروژه</td><td>تنظیمات و پروژه؛ در Claude Code فایل <code dir="ltr">CLAUDE.md</code></td><td>۵ و ۱۷</td></tr>
+<table class="cmp"><thead><tr><th>بخش</th><th>کجا</th><th>درس</th></tr></thead><tbody><tr><td>دستورالعمل شخصی و پروژه</td><td>تنظیمات و پروژه؛ در ابزارهای کار روی پوشه، فایل <code dir="ltr">CLAUDE.md</code> یا <code dir="ltr">AGENTS.md</code></td><td>۵ و ۱۷</td></tr>
 <tr><td>ابزارها و اتصال‌دهنده‌ها</td><td>منوی ابزارها در کادر پیام، یا تنظیمات</td><td>۲۱</td></tr>
 <tr><td>حافظه</td><td>تنظیمات، بخش حافظه</td><td>۱۱</td></tr>
-<tr><td>اجازه‌ها</td><td>تنظیمات هر ابزار؛ در Claude Code حالت مجوز</td><td>۱۰</td></tr>
+<tr><td>اجازه‌ها</td><td>حالت مجوز، کنار کادر پیام یا در تنظیمات</td><td>۱۰</td></tr>
 <tr><td>مهارت‌ها</td><td>تنظیمات، بخش Skills</td><td>۱۹</td></tr></tbody></table>
   </div>
 </section>
@@ -200,10 +200,34 @@
 <section class="slide" id="s-others" data-nav="ابزارهای دیگر">
   <div class="wrap">
     <div class="kick">فقط Claude نیست</div>
-    <h2>در ChatGPT و Gemini هم همین است</h2>
+    <h2>در محصول‌های OpenAI و Google هم همین است</h2>
 <p class="lead">هر محصولی که با مدل زبانی کار می‌کند، هارنس خودش را دارد. شرکت‌ها هم معمولاً یکی برای گفتگو و یکی برای کار روی فایل و کد دارند:</p><table class="cmp"><thead><tr><th>شرکت</th><th>گفتگو</th><th>کار روی فایل و کد</th></tr></thead><tbody><tr><td>Anthropic</td><td><i class="lg lg-claude" aria-hidden="true"></i>اپ Claude</td><td><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code<br><i class="lg lg-claude" aria-hidden="true"></i>Cowork</td></tr>
-<tr><td>OpenAI</td><td><i class="lg lg-openai" aria-hidden="true"></i>ChatGPT</td><td><i class="lg lg-codex" aria-hidden="true"></i>Codex</td></tr>
+<tr><td>OpenAI</td><td><i class="lg lg-openai" aria-hidden="true"></i>ChatGPT</td><td><i class="lg lg-codex" aria-hidden="true"></i>Codex، داخل اپ دسکتاپ ChatGPT</td></tr>
 <tr><td>Google</td><td><i class="lg lg-gemini" aria-hidden="true"></i>اپ Gemini</td><td><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</td></tr></tbody></table><p class="small muted" style="margin-top:12px">برای همین مقایسه‌ی «ChatGPT با Claude» در واقع مقایسه‌ی دو مدل <b>و</b> دو هارنس است.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-names" data-nav="یک مفهوم، سه نام">
+  <div class="wrap">
+    <div class="kick">یک مفهوم، سه نام · ۱ از ۲</div>
+    <h2>تنظیم‌های اصلی، در هر ابزار چه نام دارند؟</h2>
+<table class="cmp"><thead><tr><th>مفهوم</th><th><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code</th><th><i class="lg lg-codex" aria-hidden="true"></i>Codex</th><th><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</th></tr></thead><tbody><tr><td><b>دستورالعمل پروژه (درس ۵)</b></td><td><code dir="ltr">CLAUDE.md</code></td><td><code dir="ltr">AGENTS.md</code></td><td><code dir="ltr">AGENTS.md</code>، <code dir="ltr">GEMINI.md</code></td></tr>
+<tr><td><b>خلاصه کردن گفتگو (درس ۵)</b></td><td><code dir="ltr">/compact</code></td><td><code dir="ltr">/compact</code></td><td><code dir="ltr">/compact</code></td></tr>
+<tr><td><b>حالت مجوز (درس ۱۰)</b></td><td>Permission mode</td><td>Permissions</td><td>Permission Preset</td></tr>
+<tr><td><b>اتصال به سرویس‌ها (درس ۲۱)</b></td><td>Connectors</td><td>Apps، داخل Plugins</td><td>MCP Servers، داخل Plugins</td></tr>
+<tr><td><b>انتخاب مدل (درس ۲)</b></td><td><code dir="ltr">/model</code></td><td><code dir="ltr">/model</code></td><td><code dir="ltr">/model</code></td></tr></tbody></table><p class="small muted" style="margin-top:12px">دستورهایی که با / شروع می‌شوند در کادر پیام نوشته می‌شوند. در اپ Antigravity، مدل را از فهرست زیر کادر انتخاب کنید؛ <code dir="ltr">/model</code> برای خط فرمان آن است. دی ۱۴۰۵.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-names2">
+  <div class="wrap">
+    <div class="kick">یک مفهوم، سه نام · ۲ از ۲</div>
+    <h2>آنچه در درس‌های بعد می‌آید</h2>
+<table class="cmp"><thead><tr><th>مفهوم</th><th><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code</th><th><i class="lg lg-codex" aria-hidden="true"></i>Codex</th><th><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</th></tr></thead><tbody><tr><td><b>مهارت: روال آماده‌ی یک کار (درس ۱۹)</b></td><td><code dir="ltr">SKILL.md</code></td><td><code dir="ltr">SKILL.md</code></td><td><code dir="ltr">SKILL.md</code></td></tr>
+<tr><td><b>هوک: دستوری که خود هارنس اجرا می‌کند (درس ۲۰)</b></td><td><code dir="ltr">settings.json</code></td><td><code dir="ltr">hooks.json</code></td><td><code dir="ltr">hooks.json</code></td></tr>
+<tr><td><b>پروتکل MCP: وصل شدن به ابزار بیرونی (درس ۲۱)</b></td><td><code dir="ltr">.mcp.json</code></td><td><code dir="ltr">config.toml</code></td><td><code dir="ltr">mcp_config.json</code></td></tr>
+<tr><td><b>زیرعامل: دستیار با میز جدا (درس ۲۳)</b></td><td>Subagents</td><td>Subagents</td><td>Subagents</td></tr>
+<tr><td><b>پلاگین: بسته‌ای از همه‌ی این‌ها (درس ۲۲)</b></td><td>Plugins</td><td>Plugins</td><td>Plugins</td></tr></tbody></table><div class="key" style="margin-top:18px">مفهوم‌ها در هر سه یکی است و فقط نام فایل‌ها فرق دارد؛ با عوض کردن ابزار، آموخته‌هایتان از بین نمی‌رود.</div><p class="small muted" style="margin-top:12px">از مستندات سه شرکت، دی ۱۴۰۵.</p>
   </div>
 </section>
 
@@ -250,7 +274,7 @@
   <div class="wrap">
     <div class="kick">واژه‌نامه · ۱ از ۱</div>
     <h2>واژه‌های این درس</h2>
-<div class="gl"><div><b>هارنس <i>Harness</i></b><p>بخشی از برنامه که بسته را می‌چیند، ابزارها را اجرا می‌کند و اجازه‌ها را کنترل می‌کند.</p><details name="s-words"><summary>بیشتر</summary><p>دستورالعمل سیستم، فهرست ابزارها، پنجره‌ی اجازه، خلاصه‌سازی و حافظه همه کار هارنس است. Claude Code و اپ Claude دو هارنس برای همان مدل‌ها هستند.</p></details></div><div><b>مجوز <i>Permission</i></b><p>اجازه‌ای که هارنس پیش از کار حساس از شما می‌گیرد.</p><details name="s-words"><summary>بیشتر</summary><p>هارنس‌ها معمولاً چند حالت دارند: پیش از هر تغییر بپرسد، ویرایش فایل را بی‌پرسش انجام بدهد، یا فقط برنامه بچیند و دست به چیزی نزند. درس ۱۰ می‌گوید کی کدام.</p></details></div><div><b>ایجنت <i>Agent</i></b><p>مدل به‌اضافه‌ی هارنس: مدل قدم بعدی را انتخاب می‌کند، هارنس اجرا می‌کند، و این تکرار می‌شود تا کار تمام شود. مدل به‌تنهایی فقط یک جواب متنی می‌دهد.</p><details name="s-words"><summary>بیشتر</summary><p>مثال: از مدل بپرسید «چطور فاکتورها را جمع بزنم؟» و یک توضیح می‌گیرید. به ایجنت بگویید «فاکتورهای این پوشه را جمع بزن»؛ فایل‌ها را پیدا می‌کند، می‌خواند، کد اجرا می‌کند و عدد را می‌دهد. مدل در هر دو یکی است؛ فرق در ابزار، حلقه و هدف است.</p></details></div></div>
+<div class="gl"><div><b>هارنس <i>Harness</i></b><p>بخشی از برنامه که بسته را می‌چیند، ابزارها را اجرا می‌کند و اجازه‌ها را کنترل می‌کند.</p><details name="s-words"><summary>بیشتر</summary><p>دستورالعمل سیستم، فهرست ابزارها، پنجره‌ی اجازه، خلاصه‌سازی و حافظه همه کار هارنس است. Claude Code و اپ Claude دو هارنس برای همان مدل‌ها هستند؛ Codex هارنس OpenAI و Antigravity هارنس Google است.</p></details></div><div><b>مجوز <i>Permission</i></b><p>اجازه‌ای که هارنس پیش از کار حساس از شما می‌گیرد.</p><details name="s-words"><summary>بیشتر</summary><p>هارنس‌ها معمولاً چند حالت دارند: پیش از هر تغییر بپرسد، ویرایش فایل را بی‌پرسش انجام بدهد، یا فقط برنامه بچیند و دست به چیزی نزند. درس ۱۰ می‌گوید کی کدام.</p></details></div><div><b>ایجنت <i>Agent</i></b><p>مدل به‌اضافه‌ی هارنس: مدل قدم بعدی را انتخاب می‌کند، هارنس اجرا می‌کند، و این تکرار می‌شود تا کار تمام شود. مدل به‌تنهایی فقط یک جواب متنی می‌دهد.</p><details name="s-words"><summary>بیشتر</summary><p>مثال: از مدل بپرسید «چطور فاکتورها را جمع بزنم؟» و یک توضیح می‌گیرید. به ایجنت بگویید «فاکتورهای این پوشه را جمع بزن»؛ فایل‌ها را پیدا می‌کند، می‌خواند، کد اجرا می‌کند و عدد را می‌دهد. مدل در هر دو یکی است؛ فرق در ابزار، حلقه و هدف است.</p></details></div></div>
   </div>
 </section>
 
@@ -260,7 +284,8 @@
     <h2>اگر خواستید عمیق‌تر شوید</h2>
 <ul class="more"><li><a href="https://code.claude.com/docs/en/how-claude-code-works" target="_blank" rel="noopener"><b dir="auto">How Claude Code works</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: حلقه‌ی کار، ابزارها و نقش هارنس دور مدل.</small></a></li>
 <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener"><b dir="auto">Effective context engineering for AI agents</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>یادداشت مهندسی Anthropic: هارنس چه چیزی را، کی روی میز بگذارد.</small></a></li>
-<li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works" target="_blank" rel="noopener"><b dir="auto">How tool use works</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: مدل درخواست می‌دهد و برنامه اجرا می‌کند.</small></a></li></ul>
+<li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works" target="_blank" rel="noopener"><b dir="auto">How tool use works</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: مدل درخواست می‌دهد و برنامه اجرا می‌کند.</small></a></li>
+      <li><a href="https://antigravity.google/docs/overview" target="_blank" rel="noopener"><b dir="auto">Antigravity overview</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>مستندات Google: یک هارنس مشترک در اپ، خط فرمان و ویرایشگر.</small></a></li></ul>
   </div>
 </section>
 

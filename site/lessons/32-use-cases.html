@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درس ۳۲: با هوش چه کارهایی می‌شود کرد؟</title>
+<meta name="claude:search" content="Lesson 32 of a Persian AI fundamentals course: what AI can be used for. Usage data from OpenAI and Anthropic, a map of use cases (writing, research, coding and app building, finance, data, automation), published company cases with caveats, this course as a first-hand case, a suitability test, and a game. Quiz and glossary.">
+<link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/look.js"></script>
+<style>
+.ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
+.yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
+.yn button,.gopts button{border-radius:12px;padding:12px 10px;background:var(--panel);border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;color:inherit;line-height:1.5}
+.yn button:disabled,.gopts button:disabled{cursor:default}
+.yn .best,.gopts .best{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:var(--ok)}
+.yn .miss,.gopts .miss{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border-color:var(--bad)}
+.gopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:600px){.gopts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.why{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel);font-size:15px;line-height:1.8}
+.why b{display:block}
+.pnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.simm{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14.5px;color:var(--slate)}
+.simm b{color:var(--ink)}
+.ptabs{display:flex;flex-wrap:wrap;gap:6px}
+.ptabs button{min-height:40px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:14px;font-weight:700}
+.ptabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.five5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:600px){.five5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.desk{display:grid;gap:6px;margin-top:16px}
+.desk > div{display:grid;grid-template-columns:minmax(0,34px) minmax(0,1fr);gap:12px;align-items:start;padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.desk > div > i{font-style:normal;font-weight:700;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--panel2)}
+.desk > div.y > i{background:var(--yellow);color:var(--on-yellow)}
+.desk b{display:block}
+.desk small{display:block;color:var(--slate);font-size:14px;text-align:justify}
+.cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.cmp th{font-size:13px;color:var(--slate)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pbs{display:flex;flex-wrap:wrap;gap:8px}
+.pbs button{min-height:40px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:inherit}
+.pbs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.raw{white-space:pre-wrap;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:15.5px;line-height:1.9;margin-top:12px}
+</style>
+</head>
+<body data-lesson="32">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i>ه</i>خودآموز کاربردی هوش مصنوعی</a>
+    <span class="sp"></span>
+    <button class="btn" data-present type="button">حالت ارائه</button>
+  </div>
+</header>
+
+<main>
+<section class="slide" id="s-intro" data-nav="شروع">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="../index.html#ch9">فصل ۹: کاربرد و آینده</a><span>·</span><span>درس ۳۲ از ۳۳</span></div>
+      <h1 style="margin-top:12px">با هوش مصنوعی واقعاً چه کارهایی می‌شود کرد؟</h1>
+      <p class="lead">از نوشتن یک ایمیل تا ساختن یک اپ و کنترل پیش‌بینی مالی. این درس نقشه‌ی کاربردها را با نمونه‌های واقعی نشان می‌دهد و کمک می‌کند اولین مورد مناسب کار خودتان را پیدا کنید.</p>
+      <div class="meta"><span class="pill">حدود ۱۵ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز: درس ۱ و ۸</span></div>
+    </div>
+    <div class="key" style="margin-top:24px">پاسخ کوتاه این درس: بهترین کار برای سپردن به هوش مصنوعی، کاری است که وقت‌گیر است، داده‌اش در دسترس است و <b>درستی نتیجه‌اش را زود می‌فهمید</b>. از همان شروع کنید، نه از پرسروصداترین نمونه.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-goals">
+  <div class="wrap">
+    <div class="kick">در این درس</div>
+    <h2>چهار چیزی که یاد می‌گیرید</h2>
+<ul class="goals"><li><span>مردم در عمل هوش مصنوعی را برای چه کاری به کار می‌برند</span></li>
+<li><span>در نوشتن، کدنویسی، مالی و کار تکراری چه کارهایی ممکن است، با نمونه‌ی درخواست</span></li>
+<li><span>نمونه‌های واقعی شرکت‌ها، و چرا عددهایشان را با احتیاط بخوانیم</span></li>
+<li><span>چطور کار مناسب را از کار نامناسب جدا کنید</span></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-data" data-nav="آمار واقعی">
+  <div class="wrap">
+    <div class="kick">آمار واقعی</div>
+    <h2>بیشتر مردم با آن چه می‌کنند؟</h2>
+<div class="desk"><div><i>۱</i><div><b>سه‌چهارم گفتگوهای ChatGPT: راهنمایی، اطلاعات و نوشتن</b><small>راهنمایی عملی، جستجوی اطلاعات و کار روی متن. کدنویسی سهم کمی دارد.</small></div></div>
+<div><i>۲</i><div><b>حدود ۳۰٪ کاری، حدود ۷۰٪ غیرکاری</b><small>در همان پژوهش OpenAI، درباره‌ی حساب‌های شخصی.</small></div></div>
+<div><i>۳</i><div><b>در Claude، حدود ۳۵٪ گفتگوها: کامپیوتر و ریاضی</b><small>کدنویسی پرکاربردترین کار است. مخاطبان دو محصول فرق دارند.</small></div></div></div><p class="small muted" style="margin-top:12px">منبع: پژوهش OpenAI، شهریور ۱۴۰۴؛ و Anthropic Economic Index، مارس ۲۰۲۶.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-map" data-nav="نقشه‌ی کاربردها">
+  <div class="wrap">
+    <div class="kick">نقشه‌ی کاربردها</div>
+    <h2>شش خانواده‌ی کار</h2>
+<div class="mapr"><div><b>نوشتن و ویرایش</b><small>ایمیل، گزارش، صورتجلسه، ترجمه، ساده کردن متن.</small></div>
+<div><b>پژوهش و یادگیری</b><small>مقایسه‌ی منبع‌ها، توضیح یک موضوع، تمرین و آزمون.</small></div>
+<div><b>کدنویسی و ساختن اپ</b><small>ابزار داخلی، سایت، رفع خطا، اتصال دو سیستم.</small></div>
+<div><b>داده و مالی</b><small>تمیز کردن اکسل، مغایرت‌گیری، پیش‌بینی، گزارش مدیریتی.</small></div>
+<div><b>تصویر و ارائه</b><small>اسلاید، نمودار، طرح اولیه، خواندن عکس و PDF.</small></div>
+<div><b>کار تکراری و زمان‌بندی‌شده</b><small>دسته‌بندی پیام‌ها، گزارش هر دوشنبه، پر کردن فرم‌ها.</small></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-write" data-nav="نوشتن و پژوهش">
+  <div class="wrap">
+    <div class="kick">نوشتن و پژوهش</div>
+    <h2>نقطه‌ی شروع بیشتر همکاران</h2>
+<p class="lead">نتیجه را خودتان همان لحظه می‌سنجید و خرابکاری برگشت‌پذیر است؛ برای همین بهترین جای شروع است.</p><div class="ask good">متن پیاده‌شده‌ی جلسه را پیوست کرده‌ام. تصمیم‌ها، کارها با مسئول و مهلت، و سؤال‌های بی‌جواب را جدا کن. اگر مسئول یا مهلت گفته نشده، بنویس «نامشخص» و حدس نزن.</div><div class="note"><b>چه چیزی با شماست؟</b>تطبیق تصمیم‌ها با آنچه واقعاً در جلسه گفته شد، و اینکه متن محرمانه اجازه‌ی فرستادن دارد یا نه (درس ۲۹).</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-code" data-nav="کدنویسی و اپ">
+  <div class="wrap">
+    <div class="kick">کدنویسی و توسعه‌ی اپ</div>
+    <h2>حالا کسی که برنامه‌نویس نیست هم ابزار کوچک می‌سازد</h2>
+<p class="lead">ابزارهایی مثل Claude Code، Codex و Antigravity خودشان فایل می‌سازند، برنامه را اجرا می‌کنند و خطا را رفع می‌کنند.</p><div class="ask good">یک صفحه‌ی ساده می‌خواهم که فایل اکسل حضور و غیاب را بگیرد و ساعت اضافه‌کار هر نفر را نشان بدهد. فقط روی کامپیوتر خودم کار کند. با فایل نمونه‌ی پیوست امتحانش کن و خروجی را نشان بده.</div><table class="cmp"><thead><tr><th>کار</th><th>بدون برنامه‌نویس؟</th></tr></thead><tbody><tr><td>ابزار شخصی یا نمونه‌ی اولیه</td><td>بله</td></tr>
+<tr><td>ابزاری که همکاران هر روز به آن تکیه می‌کنند</td><td>با بازبینی یک فرد فنی</td></tr>
+<tr><td>سیستم دارای اطلاعات مشتری یا پرداخت</td><td>نه؛ کار تیم فنی است</td></tr></tbody></table>
+  </div>
+</section>
+
+<section class="slide" id="s-fin" data-nav="مدیریت مالی">
+  <div class="wrap">
+    <div class="kick">مدیریت مالی</div>
+    <h2>حساب را با کد بخواهید، تصمیم را خودتان بگیرید</h2>
+<div class="mapr"><div><b>خوب جواب می‌دهد</b><small>دسته‌بندی هزینه‌ها، پیدا کردن مغایرت، مقایسه‌ی بودجه با عملکرد، نوشتن توضیح گزارش.</small></div>
+<div><b>با احتیاط</b><small>پیش‌بینی نقدینگی. فرض‌ها را بنویسید و چند حالت بخواهید.</small></div>
+<div><b>نسپارید</b><small>پرداخت، امضا، و تصمیم نهایی سرمایه‌گذاری یا مالیات.</small></div></div><div class="ask good">دو فایل پیوست، صورت‌حساب بانک و دفتر ماست. با کد مقایسه‌شان کن. ردیف‌هایی را که فقط در یکی هست با تاریخ و مبلغ فهرست کن، و نشان بده جمع هر فایل با جمع اصلی‌اش می‌خواند.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-auto" data-nav="کار تکراری">
+  <div class="wrap">
+    <div class="kick">کار تکراری</div>
+    <h2>وقتی کاری را سه بار با مدل کردید، خودکارش کنید</h2>
+<ol class="todo"><li><div><b>اول دستی، با گفتگو</b><br><span class="muted">تا درخواست خوب پیدا شود.</span></div></li>
+<li><div><b>بعد به شکل اسکیل</b><br><span class="muted">روال ثابت، با یک دستور کوتاه (درس ۱۹).</span></div></li>
+<li><div><b>آخر، زمان‌بندی‌شده</b><br><span class="muted">مثلاً هر دوشنبه ساعت ۸. خروجی را تا چند هفته خودتان بررسی کنید.</span></div></li></ol><p class="small muted" style="margin-top:12px">زودتر از موقع خودکار کردن، یک اشتباه را هر هفته تکرار می‌کند.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-cases" data-nav="نمونه‌های دنیا">
+  <div class="wrap">
+    <div class="kick">نمونه‌های دنیا</div>
+    <h2>چهار شرکت، چهار نوع کار</h2>
+<table class="cmp"><thead><tr><th>شرکت</th><th>کار</th><th>نتیجه‌ی اعلام‌شده</th></tr></thead><tbody><tr><td>Advantage Solutions<br><small>با Claude</small></td><td>بررسی هفتگی پیش‌بینی مالی</td><td>از ۱۰ ساعت به کمتر از ۳۰ دقیقه</td></tr>
+<tr><td>Stampli<br><small>با Codex و ChatGPT</small></td><td>محتوای معرفی یک محصول</td><td>برآورد: از ۲۴۳ به ۷۷ ساعت کار</td></tr>
+<tr><td>HubSpot<br><small>با Claude</small></td><td>رفع مشکل فنی پیچیده‌ی مشتری</td><td>از ۳ تا ۵ روز به کمتر از یک ساعت</td></tr>
+<tr><td>GC AI<br><small>با Claude</small></td><td>پژوهش و بازبینی قرارداد برای واحد حقوقی</td><td>میانگین ۱۴ ساعت در هفته، بر اساس نظرسنجی از مشتریانش</td></tr></tbody></table>
+  </div>
+</section>
+
+<section class="slide alt" id="s-cases2">
+  <div class="wrap">
+    <div class="kick">پیش از باور کردن</div>
+    <h2>این عددها را چطور بخوانیم؟</h2>
+<p class="lead">هر چهار نمونه را فروشنده‌ی همان ابزار منتشر کرده و عددها را خود شرکت‌ها گفته‌اند. ممکن است درست باشند، ولی سنجش مستقل نیستند.</p><ul class="goals"><li><span><b>اندازه‌گیری یا برآورد؟</b> عدد Stampli از مدل‌سازی آمده و HubSpot عددهایش را «نمایشی» خوانده است.</span></li>
+<li><span><b>وقت بازبینی حساب شده؟</b> ساعتی که صرف درست کردن خروجی می‌شود هم جزو کار است.</span></li>
+<li><span><b>شکست‌ها کجاست؟</b> صفحه‌ی مشتریان فقط موفق‌ها را نشان می‌دهد.</span></li></ul><div class="note"><b>کار بهتر</b>عدد خودتان را بسازید: یک کار را یک بار بدون مدل و یک بار با مدل انجام دهید و وقت هر دو را، با بازبینی، بنویسید.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-own" data-nav="نمونه‌ی خودمان">
+  <div class="wrap">
+    <div class="kick">نمونه‌ی خودمان</div>
+    <h2>همین خودآموز با هوش مصنوعی ساخته شده است</h2>
+<div class="mapr"><div><b>انسان چه کرد؟</b><small>هدف و مخاطب را تعیین کرد، درس‌ها را خواند، روی اسلایدها یادداشت گذاشت و گفت چه چیزی مبهم یا بی‌فایده است.</small></div>
+<div><b>مدل چه کرد؟</b><small>متن و کد صفحه‌ها را نوشت، در منبع‌ها جستجو کرد، بازی‌ها را ساخت و صفحه‌ها را در مرورگر آزمود.</small></div>
+<div><b>چه چیزی کار را جلو برد؟</b><small>یک فایل طرح، قاعده‌های نوشته‌شده، و اعمال هر یادداشت روی همه‌ی درس‌ها.</small></div></div><div class="note"><b>درس این تجربه</b>نسخه‌ی اول درس‌ها مبهم و شلوغ بود. کیفیت از بازخورد مشخص آمد، نه از یک درخواست جادویی.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-fit" data-nav="چهار پرسش">
+  <div class="wrap">
+    <div class="kick">کار مناسب را پیدا کنید</div>
+    <h2>چهار پرسش پیش از سپردن کار</h2>
+<ol class="todo"><li><div><b>می‌توانم زود بفهمم درست است؟</b><br><span class="muted">اگر نه، سراغ کاری بروید که جوابش را بلدید.</span></div></li>
+<li><div><b>داده‌ی لازم را دارم و اجازه دارم بفرستم؟</b><br><span class="muted">بدون داده، مدل حدس می‌زند.</span></div></li>
+<li><div><b>اگر غلط باشد، برگشت‌پذیر است؟</b><br><span class="muted">پیش‌نویس بله؛ ایمیل ارسال‌شده و پرداخت نه.</span></div></li>
+<li><div><b>آن‌قدر تکرار می‌شود که ارزش یاد گرفتن داشته باشد؟</b><br><span class="muted">کار سالی یک‌بار، صرفه‌ی کمی دارد.</span></div></li></ol>
+  </div>
+</section>
+
+<section class="slide" id="s-game" data-nav="بازی: بسپاریم؟">
+  <div class="wrap">
+    <div class="kick">اول حدس بزنید</div>
+    <h2>این کار را بسپاریم؟</h2>
+<div class="demo" id="g1" aria-label="بازی مناسب بودن کار"></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-find" data-nav="نوبت شما">
+  <div class="wrap">
+    <div class="kick">نوبت شما</div>
+    <h2>فهرست کارهای خودتان را بسازید</h2>
+<div class="ask good">می‌خواهم بفهمم کدام کارهای هفتگی‌ام را می‌شود با کمک تو سریع‌تر انجام داد. یکی‌یکی بپرس هر روز هفته چه می‌کنم. بعد جدولی بساز: کار، وقت هفتگی، راه بررسی نتیجه، خطر اشتباه. در آخر فقط یک کار برای شروع پیشنهاد بده و بگو چرا.</div><p style="margin-top:14px">نام مشتری‌ها و عددهای محرمانه را در جواب‌ها نیاورید؛ نوع کار کافی است.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-tomorrow" data-nav="از فردا">
+  <div class="wrap">
+    <div class="kick">از فردا</div>
+    <h2>سه قدم در یک هفته</h2>
+<ol class="todo"><li><div><b>یک کار انتخاب کنید، نه پنج کار</b><br><span class="muted">کاری که هر هفته تکرار می‌شود و نتیجه‌اش را زود می‌سنجید.</span></div></li>
+<li><div><b>وقتش را پیش و پس بنویسید</b><br><span class="muted">با وقت بازبینی.</span></div></li>
+<li><div><b>نتیجه را با تیم در میان بگذارید</b><br><span class="muted">درخواستی که جواب داد، و جایی که مدل اشتباه کرد.</span></div></li></ol>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz" data-nav="آزمونک">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۱ از ۳</div>
+<div class="quiz"><div class="q" data-a="1"><b>کدام کار برای شروع بهتر است؟</b><div class="opts"><button class="o" type="button">پرداخت خودکار فاکتورها</button><button class="o" type="button">پیش‌نویس گزارش هفتگی که خودتان می‌خوانید و اصلاح می‌کنید</button><button class="o" type="button">تصمیم درباره‌ی خرید سهام</button></div><div class="fb">تکرار می‌شود، زود سنجیده می‌شود و برگشت‌پذیر است.</div></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz2">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۲ از ۳</div>
+<div class="quiz"><div class="q" data-a="1"><b>شرکتی می‌گوید با هوش مصنوعی «۸۰٪ وقت» صرفه‌جویی کرده است. اول چه می‌پرسید؟</b><div class="opts"><button class="o" type="button">کدام مدل را خریده؟</button><button class="o" type="button">چطور اندازه گرفته، و وقت بازبینی را حساب کرده؟</button><button class="o" type="button">چند کارمند دارد؟</button></div><div class="fb">بدون روش اندازه‌گیری، عدد معنای روشنی ندارد.</div></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz3">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۳ از ۳</div>
+<div class="quiz"><div class="q" data-a="2"><b>مدل دو فایل مالی را مقایسه کرده است. کدام نشانه‌ی قابل اعتمادتری است؟</b><div class="opts"><button class="o" type="button">نوشته «با دقت بررسی کردم»</button><button class="o" type="button">جدول مرتبی ساخته</button><button class="o" type="button">با کد حساب کرده و جمع‌ها با جمع فایل اصلی می‌خواند</button></div><div class="fb">تطبیق با عدد مستقل، بررسی واقعی است (درس ۱ و ۱۳).</div></div></div><p class="muted" style="margin-top:14px"><span class="score" id="score"></span></p>
+  </div>
+</section>
+
+<section class="slide" id="s-words" data-nav="واژه‌نامه">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۱ از ۱</div>
+    <h2>واژه‌های این درس</h2>
+<div class="gl"><div><b>کاربرد، کیس <i>Use Case</i></b><p>یک کار مشخص که ابزار برای آن به کار می‌رود.</p><details name="s-words"><summary>بیشتر</summary><p>«استفاده از هوش مصنوعی در مالی» کاربرد نیست؛ «پیدا کردن مغایرت بانک و دفتر در پایان هر ماه» هست.</p></details></div><div><b>نمونه‌ی اولیه <i>Prototype</i></b><p>نسخه‌ی ساده‌ای برای امتحان کردن ایده.</p><details name="s-words"><summary>بیشتر</summary><p>ساختن آن با مدل سریع است، ولی کار کردن نمونه به معنای امن و پایدار بودنش برای همه نیست.</p></details></div><div><b>خودکارسازی <i>Automation</i></b><p>انجام شدن یک کار بدون اینکه هر بار شروعش کنید.</p><details name="s-words"><summary>بیشتر</summary><p>پیش از خودکارسازی، کار باید چند بار دستی درست انجام شده باشد و راهی برای خبردار شدن از خطا داشته باشید.</p></details></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-more" data-nav="مطالعه‌ی بیشتر">
+  <div class="wrap">
+    <div class="kick">برای مطالعه‌ی بیشتر</div>
+    <h2>اگر خواستید عمیق‌تر شوید</h2>
+<ul class="more"><li><a href="https://openai.com/index/how-people-are-using-chatgpt/" target="_blank" rel="noopener"><b dir="auto">How people are using ChatGPT</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>پژوهش OpenAI درباره‌ی کاربرد واقعی ChatGPT.</small></a></li>
+<li><a href="https://www.anthropic.com/research/economic-index-march-2026-report" target="_blank" rel="noopener"><b dir="auto">Anthropic Economic Index, March 2026</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>سهم کارها در Claude و تغییرشان در زمان.</small></a></li>
+<li><a href="https://claude.com/customers/advantage-solutions" target="_blank" rel="noopener"><b dir="auto">Advantage Solutions case study</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>نمونه‌ی مالی. نوشته‌ی فروشنده است.</small></a></li>
+<li><a href="https://openai.com/index/stampli" target="_blank" rel="noopener"><b dir="auto">Stampli case study</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>نمونه‌ی تولید محتوا با Codex. نوشته‌ی فروشنده است.</small></a></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-next" data-nav="پایان درس">
+  <div class="wrap">
+    <div class="kick">پایان درس ۳۲</div>
+    <h2>خلاصه در یک جمله</h2>
+<div class="key">از کاری شروع کنید که تکرار می‌شود، داده‌اش را دارید و درستی‌اش را زود می‌فهمید؛ وقتش را بسنجید و بعد سراغ کار بزرگ‌تر بروید.</div>
+    <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn y" id="doneBtn" type="button">این درس را خواندم</button>
+      <a class="btn" href="../index.html#toc">بازگشت به فهرست</a>
+    </div>
+    <div class="pn" id="pn"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">درس ۳۲ از خودآموز کاربردی هوش مصنوعی. نام محصول‌ها و عددها مربوط به دی ۱۴۰۵ است و ممکن است تغییر کند.</div></footer>
+
+<div class="pbar" role="toolbar" aria-label="کنترل ارائه">
+  <button class="btn" id="pprev" type="button">قبلی</button>
+  <span class="cnt" id="pcnt"></span>
+  <div class="track"><i id="ptrack"></i></div>
+  <button class="btn" id="pfs" type="button">تمام‌صفحه</button>
+  <button class="btn" id="pexit" type="button">خروج</button>
+  <button class="btn main" id="pnext" type="button">بعدی</button>
+</div>
+
+<script src="../assets/site.js"></script>
+<script>
+{
+  const fa = window.COURSE.fa;
+  const $ = id => document.getElementById(id);
+  // ---- guess-first card game: one case at a time, answer first, then the reason
+  const game = (id, items, opts, cls) => {
+    const el = $(id), ans = {}; let c = 0;
+    el.innerHTML = `<div class="dh"><b data-no></b><span class="small muted" data-sc></span></div><div class="ptask" data-t></div><div class="${cls}" data-o></div><div class="why" data-w aria-live="polite" hidden></div><div class="pnav"><button class="btn" type="button" data-pv>قبلی</button><button class="btn y" type="button" data-nx>مورد بعدی</button></div>`;
+    const q = s => el.querySelector(s);
+    const paint = () => {
+      const it = items[c], g = ans[c], n = Object.keys(ans).length, ok = Object.entries(ans).filter(([i, v]) => v === items[i].a).length;
+      q("[data-no]").textContent = `مورد ${fa(c + 1)} از ${fa(items.length)}`;
+      q("[data-sc]").textContent = n ? `درست: ${fa(ok)} از ${fa(n)}` : "اول خودتان انتخاب کنید.";
+      q("[data-t]").textContent = it.t;
+      q("[data-o]").innerHTML = opts.map(([k, t]) => `<button type="button" data-y="${k}" class="${g ? (k === it.a ? "best" : k === g ? "miss" : "") : ""}"${g ? " disabled" : ""}>${t}</button>`).join("");
+      const w = q("[data-w]"); w.hidden = !g; w.innerHTML = g ? `<b>${g === it.a ? "درست است." : "نه."}</b>${it.w}` : "";
+      q("[data-pv]").disabled = c === 0;
+      q("[data-nx]").textContent = c === items.length - 1 ? "از اول" : "مورد بعدی";
+    };
+    el.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.y && !ans[c]) ans[c] = b.dataset.y;
+      else if ("pv" in b.dataset) c = Math.max(0, c - 1);
+      else if ("nx" in b.dataset) c = (c + 1) % items.length;
+      paint();
+    });
+    paint();
+  };
+
+
+  game("g1", [
+    { t: "خلاصه‌ی یک گزارش ۴۰ صفحه‌ای که خودتان هم آن را خوانده‌اید.", a: "y", w: "درستی را زود می‌سنجید و خطا هزینه‌ای ندارد." },
+    { t: "جواب دادن به شکایت مشتری و ارسال خودکار آن.", a: "c", w: "پیش‌نویس را بسپارید، ولی دکمه‌ی ارسال با خودتان باشد." },
+    { t: "ساختن یک صفحه‌ی کوچک برای محاسبه‌ی مرخصی، برای استفاده‌ی خودتان.", a: "y", w: "با چند نمونه که جوابشان را می‌دانید امتحانش کنید." },
+    { t: "تصمیم نهایی درباره‌ی استخدام یا رد یک نفر.", a: "n", w: "مسئولیت و پیامد انسانی دارد و ممکن است سوگیری پنهان بماند. مدل می‌تواند سؤال مصاحبه پیشنهاد کند، ولی تصمیم با شماست." },
+    { t: "پیش‌بینی نقدینگی سه ماه آینده.", a: "c", w: "درستی‌اش امروز معلوم نمی‌شود. فرض‌ها را ببینید و چند حالت بخواهید." },
+    { t: "نظر قطعی حقوقی درباره‌ی قراردادی بزرگ، بدون وکیل.", a: "n", w: "اگر خودتان نمی‌توانید بسنجید و خطا گران است، متخصص لازم است. مدل برای آماده کردن سؤال‌ها خوب است." }
+  ], [["y", "بسپارید"], ["c", "با بازبینی"], ["n", "نسپارید"]], "gopts g3");
+}
+</script>
+</body>
+</html>

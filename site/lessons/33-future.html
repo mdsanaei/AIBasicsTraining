@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درس ۳۳: آینده با هوش، و استراتژی ما</title>
+<meta name="claude:search" content="Lesson 33 of a Persian AI fundamentals course: the future with AI and a practical strategy. What is measured (METR time horizons), what is likely and what is unknown, the judgment gap, what gets cheaper and what gets more valuable, personal and team strategies that hold in any scenario, a good-bet game and a 90-day plan. Quiz and glossary.">
+<link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/look.js"></script>
+<style>
+.ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
+.yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
+.yn button,.gopts button{border-radius:12px;padding:12px 10px;background:var(--panel);border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;color:inherit;line-height:1.5}
+.yn button:disabled,.gopts button:disabled{cursor:default}
+.yn .best,.gopts .best{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:var(--ok)}
+.yn .miss,.gopts .miss{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border-color:var(--bad)}
+.gopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:600px){.gopts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.why{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel);font-size:15px;line-height:1.8}
+.why b{display:block}
+.pnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.simm{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14.5px;color:var(--slate)}
+.simm b{color:var(--ink)}
+.ptabs{display:flex;flex-wrap:wrap;gap:6px}
+.ptabs button{min-height:40px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:14px;font-weight:700}
+.ptabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.five5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:600px){.five5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.desk{display:grid;gap:6px;margin-top:16px}
+.desk > div{display:grid;grid-template-columns:minmax(0,34px) minmax(0,1fr);gap:12px;align-items:start;padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.desk > div > i{font-style:normal;font-weight:700;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--panel2)}
+.desk > div.y > i{background:var(--yellow);color:var(--on-yellow)}
+.desk b{display:block}
+.desk small{display:block;color:var(--slate);font-size:14px;text-align:justify}
+.cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.cmp th{font-size:13px;color:var(--slate)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pbs{display:flex;flex-wrap:wrap;gap:8px}
+.pbs button{min-height:40px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:inherit}
+.pbs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.raw{white-space:pre-wrap;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:15.5px;line-height:1.9;margin-top:12px}
+</style>
+</head>
+<body data-lesson="33">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i>ه</i>خودآموز کاربردی هوش مصنوعی</a>
+    <span class="sp"></span>
+    <button class="btn" data-present type="button">حالت ارائه</button>
+  </div>
+</header>
+
+<main>
+<section class="slide" id="s-intro" data-nav="شروع">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="../index.html#ch9">فصل ۹: کاربرد و آینده</a><span>·</span><span>درس ۳۳ از ۳۳</span></div>
+      <h1 style="margin-top:12px">آینده با هوش چه می‌شود، و ما چه کنیم؟</h1>
+      <p class="lead">کسی آینده را نمی‌داند. ولی می‌شود روندهای اندازه‌گیری‌شده را از حدس جدا کرد، و کارهایی را انتخاب کرد که در چند آینده‌ی متفاوت به درد بخورند.</p>
+      <div class="meta"><span class="pill">حدود ۱۵ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز: درس ۳۲</span></div>
+    </div>
+    <div class="key" style="margin-top:24px">پاسخ کوتاه این درس: ابزارها سریع قوی‌تر می‌شوند، پس روی یک ابزار شرط نبندید. روی چیزهایی سرمایه‌گذاری کنید که با عوض شدن مدل می‌مانند: <b>قضاوت، دانش کار خودتان، و مستندات مرتب</b>.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-goals">
+  <div class="wrap">
+    <div class="kick">در این درس</div>
+    <h2>چهار چیزی که یاد می‌گیرید</h2>
+<ul class="goals"><li><span>چه چیزی درباره‌ی آینده اندازه‌گیری شده و چه چیزی حدس است</span></li>
+<li><span>چه مهارت‌هایی ارزان‌تر و چه مهارت‌هایی باارزش‌تر می‌شوند</span></li>
+<li><span>استراتژی شخصی و تیمی که در هر آینده‌ای به درد بخورد</span></li>
+<li><span>یک برنامه‌ی ۹۰روزه</span></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-trend" data-nav="روند">
+  <div class="wrap">
+    <div class="kick">آنچه اندازه گرفته‌اند</div>
+    <h2>ایجنت‌ها از پس کارهای بلندتری برمی‌آیند</h2>
+<p class="lead">مؤسسه‌ی پژوهشی METR می‌پرسد: کاری که برای یک متخصص چند ساعت طول می‌کشد، ایجنت با احتمال ۵۰٪ تنها تمامش می‌کند؟ نام این اندازه «افق زمانی» <span class="en">Time Horizon</span> است.</p><div class="mapr"><div><b>گزارش ۲۰۲۵</b><small>افق زمانی، در شش سال، تقریباً هر <b>۷ ماه</b> دو برابر شده بود.</small></div>
+<div><b>گزارش نوامبر ۲۰۲۶</b><small>برآورد تازه: تقریباً هر <b>۳٫۶ ماه</b>، با بازه‌ی خطای حدود ۲ تا ۵ ماه.</small></div></div><p class="small muted" style="margin-top:12px">بیشتر این آزمون‌ها کار نرم‌افزاری است و نتیجه‌اش را نمی‌شود مستقیم به هر شغلی تعمیم داد.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-trend2">
+  <div class="wrap">
+    <div class="kick">همان گزارش</div>
+    <h2>۵۰٪ موفقیت، یعنی نیمی از وقت‌ها شکست</h2>
+<ul class="goals"><li><span><b>افق زمانی قول تحویل نیست.</b> برای کار واقعی، ۵۰٪ کافی نیست و بازبینی لازم است.</span></li>
+<li><span><b>قضاوت عقب‌تر است.</b> METR می‌نویسد در کارهایی که بازخورد روشنی ندارند، قضاوت ایجنت‌ها ظاهراً از متخصص انسانی ضعیف‌تر است.</span></li>
+<li><span><b>خود اندازه‌گیری هم سخت شده است.</b> برای کارهای خیلی بلند، داده کم است و خطا زیاد.</span></li></ul><div class="note"><b>معنای عملی</b>کارهایی که معیار درست و غلط روشن دارند زودتر سپرده می‌شوند. کارهایی که «خوب» در آن‌ها محل بحث است، دیرتر.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-sure" data-nav="مطمئن یا نامعلوم؟">
+  <div class="wrap">
+    <div class="kick">نقشه‌ی آینده</div>
+    <h2>مطمئن، محتمل، نامعلوم</h2>
+<table class="cmp"><thead><tr><th></th><th>چه چیزی</th></tr></thead><tbody><tr><td><b>تقریباً مطمئن</b></td><td>مدل‌های امروز سال بعد قدیمی‌اند. نام‌ها، قیمت‌ها و منوها عوض می‌شوند.</td></tr>
+<tr><td><b>محتمل</b></td><td>کار بیشتری از «گفتگو» به «سپردن کار و بازبینی» می‌رود. بخشی از وظایف بیشتر شغل‌ها عوض می‌شود.</td></tr>
+<tr><td><b>نامعلوم</b></td><td>سرعت تغییر در شغل شما، اثر خالص بر تعداد شغل‌ها، قانون‌ها، و اینکه روند فعلی تا کجا ادامه دارد.</td></tr></tbody></table><p class="small muted" style="margin-top:12px">دسته‌بندی، برداشت این دوره است، نه پیش‌بینی یک مؤسسه.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-jobs" data-nav="شغل‌ها">
+  <div class="wrap">
+    <div class="kick">شغل‌ها</div>
+    <h2>وظیفه عوض می‌شود، پیش از آنکه شغل عوض شود</h2>
+<p class="lead">هر شغل مجموعه‌ای از وظیفه‌هاست. مدل ممکن است پیش‌نویس گزارش را بنویسد، ولی گفتگو با مشتری ناراضی و پاسخگویی همچنان با شماست.</p><div class="desk"><div><i>۱</i><div><b>۳۹٪ مهارت‌های اصلی تا ۲۰۳۰ عوض می‌شود</b><small>برآورد کارفرمایان در گزارش آینده‌ی شغل‌ها، مجمع جهانی اقتصاد، ژانویه‌ی ۲۰۲۵.</small></div></div>
+<div><i>۲</i><div><b>۱۷۰ میلیون شغل تازه، ۹۲ میلیون شغل ازدست‌رفته</b><small>پیش‌بینی همان گزارش تا ۲۰۳۰، از همه‌ی روندها با هم، نه فقط هوش مصنوعی.</small></div></div></div><p class="small muted" style="margin-top:12px">این‌ها نتیجه‌ی نظرسنجی و پیش‌بینی‌اند؛ ممکن است غلط از آب دربیایند.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-value" data-nav="ارزش مهارت‌ها">
+  <div class="wrap">
+    <div class="kick">ارزش مهارت‌ها</div>
+    <h2>چه چیزی ارزان می‌شود، چه چیزی باارزش؟</h2>
+<div class="mapr"><div><b>ارزان‌تر می‌شود</b><small>نوشتن پیش‌نویس، ترجمه‌ی معمولی، کد ساده، خلاصه کردن، حفظ بودن دستورها.</small></div>
+<div><b>باارزش‌تر می‌شود</b><small>تعریف درست مسئله، تشخیص جواب خوب از بد، شناخت مشتری و سازمان، مسئولیت پذیرفتن.</small></div>
+<div><b>هنوز لازم است</b><small>دانش پایه‌ی کار خودتان؛ بدون آن نمی‌توانید خروجی مدل را بسنجید.</small></div></div><div class="note"><b>دام مهم</b>اگر همه‌ی تمرین را به مدل بسپارید، همان مهارتی ضعیف می‌شود که برای بازبینی لازم دارید. گاهی اول خودتان فکر کنید، بعد با جواب مدل مقایسه کنید.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-me" data-nav="استراتژی شخصی">
+  <div class="wrap">
+    <div class="kick">استراتژی شخصی</div>
+    <h2>چهار تصمیمی که در هر آینده‌ای به درد می‌خورد</h2>
+<ol class="todo"><li><div><b>مفهوم یاد بگیرید، نه دکمه</b><br><span class="muted">زمینه، ابزار، مجوز و بررسی در هر سه ابزار یکی است.</span></div></li>
+<li><div><b>در یک حوزه عمیق بمانید</b><br><span class="muted">تخصص شماست که اشتباه مدل را می‌بیند.</span></div></li>
+<li><div><b>هر هفته یک کار واقعی را امتحان کنید</b><br><span class="muted">کاری که امروز نشد، سه ماه دیگر دوباره.</span></div></li>
+<li><div><b>دانش کارتان را بنویسید</b><br><span class="muted">فایل مرتب را هر مدلی می‌خواند (درس ۱۶).</span></div></li></ol>
+  </div>
+</section>
+
+<section class="slide" id="s-team" data-nav="استراتژی تیمی">
+  <div class="wrap">
+    <div class="kick">استراتژی تیمی</div>
+    <h2>پنج قاعده برای تیم</h2>
+<ol class="todo"><li><div><b>به یک فروشنده قفل نشوید</b><br><span class="muted">دستورالعمل و مستندات را در فایل متنی نگه دارید، نه فقط داخل یک محصول.</span></div></li>
+<li><div><b>از کار کم‌خطر شروع کنید</b><br><span class="muted">پیش‌نویس و تحلیل، پیش از ارسال و پرداخت.</span></div></li>
+<li><div><b>برای هر خروجی یک مسئول انسانی بگذارید</b><br><span class="muted">«مدل گفت» جواب مشتری نیست (درس ۳۱).</span></div></li>
+<li><div><b>نمونه‌های آزمون نگه دارید</b><br><span class="muted">ده کار واقعی با جواب درست؛ هر مدل تازه را با همان بسنجید.</span></div></li>
+<li><div><b>وقت آزادشده را از پیش خرج کنید</b><br><span class="muted">بگویید صرف چه می‌شود؛ وگرنه فقط حجم خروجی زیاد می‌شود.</span></div></li></ol>
+  </div>
+</section>
+
+<section class="slide alt" id="s-game" data-nav="بازی: شرط خوب؟">
+  <div class="wrap">
+    <div class="kick">اول حدس بزنید</div>
+    <h2>شرط خوب یا شرط بد؟</h2>
+<div class="demo" id="g1" aria-label="بازی شرط خوب یا بد"></div>
+  </div>
+</section>
+
+<section class="slide" id="s-plan" data-nav="برنامه‌ی ۹۰روزه">
+  <div class="wrap">
+    <div class="kick">برنامه‌ی ۹۰روزه</div>
+    <h2>سه ماه، سه خروجی</h2>
+<table class="cmp"><thead><tr><th>ماه</th><th>چه می‌کنید</th><th>خروجی</th></tr></thead><tbody><tr><td><b>اول</b></td><td>یک کار تکراری را با مدل انجام دهید و وقتش را بسنجید</td><td>یک درخواست آزموده‌شده و عدد واقعی</td></tr>
+<tr><td><b>دوم</b></td><td>دانش همان کار را در یک پوشه بنویسید</td><td>فایل دستورالعمل و نمونه‌ی خوب</td></tr>
+<tr><td><b>سوم</b></td><td>به یک همکار یاد بدهید و با هم بازبینی کنید</td><td>روال مشترک تیم</td></tr></tbody></table><div class="ask good">من در واحد [نام واحد] کار می‌کنم و این سه کار بیشترین وقتم را می‌گیرد: […]. یک برنامه‌ی ۹۰روزه پیشنهاد بده که هر ماه یک خروجی قابل بررسی داشته باشد. بگو کدام فرضت اگر غلط باشد، برنامه را عوض می‌کند.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-review">
+  <div class="wrap">
+    <div class="kick">به‌روز ماندن</div>
+    <h2>هر سه ماه یک بار، نه هر روز</h2>
+<ul class="goals"><li><span><b>نمونه‌های آزمونتان را</b> با مدل تازه اجرا کنید؛ بهتر از خواندن ده خبر است.</span></li>
+<li><span><b>بپرسید:</b> چه کاری قبلاً نمی‌شد و حالا می‌شود؟</span></li>
+<li><span><b>خبرها را با یک سؤال بخوانید:</b> چه کسی اندازه گرفته، و از گفتنش چه سودی می‌برد؟</span></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz" data-nav="آزمونک">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۱ از ۳</div>
+<div class="quiz"><div class="q" data-a="1"><b>«افق زمانی یک ایجنت پنج ساعت است» یعنی چه؟</b><div class="opts"><button class="o" type="button">پنج ساعت بی‌وقفه کار می‌کند</button><button class="o" type="button">کاری را که برای متخصص پنج ساعت طول می‌کشد، حدود نیمی از وقت‌ها درست تمام می‌کند</button><button class="o" type="button">هر کاری را در پنج ساعت تمام می‌کند</button></div><div class="fb">ساعت، زمان کار انسان است و احتمال موفقیت ۵۰٪؛ پس بازبینی لازم است.</div></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz2">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۲ از ۳</div>
+<div class="quiz"><div class="q" data-a="1"><b>کدام سرمایه‌گذاری با عوض شدن مدل بیشتر می‌ماند؟</b><div class="opts"><button class="o" type="button">حفظ کردن جای دکمه‌های یک برنامه</button><button class="o" type="button">مستندات مرتب و نمونه‌های آزمون کار خودتان</button><button class="o" type="button">خرید اشتراک پنج‌ساله‌ی یک ابزار</button></div><div class="fb">فایل متنی و معیار سنجش را با هر مدلی می‌شود به کار برد.</div></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz3">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۳ از ۳</div>
+<div class="quiz"><div class="q" data-a="2"><b>چرا بهتر است گاهی کاری را بدون مدل انجام دهیم؟</b><div class="opts"><button class="o" type="button">چون مدل همیشه غلط می‌گوید</button><button class="o" type="button">چون سریع‌تر است</button><button class="o" type="button">تا مهارتی که برای سنجیدن خروجی لازم است، ضعیف نشود</button></div><div class="fb">بدون دانش پایه، اشتباه روانِ مدل را نمی‌بینید.</div></div></div><p class="muted" style="margin-top:14px"><span class="score" id="score"></span></p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-words" data-nav="واژه‌نامه">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۱ از ۱</div>
+    <h2>واژه‌های این درس</h2>
+<div class="gl"><div><b>افق زمانی <i>Time Horizon</i></b><p>طول کاری، بر حسب زمان متخصص انسانی، که ایجنت با احتمال ۵۰٪ تنها تمام می‌کند.</p><details name="s-words"><summary>بیشتر</summary><p>این عدد مدت کار کردن خود ایجنت نیست. ایجنت ممکن است همان کار را در چند دقیقه تمام کند یا شکست بخورد.</p></details></div><div><b>وابستگی به فروشنده <i>Vendor Lock-in</i></b><p>وقتی عوض کردن ابزار آن‌قدر سخت است که مجبورید بمانید.</p><details name="s-words"><summary>بیشتر</summary><p>اگر همه‌ی دستورالعمل‌ها و تاریخچه فقط داخل یک محصول باشد، گرفتارش شده‌اید. فایل متنی در پوشه‌ی خودتان این وابستگی را کم می‌کند.</p></details></div><div><b>نمونه‌های آزمون <i>Evals</i></b><p>چند کار واقعی با جواب درست، برای مقایسه‌ی مدل‌ها یا درخواست‌ها.</p><details name="s-words"><summary>بیشتر</summary><p>ده نمونه از کار خودتان، از جدول‌های امتیاز عمومی به تصمیم شما نزدیک‌تر است.</p></details></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-more" data-nav="مطالعه‌ی بیشتر">
+  <div class="wrap">
+    <div class="kick">برای مطالعه‌ی بیشتر</div>
+    <h2>اگر خواستید عمیق‌تر شوید</h2>
+<ul class="more"><li><a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" target="_blank" rel="noopener"><b dir="auto">Measuring AI Ability to Complete Long Tasks</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>تعریف افق زمانی و روند شش‌ساله.</small></a></li>
+<li><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener"><b dir="auto">METR Q4 2026 capability update</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>برآورد تازه، ضعف قضاوت، و محدودیت‌های اندازه‌گیری.</small></a></li>
+<li><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/3-skills-outlook/" target="_blank" rel="noopener"><b dir="auto">Future of Jobs Report 2025: Skills outlook</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>پیش‌بینی کارفرمایان درباره‌ی مهارت‌ها تا ۲۰۳۰.</small></a></li></ul>
+  </div>
+</section>
+
+<section class="slide alt" id="s-next" data-nav="پایان درس">
+  <div class="wrap">
+    <div class="kick">پایان درس ۳۳</div>
+    <h2>خلاصه در یک جمله</h2>
+<div class="key">ابزار عوض می‌شود؛ قضاوت، دانش کار و مستندات شما می‌ماند. کوچک شروع کنید، نتیجه را بسنجید و هر سه ماه دوباره نگاه کنید.</div>
+    <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn y" id="doneBtn" type="button">این درس را خواندم</button>
+      <a class="btn" href="../index.html#toc">بازگشت به فهرست</a>
+    </div>
+    <div class="pn" id="pn"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">درس ۳۳ از خودآموز کاربردی هوش مصنوعی. نام محصول‌ها و عددها مربوط به دی ۱۴۰۵ است و ممکن است تغییر کند.</div></footer>
+
+<div class="pbar" role="toolbar" aria-label="کنترل ارائه">
+  <button class="btn" id="pprev" type="button">قبلی</button>
+  <span class="cnt" id="pcnt"></span>
+  <div class="track"><i id="ptrack"></i></div>
+  <button class="btn" id="pfs" type="button">تمام‌صفحه</button>
+  <button class="btn" id="pexit" type="button">خروج</button>
+  <button class="btn main" id="pnext" type="button">بعدی</button>
+</div>
+
+<script src="../assets/site.js"></script>
+<script>
+{
+  const fa = window.COURSE.fa;
+  const $ = id => document.getElementById(id);
+  // ---- guess-first card game: one case at a time, answer first, then the reason
+  const game = (id, items, opts, cls) => {
+    const el = $(id), ans = {}; let c = 0;
+    el.innerHTML = `<div class="dh"><b data-no></b><span class="small muted" data-sc></span></div><div class="ptask" data-t></div><div class="${cls}" data-o></div><div class="why" data-w aria-live="polite" hidden></div><div class="pnav"><button class="btn" type="button" data-pv>قبلی</button><button class="btn y" type="button" data-nx>مورد بعدی</button></div>`;
+    const q = s => el.querySelector(s);
+    const paint = () => {
+      const it = items[c], g = ans[c], n = Object.keys(ans).length, ok = Object.entries(ans).filter(([i, v]) => v === items[i].a).length;
+      q("[data-no]").textContent = `مورد ${fa(c + 1)} از ${fa(items.length)}`;
+      q("[data-sc]").textContent = n ? `درست: ${fa(ok)} از ${fa(n)}` : "اول خودتان انتخاب کنید.";
+      q("[data-t]").textContent = it.t;
+      q("[data-o]").innerHTML = opts.map(([k, t]) => `<button type="button" data-y="${k}" class="${g ? (k === it.a ? "best" : k === g ? "miss" : "") : ""}"${g ? " disabled" : ""}>${t}</button>`).join("");
+      const w = q("[data-w]"); w.hidden = !g; w.innerHTML = g ? `<b>${g === it.a ? "درست است." : "نه."}</b>${it.w}` : "";
+      q("[data-pv]").disabled = c === 0;
+      q("[data-nx]").textContent = c === items.length - 1 ? "از اول" : "مورد بعدی";
+    };
+    el.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.y && !ans[c]) ans[c] = b.dataset.y;
+      else if ("pv" in b.dataset) c = Math.max(0, c - 1);
+      else if ("nx" in b.dataset) c = (c + 1) % items.length;
+      paint();
+    });
+    paint();
+  };
+
+
+  game("g1", [
+    { t: "نوشتن روال‌های کاری تیم در فایل‌های متنی ساده.", a: "g", w: "هر مدلی آن را می‌خواند، و حتی بدون هوش مصنوعی هم برای همکار تازه به درد می‌خورد." },
+    { t: "صبر کردن تا ابزارها «کامل» شوند و بعد شروع کردن.", a: "b", w: "سنجیدن خروجی مهارتی است که با تمرین می‌آید. با کار کم‌خطر، هزینه‌ی شروع امروز کم است." },
+    { t: "واگذاری کامل پاسخ به مشتری به ایجنت، چون «سال بعد عالی می‌شود».", a: "b", w: "برای توانایی امروز تصمیم بگیرید. فعلاً پیش‌نویس با مدل، ارسال با انسان." },
+    { t: "نگه داشتن ده نمونه‌ی واقعی برای آزمودن هر مدل تازه.", a: "g", w: "با هر تغییر مدل دوباره به کار می‌آید و شما را از تبلیغات بی‌نیاز می‌کند." },
+    { t: "ساختن همه‌ی روال‌ها فقط با امکانات خاص یک محصول.", a: "b", w: "اگر قیمت یا قاعده‌اش عوض شود، گیر می‌افتید. اصل دانش را بیرون از محصول نگه دارید." },
+    { t: "عمیق‌تر شدن در تخصص خودتان، کنار یاد گرفتن ابزار.", a: "g", w: "هرچه خروجی ارزان‌تر شود، تشخیص خروجی خوب مهم‌تر می‌شود." }
+  ], [["g", "شرط خوب"], ["b", "شرط بد"]], "yn");
+}
+</script>
+</body>
+</html>

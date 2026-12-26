@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درس ۸: وب، دسکتاپ، خط فرمان و API</title>
+<meta name="claude:search" content="Lesson 8 of a Persian AI fundamentals course: choosing where to use a model. Three questions pick the environment; web and mobile, the desktop app, the terminal, cloud sessions and the API are compared by file access, what happens when the laptop closes, and payment. Has a choose-the-environment game, ChatGPT and Gemini equivalents, and what sets model knowledge, web search and deep research apart. Readable lesson and slide deck with a quiz and glossary.">
+<link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/look.js"></script>
+<style>
+.ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
+.yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
+.yn button,.gopts button{border-radius:12px;padding:12px 10px;background:var(--panel);border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;color:inherit;line-height:1.5}
+.yn button:disabled,.gopts button:disabled{cursor:default}
+.yn .best,.gopts .best{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:var(--ok)}
+.yn .miss,.gopts .miss{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border-color:var(--bad)}
+.gopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:600px){.gopts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.why{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel);font-size:15px;line-height:1.8}
+.why b{display:block}
+.pnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.simm{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14.5px;color:var(--slate)}
+.simm b{color:var(--ink)}
+.ptabs{display:flex;flex-wrap:wrap;gap:6px}
+.ptabs button{min-height:40px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:14px;font-weight:700}
+.ptabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.five5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:600px){.five5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.desk{display:grid;gap:6px;margin-top:16px}
+.desk > div{display:grid;grid-template-columns:minmax(0,34px) minmax(0,1fr);gap:12px;align-items:start;padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.desk > div > i{font-style:normal;font-weight:700;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--panel2)}
+.desk > div.y > i{background:var(--yellow);color:var(--on-yellow)}
+.desk b{display:block}
+.desk small{display:block;color:var(--slate);font-size:14px;text-align:justify}
+.cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.cmp th{font-size:13px;color:var(--slate)}
+</style>
+</head>
+<body data-lesson="08">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i>ه</i>خودآموز کاربردی هوش مصنوعی</a>
+    <span class="sp"></span>
+    <button class="btn" data-present type="button">حالت ارائه</button>
+  </div>
+</header>
+
+<main>
+<section class="slide" id="s-intro" data-nav="شروع">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="../index.html#ch3">فصل ۳: محیط‌ها و هارنس</a><span>·</span><span>درس ۸ از ۳۱</span></div>
+      <h1 style="margin-top:12px">این کار را در کدام محیط انجام بدهم؟</h1>
+      <p class="lead">به Claude می‌شود از سایت، موبایل، اپ دسکتاپ، خط فرمان یا API رسید. مدل‌ها یکی‌اند، ولی هر محیط هارنس خودش را دارد (درس ۷) و به چیزهای متفاوتی دسترسی دارد. این درس کمک می‌کند برای هر کار محیط درست را انتخاب کنید.</p>
+      <div class="meta"><span class="pill">حدود ۱۵ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز: درس ۷</span></div>
+    </div>
+    <div class="key" style="margin-top:24px">پاسخ کوتاه این درس: برای پرسش و نوشتن، سایت یا موبایل کافی است. برای کار روی فایل‌های کامپیوترتان، اپ دسکتاپ. برای پروژه‌ی کدنویسی، Claude Code. برای کاری که باید داخل نرم‌افزار خودتان یا خودکار انجام شود، API.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-goals">
+  <div class="wrap">
+    <div class="kick">در این درس</div>
+    <h2>پنج چیزی که یاد می‌گیرید</h2>
+<ul class="goals"><li><span>سه پرسشی که محیط درست را مشخص می‌کند</span></li>
+<li><span>هر محیط به چه چیزی دسترسی دارد و به چه چیزی نه</span></li>
+<li><span>کدام کار با بستن لپ‌تاپ متوقف می‌شود و کدام ادامه پیدا می‌کند</span></li>
+<li><span>معادل هر محیط در ChatGPT، Codex و Antigravity</span></li>
+<li><span>فرق «مدل می‌داند»، «مدل جستجو کرد» و «پژوهش عمیق»</span></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-three" data-nav="سه پرسش">
+  <div class="wrap">
+    <div class="kick">نقشه‌ی انتخاب</div>
+    <h2>سه پرسش پیش از انتخاب محیط</h2>
+<ol class="todo"><li><div><b>داده‌ی کار کجاست؟</b><br><span class="muted">در ذهن خودتان، در یک فایل، در یک پوشه‌ی بزرگ، یا در سرویسی مثل Gmail؟</span></div></li>
+<li><div><b>خروجی کجا باید برود؟</b><br><span class="muted">متنی که کپی می‌کنید، یا فایل‌هایی که باید سر جایشان عوض شوند؟</span></div></li>
+<li><div><b>شما کنارش هستید؟</b><br><span class="muted">کار چنددقیقه‌ای زیر نظر شماست، یا کار بلندی که باید بدون شما ادامه پیدا کند؟</span></div></li></ol>
+  </div>
+</section>
+
+<section class="slide alt" id="s-web" data-nav="سایت و موبایل">
+  <div class="wrap">
+    <div class="kick">محیط ۱</div>
+    <h2>سایت و موبایل: گفتگو، بدون دسترسی به کامپیوتر</h2>
+<p class="lead">سایت claude.ai و اپ موبایل برای پرسیدن، نوشتن، خلاصه کردن و کار روی چند فایل پیوست است. جستجوی وب، پروژه و اتصال‌دهنده‌ها هم دارد.</p><ul class="goals"><li><span><b>می‌بیند:</b> پیام شما، فایلی که پیوست کرده‌اید، دانش پروژه، سرویسی که وصل کرده‌اید.</span></li>
+<li><span><b>نمی‌بیند:</b> فایل‌های کامپیوترتان، تا وقتی خودتان پیوست نکنید.</span></li>
+<li><span><b>موبایل:</b> برای پرسش سریع، گفتگوی صوتی و عکس گرفتن از سند مناسب است.</span></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-desk" data-nav="اپ دسکتاپ">
+  <div class="wrap">
+    <div class="kick">محیط ۲</div>
+    <h2>اپ دسکتاپ Claude: دسترسی به همین کامپیوتر</h2>
+<p class="lead">اپ دسکتاپ همان گفتگو را دارد، به‌اضافه‌ی چیزی که مرورگر نمی‌تواند بدهد: دسترسی به پوشه‌ها و برنامه‌های همین کامپیوتر، با اجازه‌ی شما. سه بخش دارد:</p><div class="mapr"><div><b>گفتگو <span class="en">Chat</span></b><small>همان گفتگوی سایت، با میان‌بر سریع و امکان وصل شدن به برنامه‌های کامپیوتر.</small></div>
+<div><b>سپردن کار <span class="en">Cowork</span></b><small>کار چندمرحله‌ای روی فایل‌ها را به Claude می‌سپارید: مرتب کردن پوشه، ساختن گزارش از چند سند.</small></div>
+<div><b>کد <span class="en">Code</span></b><small>همان Claude Code با پنجره و دکمه، برای کار روی پوشه‌ی یک پروژه.</small></div></div><p class="small muted" style="margin-top:12px">بخش Cowork در سایت و موبایل هم هست، ولی برای رسیدن به پوشه‌های کامپیوترتان، اپ دسکتاپ باید روی آن باز باشد.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-desk-gpt">
+  <div class="wrap">
+    <div class="kick">محیط ۲ · ChatGPT</div>
+    <h2>اپ دسکتاپ ChatGPT: گفتگو و Codex در یک برنامه</h2>
+<p class="lead">این اپ هم با اجازه‌ی شما به پوشه‌های همین کامپیوتر می‌رسد. دو بخش اصلی دارد:</p><div class="mapr"><div><b>گفتگو <span class="en">Chat</span></b><small>پرسش و نوشتن، و کار چندمرحله‌ای روی فایل و سند. بخش جداگانه‌ی Work از آذر ۱۴۰۵ در همین گفتگو ادغام شده است.</small></div>
+<div><b>کد <span class="en">Codex</span></b><small>کار روی پوشه‌ی پروژه و کد: می‌خواند، ویرایش و اجرا می‌کند. تاریخچه‌اش از گفتگوهای ChatGPT جداست.</small></div></div><p style="margin-top:14px">سایت و موبایل ChatGPT فایل‌های کامپیوترتان را مستقیم نمی‌بینند. فایل پیوست‌شده هم یک کپی است؛ برای عوض شدن اصل فایل، اپ دسکتاپ لازم است.</p><p class="small muted" style="margin-top:12px">از راهنمای OpenAI، دی ۱۴۰۵. ادغام Work مرحله‌به‌مرحله به اشتراک‌ها می‌رسد. نام Agent mode را در آموزش‌های قدیمی می‌بینید؛ دیگر در دسترس نیست.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-desk-ag">
+  <div class="wrap">
+    <div class="kick">محیط ۲ · Antigravity</div>
+    <h2>اپ Antigravity: چند ایجنت، یک میز فرمان</h2>
+<p class="lead">برنامه‌ی دسکتاپ Google برای سپردن کار به ایجنت‌ها روی پوشه‌های کامپیوترتان؛ روی ویندوز، مک و لینوکس. در تنظیمات، دو چیدمان دارد:</p><div class="mapr"><div><b>کار دانشی <span class="en">Knowledge Work</span></b><small>ساده‌شده برای غیربرنامه‌نویس‌ها: گفتگو، سند و پوشه‌ی خروجی. نزدیک‌ترین معادل Cowork.</small></div>
+<div><b>مهندسی نرم‌افزار <span class="en">Software Engineering</span></b><small>همان برنامه با خط فرمان، گیت و مقایسه‌ی تغییرها. معادل Claude Code و Codex.</small></div></div><p style="margin-top:14px">در Antigravity هم «پروژه» <span class="en">Project</span> داریم: مجموعه‌ای از پوشه‌ها که محدوده‌ی کار ایجنت را مشخص می‌کند.</p><p class="small muted" style="margin-top:12px">از مستندات Antigravity، دی ۱۴۰۵. چیدمان کار دانشی فقط در حساب شخصی Google هست.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-artifact">
+  <div class="wrap">
+    <div class="kick">یک نام، دو معنی</div>
+    <h2>«آرتیفکت» در Claude و Antigravity یکی نیست</h2>
+<div class="two"><div class="card"><h3><i class="lg lg-claude" aria-hidden="true"></i>Claude</h3><p>خود محصول کار است: صفحه، سند یا نموداری که کنار گفتگو ساخته می‌شود و می‌توانید به دیگران بدهید.</p></div><div class="card"><h3><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</h3><p>بیشتر مدرک کار ایجنت است: برنامه‌ی پیشنهادی، فهرست تغییرها، عکس و فیلم مرورگر. روی آن نظر می‌گذارید و ایجنت اصلاح می‌کند.</p></div></div><p style="margin-top:14px">نزدیک‌ترین معادل نوع اول در ChatGPT بخش Canvas است: فضایی کنار گفتگو برای نوشتن سند و کد.</p><div class="ask good">پیش از شروع، برنامه‌ی کارت را بنویس تا رویش نظر بدهم. بعد از کار هم نشان بده چه چیزی عوض شد و از کجا مطمئن شدی درست کار می‌کند.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-cli" data-nav="خط فرمان">
+  <div class="wrap">
+    <div class="kick">محیط ۳</div>
+    <h2>خط فرمان و ویرایشگر کد</h2>
+<p class="lead">«خط فرمان» <span class="en">Terminal</span> پنجره‌ای است که به‌جای کلیک، در آن دستور می‌نویسید. Claude Code در آن روی پوشه‌ی پروژه کار می‌کند: فایل می‌خواند، ویرایش می‌کند و دستور اجرا می‌کند. افزونه‌اش برای ویرایشگرهایی مثل VS Code هم هست.</p>
+<div class="note"><b>اگر برنامه‌نویس نیستید</b>به خط فرمان نیازی ندارید. بخش Code در اپ دسکتاپ همان موتور را با ظاهر گرافیکی دارد. خط فرمان بیشتر برای کار روی سرور و خودکارسازی با اسکریپت است.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-cloud" data-nav="جلسه‌ی ابری">
+  <div class="wrap">
+    <div class="kick">محیط ۴</div>
+    <h2>جلسه‌ی ابری: کار بدون روشن ماندن کامپیوتر</h2>
+<p class="lead">در «جلسه‌ی ابری» <span class="en">Cloud Session</span>، ‏Claude Code روی کامپیوتری در سرور اجرا می‌شود، نه روی دستگاه شما. لپ‌تاپ را می‌بندید و کار ادامه پیدا می‌کند؛ از موبایل هم می‌توانید سر بزنید.</p><ul class="goals"><li><span><b>به‌درد می‌خورد برای:</b> کار بلندی که لازم نیست مدام راهنمایی‌اش کنید.</span></li>
+<li><span><b>محدودیت:</b> فایل‌های کامپیوتر شما را نمی‌بیند؛ پروژه باید جایی مثل GitHub باشد.</span></li>
+<li><span><b>کار زمان‌بندی‌شده:</b> می‌شود خواست کاری هر روز یا هر هفته خودش اجرا شود.</span></li>
+<li><span><b>در ابزارهای دیگر:</b> Codex Cloud در ChatGPT و Remote Agents در Antigravity همین کار را می‌کنند.</span></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-api" data-nav="API">
+  <div class="wrap">
+    <div class="kick">محیط ۵</div>
+    <h2>API: مدل بدون هارنس</h2>
+<p class="lead">در API، نرم‌افزار شما مستقیم با مدل حرف می‌زند. نه تاریخچه‌ای نگه داشته می‌شود، نه صفحه‌ای هست؛ هرچه لازم است خودتان می‌سازید.</p>
+<p>به‌درد کاری می‌خورد که باید داخل نرم‌افزار سازمان یا هزاران بار خودکار انجام شود: مثلاً برچسب زدن هر تیکت پشتیبانی به‌محض رسیدن. درس ۹ آن را از نزدیک نشان می‌دهد.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-table" data-nav="مقایسه">
+  <div class="wrap">
+    <div class="kick">یک نگاه</div>
+    <h2>پنج محیط کنار هم</h2>
+<table class="cmp"><thead><tr><th>محیط</th><th>فایل‌های کامپیوتر شما</th><th>با بستن لپ‌تاپ</th><th>پرداخت</th></tr></thead><tbody><tr><td>سایت و موبایل</td><td>فقط پیوست</td><td>گفتگو روی سرور می‌ماند</td><td>اشتراک، یا رایگان با سقف کمتر</td></tr>
+<tr><td>اپ دسکتاپ</td><td>بله، با اجازه</td><td>کار روی فایل‌های محلی متوقف می‌شود</td><td>اشتراک؛ گفتگو رایگان هم دارد</td></tr>
+<tr><td>Claude Code در خط فرمان</td><td>بله، پوشه‌ی پروژه</td><td>متوقف می‌شود</td><td>اشتراک یا API</td></tr>
+<tr><td>جلسه‌ی ابری</td><td>نه؛ پروژه از GitHub</td><td>ادامه پیدا می‌کند</td><td>اشتراک</td></tr>
+<tr><td>API</td><td>هرچه نرم‌افزارتان بفرستد</td><td>بسته به سرور خودتان</td><td>به‌ازای توکن</td></tr></tbody></table><p class="small muted" style="margin-top:12px">مصرف سایت، دسکتاپ و Claude Code از یک سقف مشترک کم می‌شود (درس ۱۴)؛ ChatGPT و Codex هم در اشتراک‌های Plus و Pro یک سقف مشترک دارند. از مستندات Anthropic و OpenAI، دی ۱۴۰۵.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-pick" data-nav="بازی: کدام محیط؟">
+  <div class="wrap">
+    <div class="kick">اول حدس بزنید</div>
+    <h2>برای این کار، کدام محیط؟</h2>
+<div class="demo" id="g1" aria-label="بازی انتخاب محیط"></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-others" data-nav="ChatGPT و Antigravity">
+  <div class="wrap">
+    <div class="kick">ابزارهای دیگر</div>
+    <h2>هر محیط، در محصول‌های سه شرکت</h2>
+<table class="cmp"><thead><tr><th>محیط</th><th>Anthropic</th><th>OpenAI</th><th>Google</th></tr></thead><tbody><tr><td><b>سایت و موبایل</b></td><td><i class="lg lg-claude" aria-hidden="true"></i>Claude</td><td><i class="lg lg-openai" aria-hidden="true"></i>ChatGPT</td><td><i class="lg lg-gemini" aria-hidden="true"></i>Gemini</td></tr>
+<tr><td><b>کار روی پوشه و کد</b></td><td><i class="lg lg-claudecode" aria-hidden="true"></i>اپ دسکتاپ، بخش Code</td><td><i class="lg lg-codex" aria-hidden="true"></i>اپ دسکتاپ ChatGPT، بخش Codex</td><td><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</td></tr>
+<tr><td><b>خط فرمان</b></td><td><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code</td><td><i class="lg lg-codex" aria-hidden="true"></i>Codex CLI</td><td><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity CLI</td></tr>
+<tr><td><b>اجرای ابری</b></td><td><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code در وب</td><td><i class="lg lg-codex" aria-hidden="true"></i>Codex Cloud</td><td><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity در وب، با Remote Agents</td></tr>
+<tr><td><b>API</b></td><td><i class="lg lg-claude" aria-hidden="true"></i>Claude API</td><td><i class="lg lg-openai" aria-hidden="true"></i>OpenAI API</td><td><i class="lg lg-gemini" aria-hidden="true"></i>Gemini API</td></tr></tbody></table><p class="small muted" style="margin-top:12px">دی ۱۴۰۵. Antigravity CLI جانشین Gemini CLI است. این نام‌ها زیاد عوض می‌شوند؛ سه پرسش اول درس برای همه‌شان کار می‌کند.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-src" data-nav="جستجو و پژوهش">
+  <div class="wrap">
+    <div class="kick">جواب از کجا آمده؟</div>
+    <h2>«می‌داند» با «جستجو کرد» فرق دارد</h2>
+<p class="lead">در همه‌ی محیط‌ها، جواب ممکن است از سه جای مختلف بیاید و اعتبارشان یکی نیست:</p><div class="mapr"><div><b>مدل می‌داند</b><small>از آموزش یادش مانده؛ ممکن است قدیمی یا ساختگی باشد (درس ۱).</small></div>
+<div><b>مدل جستجو کرد</b><small>چند صفحه را همین حالا خوانده و باید پیوند بدهد. پیوند را باز کنید.</small></div>
+<div><b>پژوهش عمیق <span class="en">Research</span></b><small>چند دقیقه یا بیشتر در منابع زیاد می‌گردد و گزارش می‌نویسد.</small></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-src2">
+  <div class="wrap">
+    <div class="kick">کی کدام؟</div>
+    <h2>جستجوی ساده یا پژوهش عمیق؟</h2>
+<div class="two"><div class="card"><h3>جستجوی ساده، وقتی…</h3><p>جواب در یکی دو صفحه پیدا می‌شود: ساعت کار یک اداره، قیمت یک اشتراک، تاریخ یک رویداد.</p></div><div class="card"><h3>پژوهش عمیق، وقتی…</h3><p>باید چند منبع را کنار هم بگذارید: مقایسه‌ی پنج نرم‌افزار، مرور قوانین یک حوزه. وقت و سقف بیشتری مصرف می‌کند.</p></div></div>
+<div class="ask good">سه نرم‌افزار حسابداری ابری را برای شرکتی ۳۰ نفره مقایسه کن: قیمت، پشتیبانی فارسی، خروجی اکسل. برای هر ادعا پیوند صفحه‌ی رسمی را بده و هر جا منبع رسمی پیدا نکردی، صریح بگو.</div>
+<p class="small muted" style="margin-top:12px">ChatGPT و Gemini هم حالت مشابهی دارند که معمولاً با نام Deep Research دیده می‌شود.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-src-on">
+  <div class="wrap">
+    <div class="kick">روشن کردن</div>
+    <h2>پژوهش عمیق خودش روشن نمی‌شود</h2>
+    <p class="lead">جستجوی ساده را معمولاً خود مدل هر وقت لازم بداند به کار می‌برد. پژوهش عمیق را باید پیش از فرستادن پیام انتخاب کنید:</p>
+<table class="cmp"><thead><tr><th>برنامه</th><th>مسیر</th><th>نکته</th></tr></thead><tbody>
+<tr><td><i class="lg lg-claude" aria-hidden="true"></i>Claude</td><td>دکمه‌ی +، بعد Research</td><td>فقط در اشتراک پولی؛ جستجوی وب هم باید روشن باشد.</td></tr>
+<tr><td><i class="lg lg-openai" aria-hidden="true"></i>ChatGPT</td><td>دکمه‌ی +، بعد Deep research</td><td>اگر نبود، اول حالت Instant را انتخاب کنید.</td></tr>
+<tr><td><i class="lg lg-gemini" aria-hidden="true"></i>Gemini</td><td>دکمه‌ی Tools، بعد Deep Research</td><td>در اندروید از Add files؛ در دسترس بودنش به اشتراک بستگی دارد.</td></tr>
+</tbody></table>
+<p class="small muted" style="margin-top:12px">از راهنمای رسمی هر سه شرکت، دی ۱۴۰۵. جای دکمه‌ها گاهی عوض می‌شود. در مستندات Antigravity چنین حالتی پیدا نکردیم؛ برای پژوهش، از اپ Gemini استفاده کنید.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-src3">
+  <div class="wrap">
+    <div class="kick">یک عادت مهم</div>
+    <h2>پیوند داشتن یعنی درست بودن؟ نه</h2>
+<p class="lead">گاهی پیوند درست است، ولی صفحه چیز دیگری می‌گوید. برای ادعایی که قرار است به آن تکیه کنید، سه چیز را در خود صفحه ببینید:</p><ol class="todo"><li><div><b>همان ادعا در متن هست؟</b><br><span class="muted">با جستجوی یک عدد یا کلمه‌ی کلیدی در صفحه.</span></div></li>
+<li><div><b>تاریخ صفحه کی است؟</b><br><span class="muted">قیمت و قانون زود عوض می‌شود.</span></div></li>
+<li><div><b>نویسنده کیست؟</b><br><span class="muted">سایت رسمی، یا وبلاگی که از جای دیگری نقل کرده؟</span></div></li></ol>
+  </div>
+</section>
+
+<section class="slide" id="s-ver" data-nav="«صحت‌سنجی شد»">
+  <div class="wrap">
+    <div class="kick">گزارش‌های تازه</div>
+    <h2>مدل نوشته «سه بار صحت‌سنجی شد»؛ یعنی چه؟</h2>
+    <p class="lead">این جمله ممکن است نتیجه‌ی یکی از سه کار متفاوت باشد. از ضعیف به قوی:</p>
+<ol class="todo">
+<li><div><b>بازخوانی خودش</b><br><span class="muted">مدل در فکر درونی‌اش جواب را دوباره مرور می‌کند. ضعیف‌ترین نوع؛ ممکن است همان اشتباه را دوباره نبیند.</span></div></li>
+<li><div><b>بررسی با ابزار</b><br><span class="muted">کد را اجرا می‌کند، جمع را دوباره با کد می‌زند یا صفحه‌ی منبع را باز می‌کند. نتیجه از بیرون مدل می‌آید.</span></div></li>
+<li><div><b>بازبین جدا</b><br><span class="muted">مدل دیگری با میز خالی، بی‌خبر از گفتگوی قبلی، جواب را بررسی می‌کند. معمولاً «زیرعامل» <span class="en">Subagent</span> نام دارد (درس ۲۳).</span></div></li>
+</ol>
+  </div>
+</section>
+
+<section class="slide alt" id="s-ver2">
+  <div class="wrap">
+    <div class="kick">چه کسی دستورش را داده؟</div>
+    <h2>«بررسی کردم» خودش هم یک متن است</h2>
+    <p class="lead">این بررسی‌ها از سه جا می‌آید: عادتی که مدل در آموزش یاد گرفته، دستوری که سازنده در هارنس گذاشته، یا درخواست خود شما. ولی جمله‌ی «سه بار بررسی شد» را هم مدل نوشته و ممکن است دقیق نباشد. مدرک بخواهید:</p>
+<div class="ask bad">مطمئنی؟ دوباره بررسی کن.</div>
+<div class="ask good">برای هر عدد جدول بگو چطور بررسی‌اش کردی: با اجرای کد، با باز کردن منبع، یا فقط با مرور خودت. خروجی کد یا پیوند صفحه را هم بیاور. هر چیزی را که فقط مرور کرده‌ای، «بررسی‌نشده» علامت بزن.</div>
+<p style="margin-top:14px">در برنامه‌هایی که ردّ ابزار را نشان می‌دهند، خودتان هم ببینید واقعاً کدی اجرا یا صفحه‌ای باز شده است یا نه.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-tomorrow" data-nav="از فردا">
+  <div class="wrap">
+    <div class="kick">از فردا</div>
+    <h2>چهار عادت</h2>
+<ol class="todo"><li><div><b>پیش از شروع، بپرسید داده کجاست</b><br><span class="muted">جواب همین پرسش، بیشتر وقت‌ها محیط را مشخص می‌کند.</span></div></li>
+<li><div><b>بیش از چند فایل دارید؟ پیوست نکنید، پوشه بدهید</b><br><span class="muted">در اپ دسکتاپ، فقط پوشه‌ی همان کار را؛ نه کل دیسک را.</span></div></li>
+<li><div><b>اولین بار، روی نسخه‌ی کپی کار کنید</b><br><span class="muted">تا وقتی مطمئن شوید برنامه با فایل‌ها چه می‌کند.</span></div></li>
+<li><div><b>کار بلند را به محیطی بدهید که با بستن لپ‌تاپ قطع نشود</b></div></li></ol>
+  </div>
+</section>
+
+<section class="slide alt" id="s-tomorrow2">
+  <div class="wrap">
+    <div class="kick">از فردا</div>
+    <h2>نمونه‌ی درخواست برای کار روی پوشه</h2>
+<div class="ask bad">پوشه‌ام را مرتب کن.</div>
+<div class="ask good">در پوشه‌ی «فاکتورها» فقط فایل‌های PDF را بررسی کن. اول فهرستی بده که هر فایل به چه نامی عوض می‌شود (قالب: تاریخ، فروشنده، مبلغ). هیچ فایلی را پاک نکن و تا تأیید نکرده‌ام، نامی را عوض نکن.</div>
+<p style="margin-top:14px">سه چیز به درخواست اضافه شد: محدوده‌ی کار، قالب خروجی، و نقطه‌ی توقف پیش از تغییر.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz" data-nav="آزمونک">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۱ از ۴</div>
+<div class="quiz"><div class="q" data-a="1"><b>می‌خواهید ۲۰۰ فایل Word روی کامپیوترتان را بر اساس تاریخ نام‌گذاری کنید. کدام محیط؟</b><div class="opts"><button class="o" type="button">سایت claude.ai، با پیوست کردن همه</button><button class="o" type="button">اپ دسکتاپ، با دسترسی به همان پوشه</button><button class="o" type="button">اپ موبایل</button></div><div class="fb">تغییر باید روی خود فایل‌ها انجام شود؛ سایت به آن‌ها دسترسی ندارد.</div></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz2">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۲ از ۴</div>
+<div class="quiz"><div class="q" data-a="0"><b>کاری طولانی را در Claude Code روی لپ‌تاپ شروع کرده‌اید و لپ‌تاپ را می‌بندید. چه می‌شود؟</b><div class="opts"><button class="o" type="button">کار محلی متوقف می‌شود؛ برای ادامه پیدا کردن باید در جلسه‌ی ابری اجرا می‌شد.</button><button class="o" type="button">کار خودبه‌خود به سرور می‌رود.</button><button class="o" type="button">هیچ فرقی نمی‌کند.</button></div><div class="fb">جلسه‌ی محلی روی دستگاه شما اجرا می‌شود.</div></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz3">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۳ از ۴</div>
+<div class="quiz"><div class="q" data-a="2"><b>مدل قیمت یک اشتراک را بدون جستجو گفته است. چقدر به آن تکیه می‌کنید؟</b><div class="opts"><button class="o" type="button">کاملاً؛ مدل همه‌چیز را می‌داند.</button><button class="o" type="button">هیچ؛ مدل همیشه غلط می‌گوید.</button><button class="o" type="button">فقط به‌عنوان سرنخ؛ می‌خواهم جستجو کند و صفحه‌ی رسمی را باز می‌کنم.</button></div><div class="fb">دانسته‌ی آموزش ممکن است قدیمی باشد؛ قیمت زود عوض می‌شود.</div></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz4">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۴ از ۴</div>
+<div class="quiz"><div class="q" data-a="1"><b>می‌خواهید هر ایمیل پشتیبانی که می‌رسد، خودکار در نرم‌افزار سازمان دسته‌بندی شود. مناسب‌ترین راه؟</b><div class="opts"><button class="o" type="button">کپی کردن هر ایمیل در سایت</button><button class="o" type="button">API</button><button class="o" type="button">پژوهش عمیق</button></div><div class="fb">کار باید داخل نرم‌افزار و بدون دخالت انسان تکرار شود.</div></div></div><p class="muted" style="margin-top:14px"><span class="score" id="score"></span></p>
+  </div>
+</section>
+
+<section class="slide" id="s-words" data-nav="واژه‌نامه">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۱ از ۲</div>
+    <h2>محیط‌ها</h2>
+<div class="gl"><div><b>خط فرمان <i>Terminal / CLI</i></b><p>پنجره‌ای که در آن به‌جای کلیک، دستور می‌نویسید.</p><details name="s-words"><summary>بیشتر</summary><p>هر برنامه‌ای پنجره و دکمه ندارد؛ بعضی فقط با نوشتن دستور کار می‌کنند. برای این دوره لازم نیست بلد باشید، چون اپ دسکتاپ همان کارها را با دکمه انجام می‌دهد.</p></details></div><div><b>جلسه‌ی ابری <i>Cloud Session</i></b><p>اجرای کار روی سرور، تا با بستن دستگاه شما قطع نشود.</p><details name="s-words"><summary>بیشتر</summary><p>یک کامپیوتر موقت در مرکز داده کار را انجام می‌دهد. فایل‌های دستگاه شما روی آن نیست؛ پروژه را از جایی مثل GitHub می‌گیرد.</p></details></div><div><b>رابط برنامه‌نویسی <i>API</i></b><p>راه حرف زدن مستقیم یک نرم‌افزار با مدل، با پرداخت به‌ازای توکن.</p><details name="s-words"><summary>بیشتر</summary><p>آدم با صفحه و دکمه کار می‌کند؛ نرم‌افزار با API. اشتراک ماهانه‌ی اپ معمولاً هزینه‌ی API را پوشش نمی‌دهد؛ حساب جدا دارد.</p></details></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-words2">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۲ از ۲</div>
+    <h2>منبع جواب</h2>
+<div class="gl"><div><b>جستجوی وب <i>Web Search</i></b><p>ابزاری که چند صفحه‌ی مرتبط را همان لحظه پیدا و روی میز مدل می‌گذارد.</p><details name="s-words2"><summary>بیشتر</summary><p>مدل عبارت جستجو را می‌نویسد، برنامه جستجو می‌کند و خلاصه یا متن صفحه‌ها را برمی‌گرداند. کیفیت جواب به کیفیت همان چند صفحه وابسته است.</p></details></div><div><b>پژوهش عمیق <i>Research / Deep Research</i></b><p>جستجوی چندمرحله‌ای در منابع زیاد، با گزارش و پیوند.</p><details name="s-words2"><summary>بیشتر</summary><p>مدل چندین دور جستجو می‌کند، بر اساس یافته‌ها سؤال تازه می‌سازد و در آخر گزارش پیونددار می‌نویسد. طولانی‌تر و پرمصرف‌تر است و باید خودتان روشنش کنید.</p></details></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-more" data-nav="مطالعه‌ی بیشتر">
+  <div class="wrap">
+    <div class="kick">برای مطالعه‌ی بیشتر</div>
+    <h2>اگر خواستید عمیق‌تر شوید</h2>
+<ul class="more">
+      <li><a href="https://support.claude.com/en/articles/11088861-using-research-on-claude-ai" target="_blank" rel="noopener"><b dir="auto">Using Research on Claude</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>راهنمای رسمی: روشن کردن Research و شرط‌های آن.</small></a></li>
+      <li><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener"><b dir="auto">Best practices for Claude Code</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: چطور به مدل راهی برای بررسی کار خودش بدهیم و مدرک بخواهیم.</small></a></li>
+      <li><a href="https://code.claude.com/docs/en/platforms" target="_blank" rel="noopener"><b dir="auto">Platforms and integrations</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: مقایسه‌ی خط فرمان، دسکتاپ، ویرایشگرها، وب و موبایل برای Claude Code.</small></a></li>
+      <li><a href="https://claude.com/resources/tutorials/navigating-the-claude-desktop-app" target="_blank" rel="noopener"><b dir="auto">Navigating the Claude desktop app</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>راهنمای رسمی: سه بخش اپ دسکتاپ و کاربرد هر کدام.</small></a></li>
+      <li><a href="https://support.claude.com/en/articles/15520349" target="_blank" rel="noopener"><b dir="auto">Use Claude Cowork on web, desktop, and mobile</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>راهنمای رسمی: Cowork در هر محیط به چه چیزی دسترسی دارد.</small></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide alt" id="s-more2">
+  <div class="wrap">
+    <div class="kick">برای مطالعه‌ی بیشتر</div>
+    <h2>منبع‌های OpenAI و Google</h2>
+    <ul class="more">
+      <li><a href="https://openai.com/index/introducing-the-codex-app/" target="_blank" rel="noopener"><b dir="auto">Introducing the Codex app</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>معرفی رسمی Codex، معادل OpenAI برای کار روی پوشه و کد.</small></a></li>
+      <li><a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener"><b dir="auto">Agentic tools in ChatGPT</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>راهنمای OpenAI: ChatGPT و Codex هر کدام کجا کار می‌کنند و به چه دسترسی دارند.</small></a></li>
+      <li><a href="https://antigravity.google/docs/overview" target="_blank" rel="noopener"><b dir="auto">Antigravity overview</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>مستندات Google: اپ، وب، موبایل و خط فرمان Antigravity.</small></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="s-next" data-nav="پایان درس">
+  <div class="wrap">
+    <div class="kick">پایان درس ۸</div>
+    <h2>خلاصه در یک جمله</h2>
+    <div class="key">اول ببینید داده کجاست، خروجی کجا باید برود و خودتان کنارش هستید یا نه؛ بعد محیط را انتخاب کنید. مدل یکی است، دسترسی‌ها فرق دارند.</div>
+    <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn y" id="doneBtn" type="button">این درس را خواندم</button>
+      <a class="btn" href="../index.html#toc">بازگشت به فهرست</a>
+    </div>
+    <div class="pn" id="pn"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">درس ۸ از خودآموز کاربردی هوش مصنوعی. نام و امکانات محیط‌ها مربوط به دی ۱۴۰۵ است و ممکن است تغییر کند.</div></footer>
+
+<div class="pbar" role="toolbar" aria-label="کنترل ارائه">
+  <button class="btn" id="pprev" type="button">قبلی</button>
+  <span class="cnt" id="pcnt"></span>
+  <div class="track"><i id="ptrack"></i></div>
+  <button class="btn" id="pfs" type="button">تمام‌صفحه</button>
+  <button class="btn" id="pexit" type="button">خروج</button>
+  <button class="btn main" id="pnext" type="button">بعدی</button>
+</div>
+
+<script src="../assets/site.js"></script>
+<script>
+{
+  const fa = window.COURSE.fa;
+  const $ = id => document.getElementById(id);
+  // ---- guess-first card game: one case at a time, answer first, then the reason
+  const game = (id, items, opts, cls) => {
+    const el = $(id), ans = {}; let c = 0;
+    el.innerHTML = `<div class="dh"><b data-no></b><span class="small muted" data-sc></span></div><div class="ptask" data-t></div><div class="${cls}" data-o></div><div class="why" data-w aria-live="polite" hidden></div><div class="pnav"><button class="btn" type="button" data-pv>قبلی</button><button class="btn y" type="button" data-nx>مورد بعدی</button></div>`;
+    const q = s => el.querySelector(s);
+    const paint = () => {
+      const it = items[c], g = ans[c], n = Object.keys(ans).length, ok = Object.entries(ans).filter(([i, v]) => v === items[i].a).length;
+      q("[data-no]").textContent = `مورد ${fa(c + 1)} از ${fa(items.length)}`;
+      q("[data-sc]").textContent = n ? `درست: ${fa(ok)} از ${fa(n)}` : "اول خودتان انتخاب کنید.";
+      q("[data-t]").textContent = it.t;
+      q("[data-o]").innerHTML = opts.map(([k, t]) => `<button type="button" data-y="${k}" class="${g ? (k === it.a ? "best" : k === g ? "miss" : "") : ""}"${g ? " disabled" : ""}>${t}</button>`).join("");
+      const w = q("[data-w]"); w.hidden = !g; w.innerHTML = g ? `<b>${g === it.a ? "درست است." : "نه."}</b>${it.w}` : "";
+      q("[data-pv]").disabled = c === 0;
+      q("[data-nx]").textContent = c === items.length - 1 ? "از اول" : "مورد بعدی";
+    };
+    el.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.y && !ans[c]) ans[c] = b.dataset.y;
+      else if ("pv" in b.dataset) c = Math.max(0, c - 1);
+      else if ("nx" in b.dataset) c = (c + 1) % items.length;
+      paint();
+    });
+    paint();
+  };
+
+  game("g1", [
+    { t: "در تاکسی هستید و می‌خواهید متن یک پیام رسمی کوتاه را آماده کنید.", a: "w", w: "نه فایلی لازم است، نه دسترسی خاصی. موبایل سریع‌ترین راه است." },
+    { t: "در پوشه‌ای ۸۰ قرارداد PDF دارید و می‌خواهید تاریخ پایان همه در یک جدول بیاید.", a: "d", w: "فایل‌ها زیاد و روی کامپیوتر شماست. در اپ دسکتاپ فقط همان پوشه را در اختیارش بگذارید." },
+    { t: "یک PDF ده‌صفحه‌ای دارید و سه نکته‌ی مهمش را می‌خواهید.", a: "w", w: "یک فایل را پیوست می‌کنید و تمام؛ محیط سنگین‌تری لازم نیست." },
+    { t: "فروشگاه اینترنتی‌تان باید برای هر کالای تازه، خودکار توضیح کوتاه بسازد.", a: "a", w: "کار باید داخل نرم‌افزار خودتان و بدون دخالت انسان تکرار شود." },
+    { t: "پروژه‌ی کدنویسی روی GitHub است؛ می‌خواهید شب کار بلندی انجام شود و لپ‌تاپ خاموش باشد.", a: "c", w: "جلسه‌ی ابری روی سرور ادامه پیدا می‌کند و صبح نتیجه را می‌بینید." },
+    { t: "می‌خواهید در پوشه‌ی یک پروژه‌ی کد روی لپ‌تاپتان خطایی پیدا و همان‌جا اصلاح شود.", a: "d", w: "بخش Code در اپ دسکتاپ (یا Claude Code در خط فرمان) به همان پوشه دسترسی دارد." }
+  ], [["w", "سایت یا موبایل"], ["d", "دسکتاپ یا خط فرمان"], ["c", "جلسه‌ی ابری"], ["a", "API"]], "gopts");
+}
+</script>
+</body>
+</html>

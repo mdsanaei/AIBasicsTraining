@@ -66,7 +66,7 @@
 <section class="slide" id="s-intro" data-nav="شروع">
   <div class="wrap">
     <div>
-      <div class="crumb"><a href="../index.html#ch3">فصل ۳: محیط‌ها و هارنس</a><span>·</span><span>درس ۹ از ۳۱</span></div>
+      <div class="crumb"><a href="../index.html#ch3">فصل ۳: محیط‌ها و هارنس</a><span>·</span><span>درس ۹ از ۳۳</span></div>
       <h1 style="margin-top:12px">وقتی هیچ هارنسی در کار نیست، چه می‌ماند؟</h1>
       <p class="lead">تا اینجا همیشه برنامه‌ای میان شما و مدل بود. در این درس آن را برمی‌داریم و خود درخواستی را می‌بینیم که به مدل می‌رسد. نام راه حرف زدن مستقیم یک نرم‌افزار با مدل، API است.</p>
       <div class="meta"><span class="pill">حدود ۱۵ دقیقه</span><span class="pill">فنی؛ خواندنش برای همه مفید است</span><span class="pill">پیش‌نیاز: درس ۵ تا ۸</span></div>
@@ -93,7 +93,7 @@
     <h2>اگر برنامه‌نویس نیستید، چه چیزی را بردارید؟</h2>
 <p class="lead">لازم نیست کدهای این درس را حفظ کنید یا بنویسید. سه چیز برای شما مهم است:</p><ul class="goals"><li><span><b>چه کاری</b> را می‌شود به API سپرد، تا از تیم فنی درخواست درستی داشته باشید.</span></li>
 <li><span><b>چقدر</b> هزینه دارد، تا پیشنهاد فروشنده را بسنجید.</span></li>
-<li><span><b>کلید API</b> چیست، تا هیچ‌وقت آن را در گفتگو یا ایمیل نفرستید.</span></li></ul><p style="margin-top:14px">خود کد را هم Claude Code می‌تواند برایتان بنویسد.</p>
+<li><span><b>کلید API</b> چیست، تا هیچ‌وقت آن را در گفتگو یا ایمیل نفرستید.</span></li></ul><p style="margin-top:14px">خود کد را هم Claude Code، Codex یا Antigravity می‌تواند برایتان بنویسد.</p>
   </div>
 </section>
 
@@ -116,7 +116,7 @@
 <tr><td><code dir="ltr">messages</code></td><td>پیام‌ها: حرف‌های کاربر و جواب‌های قبلی مدل</td><td>بله</td></tr>
 <tr><td><code dir="ltr">system</code></td><td>دستورالعمل سیستم (درس ۵)</td><td>نه</td></tr>
 <tr><td><code dir="ltr">effort</code></td><td>میزان تلاش (درس ۳)</td><td>نه</td></tr>
-<tr><td><code dir="ltr">tools</code></td><td>فهرست ابزارهایی که مدل می‌تواند بخواهد</td><td>نه</td></tr></tbody></table><p class="small muted" style="margin-top:12px">نام‌ها از Claude API است. OpenAI و Google همین مفهوم‌ها را با نام‌های کمی متفاوت دارند.</p>
+<tr><td><code dir="ltr">tools</code></td><td>فهرست ابزارهایی که مدل می‌تواند بخواهد</td><td>نه</td></tr></tbody></table><p class="small muted" style="margin-top:12px">نام‌ها از Claude API است. نام‌های OpenAI و Google دو اسلاید بعد می‌آید.</p>
   </div>
 </section>
 
@@ -135,7 +135,19 @@
   </div>
 </section>
 
-<section class="slide" id="s-res" data-nav="پاسخ">
+<section class="slide" id="s-req3">
+  <div class="wrap">
+    <div class="kick">همین در OpenAI و Google</div>
+    <h2>همان بخش‌ها، با نام‌های دیگر</h2>
+<table class="cmp"><thead><tr><th>یعنی چه</th><th>Claude API</th><th>OpenAI API</th><th>Gemini API</th></tr></thead><tbody><tr><td><b>مدل</b></td><td><code dir="ltr">model</code></td><td><code dir="ltr">model</code></td><td><code dir="ltr">model</code></td></tr>
+<tr><td><b>پیام‌ها</b></td><td><code dir="ltr">messages</code></td><td><code dir="ltr">input</code></td><td><code dir="ltr">input</code></td></tr>
+<tr><td><b>دستورالعمل سیستم</b></td><td><code dir="ltr">system</code></td><td><code dir="ltr">instructions</code></td><td><code dir="ltr">system_instruction</code></td></tr>
+<tr><td><b>سقف خروجی</b></td><td><code dir="ltr">max_tokens</code></td><td><code dir="ltr">max_output_tokens</code></td><td><code dir="ltr">max_output_tokens</code></td></tr>
+<tr><td><b>میزان تلاش</b></td><td><code dir="ltr">effort</code></td><td><code dir="ltr">reasoning.effort</code></td><td><code dir="ltr">thinking_level</code></td></tr></tbody></table><div class="note"><b>پس Antigravity چه؟</b>‏Antigravity برنامه است، نه API. نرم‌افزاری که می‌خواهد با مدل‌های Google حرف بزند، از Gemini API استفاده می‌کند.</div><p class="small muted" style="margin-top:12px">نام‌ها از Responses API در OpenAI و Interactions API در Google است، دی ۱۴۰۵. رابط‌های قدیمی‌تر هر دو شرکت نام‌های دیگری دارند.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-res" data-nav="پاسخ">
   <div class="wrap">
     <div class="kick">پاسخ</div>
     <h2>جواب هم سه بخش مهم دارد</h2>
@@ -149,7 +161,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-stop">
+<section class="slide" id="s-stop">
   <div class="wrap">
     <div class="kick">دلیل توقف</div>
     <h2>چرا مدل دیگر ننوشت؟</h2>
@@ -160,7 +172,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-field" data-nav="بازی: کدام بخش؟">
+<section class="slide alt" id="s-field" data-nav="بازی: کدام بخش؟">
   <div class="wrap">
     <div class="kick">اول حدس بزنید</div>
     <h2>کدام بخش را باید عوض کرد؟</h2>
@@ -168,7 +180,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-mem" data-nav="شبیه‌سازی: حافظه">
+<section class="slide" id="s-mem" data-nav="شبیه‌سازی: حافظه">
   <div class="wrap">
     <div class="kick">شبیه‌سازی کنید</div>
     <h2>حافظه را شما می‌سازید</h2>
@@ -181,7 +193,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-mem2">
+<section class="slide alt" id="s-mem2">
   <div class="wrap">
     <div class="kick">نتیجه</div>
     <h2>همان «بی‌حافظگی» درس ۵، این بار از نزدیک</h2>
@@ -191,7 +203,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-loop" data-nav="ساختن هارنس">
+<section class="slide" id="s-loop" data-nav="ساختن هارنس">
   <div class="wrap">
     <div class="kick">هارنس کوچک</div>
     <h2>ابزار را شما اجرا می‌کنید</h2>
@@ -202,7 +214,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-cost" data-nav="هزینه">
+<section class="slide alt" id="s-cost" data-nav="هزینه">
   <div class="wrap">
     <div class="kick">هزینه</div>
     <h2>پول را از روی دو عدد حساب می‌کنند</h2>
@@ -213,7 +225,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-calc">
+<section class="slide" id="s-calc">
   <div class="wrap">
     <div class="kick">حساب کنید</div>
     <h2>هزینه‌ی یک کار تکراری</h2>
@@ -225,28 +237,28 @@
   </div>
 </section>
 
-<section class="slide" id="s-key" data-nav="کلید API">
+<section class="slide alt" id="s-key" data-nav="کلید API">
   <div class="wrap">
     <div class="kick">کلید API</div>
     <h2>کلید یعنی کیف پول باز</h2>
 <p class="lead">کلید API رشته‌ی بلندی است که با هر درخواست می‌رود و می‌گوید هزینه پای کیست. هر کس آن را داشته باشد، می‌تواند به حساب شما خرج کند.</p><ul class="goals"><li><span><b>در کد ننویسید.</b> کدی که در GitHub گذاشته شود، کلیدش هم لو رفته است.</span></li>
-<li><span><b>در گفتگو نچسبانید.</b> نه در Claude، نه در پیام‌رسان؛ متن در تاریخچه می‌ماند (درس ۲۷).</span></li>
+<li><span><b>در گفتگو نچسبانید.</b> نه در Claude، نه در ChatGPT یا Antigravity، نه در پیام‌رسان؛ متن در تاریخچه می‌ماند (درس ۲۷).</span></li>
 <li><span><b>سقف خرج بگذارید</b> و برای هر نرم‌افزار کلید جدا بسازید.</span></li>
 <li><span><b>اگر لو رفت، باطلش کنید.</b> پاک کردن پیام کافی نیست (درس ۲۸).</span></li></ul>
   </div>
 </section>
 
-<section class="slide alt" id="s-key2">
+<section class="slide" id="s-key2">
   <div class="wrap">
     <div class="kick">نمونه</div>
     <h2>به مدل بگویید کلید کجاست، نه اینکه چیست</h2>
 <div class="ask bad">این کلیدم است: sk-ant-… با آن یک اسکریپت بنویس که پیام‌های مشتری‌ها را دسته‌بندی کند.</div>
 <div class="ask good">اسکریپتی بنویس که پیام‌های فایل messages.csv را دسته‌بندی کند. کلید API را از متغیر محیطی ANTHROPIC_API_KEY بخواند؛ خودت مقدارش را نخوان و جایی چاپ نکن. اول روی پنج پیام امتحان کن و هزینه‌ی تخمینی کل فایل را بگو.</div>
-<p style="margin-top:14px">«متغیر محیطی» <span class="en">Environment Variable</span> جایی در سیستم‌عامل است که مقدارهایی مثل کلید را بیرون از کد نگه می‌دارد. درس ۲۹ کامل درباره‌ی رمزهاست.</p>
+<p style="margin-top:14px">«متغیر محیطی» <span class="en">Environment Variable</span> جایی در سیستم‌عامل است که مقدارهایی مثل کلید را بیرون از کد نگه می‌دارد. برای OpenAI نام رایجش <code dir="ltr">OPENAI_API_KEY</code> و برای Google <code dir="ltr">GEMINI_API_KEY</code> است. درس ۲۹ کامل درباره‌ی رمزهاست.</p>
   </div>
 </section>
 
-<section class="slide" id="s-when" data-nav="بازی: اپ یا API؟">
+<section class="slide alt" id="s-when" data-nav="بازی: اپ یا API؟">
   <div class="wrap">
     <div class="kick">اول حدس بزنید</div>
     <h2>اپ کافی است یا API لازم است؟</h2>
@@ -254,7 +266,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-err" data-nav="خطاها">
+<section class="slide" id="s-err" data-nav="خطاها">
   <div class="wrap">
     <div class="kick">وقتی کار نمی‌کند</div>
     <h2>چهار خطای رایج</h2>
@@ -265,7 +277,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-others" data-nav="ChatGPT و Gemini">
+<section class="slide alt" id="s-others" data-nav="ChatGPT و Gemini">
   <div class="wrap">
     <div class="kick">ابزارهای دیگر</div>
     <h2>همین ساختار در سه شرکت</h2>
@@ -276,7 +288,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-tomorrow" data-nav="از فردا">
+<section class="slide" id="s-tomorrow" data-nav="از فردا">
   <div class="wrap">
     <div class="kick">از فردا</div>
     <h2>چهار عادت</h2>
@@ -287,35 +299,35 @@
   </div>
 </section>
 
-<section class="slide" id="s-quiz" data-nav="آزمونک">
+<section class="slide alt" id="s-quiz" data-nav="آزمونک">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۱ از ۴</div>
 <div class="quiz"><div class="q" data-a="1"><b>چت‌بات سازمان شما اسم مشتری را که یک پیام پیش گفته، نمی‌داند. محتمل‌ترین دلیل؟</b><div class="opts"><button class="o" type="button">مدل ضعیف است.</button><button class="o" type="button">نرم‌افزار پیام‌های قبلی را در messages نمی‌فرستد.</button><button class="o" type="button">max_tokens کم است.</button></div><div class="fb">مدل فقط چیزی را می‌داند که در همان درخواست آمده باشد.</div></div></div>
   </div>
 </section>
 
-<section class="slide alt" id="s-quiz2">
+<section class="slide" id="s-quiz2">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۲ از ۴</div>
 <div class="quiz"><div class="q" data-a="0"><b>جواب‌ها وسط جمله قطع می‌شوند و stop_reason برابر max_tokens است. چه باید کرد؟</b><div class="opts"><button class="o" type="button">سقف خروجی را بالا برد یا جواب کوتاه‌تر خواست.</button><button class="o" type="button">کلید را عوض کرد.</button><button class="o" type="button">دوباره همان درخواست را فرستاد.</button></div><div class="fb">مدل به سقفی رسیده که خودتان تعیین کرده‌اید.</div></div></div>
   </div>
 </section>
 
-<section class="slide" id="s-quiz3">
+<section class="slide alt" id="s-quiz3">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۳ از ۴</div>
 <div class="quiz"><div class="q" data-a="1"><b>مدل با tool_use جواب داده است. حالا چه کسی ابزار را اجرا می‌کند؟</b><div class="opts"><button class="o" type="button">خود مدل</button><button class="o" type="button">کد شما</button><button class="o" type="button">هیچ‌کس؛ کار تمام است.</button></div><div class="fb">در API، اجرای ابزارهای خودتان با نرم‌افزار شماست؛ بعد نتیجه را می‌فرستید.</div></div></div>
   </div>
 </section>
 
-<section class="slide alt" id="s-quiz4">
+<section class="slide" id="s-quiz4">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۴ از ۴</div>
 <div class="quiz"><div class="q" data-a="1"><b>متوجه شدید کلید API را دیروز در یک گروه پیام‌رسان فرستاده‌اید. اولین کار؟</b><div class="opts"><button class="o" type="button">پاک کردن پیام</button><button class="o" type="button">باطل کردن کلید و ساختن کلید تازه</button><button class="o" type="button">صبر کردن تا قبض ماه بعد</button></div><div class="fb">پیام را ممکن است کسی دیده یا کپی کرده باشد؛ فقط باطل کردن کلید جلوی خرج را می‌گیرد.</div></div></div><p class="muted" style="margin-top:14px"><span class="score" id="score"></span></p>
   </div>
 </section>
 
-<section class="slide" id="s-words" data-nav="واژه‌نامه">
+<section class="slide alt" id="s-words" data-nav="واژه‌نامه">
   <div class="wrap">
     <div class="kick">واژه‌نامه · ۱ از ۲</div>
     <h2>درخواست و پاسخ</h2>
@@ -323,7 +335,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-words2">
+<section class="slide" id="s-words2">
   <div class="wrap">
     <div class="kick">واژه‌نامه · ۲ از ۲</div>
     <h2>کلید و هزینه</h2>
@@ -331,7 +343,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-more" data-nav="مطالعه‌ی بیشتر">
+<section class="slide alt" id="s-more" data-nav="مطالعه‌ی بیشتر">
   <div class="wrap">
     <div class="kick">برای مطالعه‌ی بیشتر</div>
     <h2>اگر خواستید عمیق‌تر شوید</h2>
@@ -342,7 +354,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-next" data-nav="پایان درس">
+<section class="slide" id="s-next" data-nav="پایان درس">
   <div class="wrap">
     <div class="kick">پایان درس ۹</div>
     <h2>خلاصه در یک جمله</h2>

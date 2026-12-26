@@ -8,6 +8,29 @@
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/look.js"></script>
+<style>
+.cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.cmp th{font-size:13px;color:var(--slate)}
+.ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
+.yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
+.yn button,.gopts button{border-radius:12px;padding:12px 10px;background:var(--panel);border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;color:inherit;line-height:1.5}
+.yn button:disabled,.gopts button:disabled{cursor:default}
+.yn .best,.gopts .best{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:var(--ok)}
+.yn .miss,.gopts .miss{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border-color:var(--bad)}
+.gopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:600px){.gopts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.why{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel);font-size:15px;line-height:1.8}
+.why b{display:block}
+.pnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.desk{display:grid;gap:6px;margin-top:16px}
+.desk > div{display:grid;grid-template-columns:minmax(0,34px) minmax(0,1fr);gap:12px;align-items:start;padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.desk > div > i{font-style:normal;font-weight:700;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--panel2)}
+.desk > div.y > i{background:var(--yellow);color:var(--on-yellow)}
+.desk b{display:block}
+.desk small{display:block;color:var(--slate);font-size:14px;text-align:justify}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+</style>
 </head>
 <body data-lesson="01">
 <header class="top">
@@ -22,7 +45,7 @@
 <section class="slide" id="s-intro" data-nav="شروع">
   <div class="wrap two wide">
     <div>
-      <div class="crumb"><a href="../index.html#ch1">فصل ۱: مدل‌ها و فکر کردن</a><span>·</span><span>درس ۱ از ۳۱</span></div>
+      <div class="crumb"><a href="../index.html#ch1">فصل ۱: مدل‌ها و فکر کردن</a><span>·</span><span>درس ۱ از ۳۳</span></div>
       <h1 style="margin-top:12px">مدل زبانی واقعاً چه کار می‌کند؟</h1>
       <p class="lead">ابزارهایی مثل Claude، ChatGPT و Gemini نمونه‌های <b>هوش مصنوعی مولد</b> <span class="en">Generative AI</span> هستند: متن، کد یا تصویر تازه می‌سازند. قلب این ابزارها یک <b>مدل زبانی بزرگ</b> <span class="en">Large Language Model · LLM</span> است.</p>
       <div class="meta"><span class="pill">حدود ۲۰ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز ندارد</span></div>
@@ -34,14 +57,54 @@
 <section class="slide alt" id="s-goals">
   <div class="wrap">
     <div class="kick">در این درس</div>
-    <h2>پنج چیزی که یاد می‌گیرید</h2>
+    <h2>شش چیزی که یاد می‌گیرید</h2>
     <ul class="goals">
       <li>مدل زبانی پاسخ را چطور تکه‌به‌تکه می‌سازد</li>
       <li>مدل چطور آموزش می‌بیند، و چرا بعد از آن دیگر چیزی یاد نمی‌گیرد</li>
       <li>چرا یک سؤال دو جواب متفاوت می‌گیرد</li>
       <li>سه ضعف مهم (توهم، چاپلوسی، حساب نادقیق) و راه در امان ماندن از آن‌ها</li>
       <li>فرق مدل با محصولی که با آن کار می‌کنید</li>
+      <li>چرا قبلاً فقط «هوش مصنوعی» می‌گفتیم و حالا «هوش مصنوعی مولد»</li>
     </ul>
+  </div>
+</section>
+
+<section class="slide" id="s-gen" data-nav="از AI تا مولد">
+  <div class="wrap">
+    <div class="kick">از هوش مصنوعی تا مولد · ۱ از ۳</div>
+    <h2>هوش مصنوعی تازه نیست؛ «مولد» بودنش تازه فراگیر شده</h2>
+<p class="lead">عبارت «هوش مصنوعی» <span class="en">Artificial Intelligence · AI</span> از دهه‌ی ۱۹۵۰ هست. آنچه عوض شد، روش ساختن و کاری است که از آن برمی‌آید:</p><table class="cmp"><thead><tr><th>روش</th><th>چطور کار می‌کند؟</th><th>نمونه</th></tr></thead><tbody><tr><td><b>قاعده‌نویسی</b></td><td>انسان همه‌ی قاعده‌ها را می‌نویسد</td><td>برنامه‌های قدیمی شطرنج</td></tr>
+<tr><td><b>یادگیری ماشین</b> <span class="en">Machine Learning</span></td><td>برنامه الگو را از نمونه‌ها پیدا می‌کند و چیزی را <b>تشخیص می‌دهد یا پیش‌بینی می‌کند</b></td><td>فیلتر هرزنامه، پیشنهاد فیلم، تشخیص چهره</td></tr>
+<tr><td><b>هوش مصنوعی مولد</b> <span class="en">Generative AI</span></td><td>با همان یادگیری از نمونه‌ها، چیز تازه‌ای <b>می‌سازد</b></td><td>Claude، ChatGPT، Gemini</td></tr></tbody></table>
+  </div>
+</section>
+
+<section class="slide alt" id="s-gen2">
+  <div class="wrap">
+    <div class="kick">از هوش مصنوعی تا مولد · ۲ از ۳</div>
+    <h2>هر مدل زبانی، هوش مصنوعی است؛ برعکسش نه</h2>
+<div class="desk"><div><i>۱</i><div><b>هوش مصنوعی</b><small>بزرگ‌ترین دایره: هر برنامه‌ای که کاری شبیه کار هوشمند می‌کند.</small></div></div>
+<div><i>۲</i><div><b>یادگیری ماشین</b><small>بخشی از آن: برنامه‌هایی که از نمونه یاد می‌گیرند.</small></div></div>
+<div><i>۳</i><div><b>هوش مصنوعی مولد</b><small>بخشی از یادگیری ماشین: مدل‌هایی که متن، تصویر، صدا یا کد می‌سازند.</small></div></div>
+<div><i>۴</i><div><b>مدل زبانی بزرگ، LLM</b><small>بخشی از مولد: مدلی که با متن کار می‌کند. موضوع این دوره همین است.</small></div></div></div><div class="note"><b>پس چرا مردم فقط می‌گویند «هوش»؟</b>چون این نوع را همه مستقیم دیدند. فیلتر هرزنامه سال‌ها پشت صحنه بود؛ با ChatGPT می‌شود حرف زد.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-gen3">
+  <div class="wrap">
+    <div class="kick">از هوش مصنوعی تا مولد · ۳ از ۳</div>
+    <h2>چرا حالا؟ سه چیز به هم رسیدند</h2>
+<ol class="todo"><li><div><b>یک طراحی تازه: ترنسفورمر <span class="en">Transformer</span>، ۲۰۱۷</b><br><span class="muted">مدل هنگام خواندن هر تکه، به بخش‌های دیگر متن هم توجه می‌کند؛ پس ربط اول و آخر متن گم نمی‌شود.</span></div></li>
+<li><div><b>متن و سخت‌افزار در اندازه‌ی بسیار بزرگ</b><br><span class="muted">وقتی مدل و متن آموزشی بزرگ‌تر شد، کارهایی مثل ترجمه و کدنویسی هم بهتر شد، بی‌آنکه برای هر کدام برنامه‌ی جدا بنویسند.</span></div></li>
+<li><div><b>تبدیل شدن به دستیار، و ChatGPT در پایان ۲۰۲۲</b><br><span class="muted">مدل را طوری تنظیم کردند که به درخواست جواب بدهد و آن را در یک صفحه‌ی گفتگوی ساده گذاشتند. چگونگی تنظیم در همین درس می‌آید.</span></div></li></ol>
+  </div>
+</section>
+
+<section class="slide alt" id="s-gengame" data-nav="بازی: مولد یا نه؟">
+  <div class="wrap">
+    <div class="kick">اول حدس بزنید</div>
+    <h2>مولد است یا نه؟</h2>
+<div class="demo" id="gGen" aria-label="بازی مولد یا غیرمولد"></div>
   </div>
 </section>
 
@@ -375,7 +438,7 @@
     <div class="kick">حساب و عدد</div>
     <h2>از کجا بفهمیم مدل کدام راه را رفته؟</h2>
     <ul class="goals">
-      <li><div><b>به خود صفحه نگاه کنید، نه به ادعای مدل.</b> وقتی مدل کد اجرا می‌کند، در claude.ai و اپ دسکتاپ بخشی جداگانه در پاسخ دیده می‌شود که کد و نتیجه‌ی اجرا را نشان می‌دهد (معمولاً جمع‌شده و با کلیک باز می‌شود). در Claude Code هم اجرای دستور در فهرست کارها دیده می‌شود. ChatGPT و Gemini هم وقتی کد اجرا می‌کنند، بخش مشابهی در پاسخ نشان می‌دهند.</div></li>
+      <li><div><b>به خود صفحه نگاه کنید، نه به ادعای مدل.</b> وقتی مدل کد اجرا می‌کند، در claude.ai و اپ دسکتاپ بخشی جداگانه در پاسخ دیده می‌شود که کد و نتیجه‌ی اجرا را نشان می‌دهد (معمولاً جمع‌شده و با کلیک باز می‌شود). در Claude Code، Codex و Antigravity هم اجرای دستور در فهرست کارها دیده می‌شود. ChatGPT و Gemini هم وقتی کد اجرا می‌کنند، بخش مشابهی در پاسخ نشان می‌دهند.</div></li>
       <li><div><b>اگر چنین بخشی نیست،</b> یعنی جواب در ذهن مدل حساب شده است.</div></li>
     </ul>
   </div>
@@ -409,7 +472,18 @@
   </div>
 </section>
 
-<section class="slide" id="s-product2">
+<section class="slide" id="s-product-b">
+  <div class="wrap">
+    <div class="kick">همین در ChatGPT و Antigravity</div>
+    <h2>نام شرکت، نام مدل و نام محصول را قاطی نکنید</h2>
+<table class="cmp"><thead><tr><th></th><th><i class="lg lg-claude" aria-hidden="true"></i>Claude</th><th><i class="lg lg-openai" aria-hidden="true"></i>ChatGPT</th><th><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</th></tr></thead><tbody><tr><td><b>شرکت سازنده</b></td><td>Anthropic</td><td>OpenAI</td><td>Google</td></tr>
+<tr><td><b>خانواده‌ی مدل</b></td><td>Claude</td><td>GPT</td><td>بیشتر Gemini</td></tr>
+<tr><td><b>محصول گفتگو</b></td><td>اپ Claude</td><td>ChatGPT</td><td>ندارد؛ برای گفتگو اپ جداگانه‌ی Gemini هست</td></tr>
+<tr><td><b>محصول کار روی پوشه و کد</b></td><td>Claude Code</td><td>Codex</td><td>خود Antigravity</td></tr></tbody></table><div class="note"><b>مدل نیست، محصول است</b>‏Antigravity برنامه‌ای است که در آن می‌شود مدل را از فهرست انتخاب کرد؛ در این فهرست، کنار Gemini چند مدل Claude هم هست. پس «با Antigravity کار کردم» هنوز نمی‌گوید با کدام مدل.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-product2">
   <div class="wrap">
     <div class="kick">پیامد</div>
     <h2>محصول سه چیز به مدل اضافه می‌کند</h2>
@@ -422,7 +496,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-metaphor" data-nav="استعاره‌ی دوره">
+<section class="slide" id="s-metaphor" data-nav="استعاره‌ی دوره">
   <div class="wrap">
     <div class="kick">تصویری که تا آخر دوره همراه ماست</div>
     <h2>مشاوری بسیار باهوش، ولی کاملاً فراموشکار</h2>
@@ -430,7 +504,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-metaphor2">
+<section class="slide alt" id="s-metaphor2">
   <div class="wrap">
     <div class="kick">استعاره، جزءبه‌جزء</div>
     <h2>هر جزء استعاره، یک درس</h2>
@@ -445,7 +519,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-tomorrow" data-nav="از فردا">
+<section class="slide" id="s-tomorrow" data-nav="از فردا">
   <div class="wrap">
     <div class="kick">کاربرد</div>
     <h2>از فردا: درباره‌ی درستی</h2>
@@ -458,7 +532,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-tomorrow2">
+<section class="slide alt" id="s-tomorrow2">
   <div class="wrap">
     <div class="kick">کاربرد</div>
     <h2>از فردا: درباره‌ی انتظار</h2>
@@ -472,7 +546,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-quiz" data-nav="آزمونک">
+<section class="slide" id="s-quiz" data-nav="آزمونک">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۱ از ۴</div>
     <div class="quiz">
@@ -489,7 +563,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-quiz2">
+<section class="slide alt" id="s-quiz2">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۲ از ۴</div>
     <div class="quiz">
@@ -506,7 +580,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-quiz3">
+<section class="slide" id="s-quiz3">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۳ از ۴</div>
     <div class="quiz">
@@ -523,7 +597,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-quiz4">
+<section class="slide alt" id="s-quiz4">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۴ از ۴</div>
     <div class="quiz">
@@ -541,7 +615,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-words" data-nav="واژه‌نامه">
+<section class="slide" id="s-words" data-nav="واژه‌نامه">
   <div class="wrap">
     <div class="kick">واژه‌نامه · ۱ از ۳</div>
     <h2>سازوکار</h2>
@@ -555,7 +629,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-words2">
+<section class="slide alt" id="s-words2">
   <div class="wrap">
     <div class="kick">واژه‌نامه · ۲ از ۳</div>
     <h2>آموزش</h2>
@@ -570,7 +644,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-words3">
+<section class="slide" id="s-words3">
   <div class="wrap">
     <div class="kick">واژه‌نامه · ۳ از ۳</div>
     <h2>ضعف‌ها و محصول</h2>
@@ -584,7 +658,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-more" data-nav="مطالعه‌ی بیشتر">
+<section class="slide alt" id="s-more" data-nav="مطالعه‌ی بیشتر">
   <div class="wrap">
     <div class="kick">برای مطالعه‌ی بیشتر</div>
     <h2>اگر خواستید عمیق‌تر شوید</h2>
@@ -597,7 +671,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-next" data-nav="پایان درس">
+<section class="slide" id="s-next" data-nav="پایان درس">
   <div class="wrap">
     <div class="kick">پایان درس ۱</div>
     <h2>خلاصه در یک جمله</h2>
@@ -693,6 +767,41 @@
   $("bFive").addEventListener("click", () => { $("five").innerHTML = Array.from({ length: 5 }, () => `<li>${sentence()}</li>`).join(""); });
 
   paint();
+}
+{
+  const fa = window.COURSE.fa;
+  const $ = id => document.getElementById(id);
+  // ---- guess-first card game: one case at a time, answer first, then the reason
+  const game = (id, items, opts, cls) => {
+    const el = $(id), ans = {}; let c = 0;
+    el.innerHTML = `<div class="dh"><b data-no></b><span class="small muted" data-sc></span></div><div class="ptask" data-t></div><div class="${cls}" data-o></div><div class="why" data-w aria-live="polite" hidden></div><div class="pnav"><button class="btn" type="button" data-pv>قبلی</button><button class="btn y" type="button" data-nx>مورد بعدی</button></div>`;
+    const q = s => el.querySelector(s);
+    const paint = () => {
+      const it = items[c], g = ans[c], n = Object.keys(ans).length, ok = Object.entries(ans).filter(([i, v]) => v === items[i].a).length;
+      q("[data-no]").textContent = `مورد ${fa(c + 1)} از ${fa(items.length)}`;
+      q("[data-sc]").textContent = n ? `درست: ${fa(ok)} از ${fa(n)}` : "اول خودتان انتخاب کنید.";
+      q("[data-t]").textContent = it.t;
+      q("[data-o]").innerHTML = opts.map(([k, t]) => `<button type="button" data-y="${k}" class="${g ? (k === it.a ? "best" : k === g ? "miss" : "") : ""}"${g ? " disabled" : ""}>${t}</button>`).join("");
+      const w = q("[data-w]"); w.hidden = !g; w.innerHTML = g ? `<b>${g === it.a ? "درست است." : "نه."}</b>${it.w}` : "";
+      q("[data-pv]").disabled = c === 0;
+      q("[data-nx]").textContent = c === items.length - 1 ? "از اول" : "مورد بعدی";
+    };
+    el.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.y && !ans[c]) ans[c] = b.dataset.y;
+      else if ("pv" in b.dataset) c = Math.max(0, c - 1);
+      else if ("nx" in b.dataset) c = (c + 1) % items.length;
+      paint();
+    });
+    paint();
+  };
+
+  game("gGen", [
+    { t: "بانک تراکنش مشکوک را پیدا می‌کند و هشدار می‌دهد.", a: "n", w: "چیزی را تشخیص می‌دهد؛ چیز تازه‌ای نمی‌سازد. این یادگیری ماشین است." },
+    { t: "از یک توضیح دوخطی، پیش‌نویس قرارداد می‌نویسد.", a: "y", w: "متنی ساخته که قبلاً وجود نداشت." },
+    { t: "نقشه‌ی گوشی می‌گوید با این ترافیک، ۲۵ دقیقه‌ی دیگر می‌رسید.", a: "n", w: "یک عدد را پیش‌بینی می‌کند. پیش‌بینی هست، ولی مولد نیست." },
+    { t: "از روی شرح شما، تصویر جلد گزارش را می‌سازد.", a: "y", w: "مولد فقط متن نیست؛ تصویر، صدا، ویدیو و کد هم هست." }
+  ], [["y", "مولد است"], ["n", "مولد نیست"]], "yn");
 }
 </script>
 </body>

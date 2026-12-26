@@ -91,6 +91,9 @@
 .grid2 > div.y{background:var(--yellow);color:var(--on-yellow);border-color:var(--yellow)}
 .grid2 small{display:block;font-size:13px;opacity:.8}
 @media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.cmp th{font-size:13px;color:var(--slate)}
 </style>
 </head>
 <body data-lesson="03">
@@ -352,14 +355,35 @@
 <section class="slide" id="s-where" data-nav="کجا تنظیم کنیم">
   <div class="wrap">
     <div class="kick">در عمل</div>
-    <h2>تلاش را کجا تنظیم کنیم؟</h2>
+    <h2>در Claude، تلاش را کجا تنظیم کنیم؟</h2>
     <div class="mapr">
       <div><b>اپ‌های گفتگو</b><small>اگر محصول گزینه‌ای داده، کنار انتخاب‌گر مدل</small></div>
       <div><b>Claude Code و اپ دسکتاپ</b><small>کنار انتخاب مدل؛ برای همان گفتگو می‌ماند</small></div>
       <div><b>API</b><small>فیلد <code>effort</code>، از <code>low</code> تا <code>max</code></small></div>
-      <div><b>ChatGPT</b><small>سطح استدلال در همان لغزنده‌ی انتخاب مدل: Light، Medium، High، Extra High؛ در نسخه‌ی رایگان، گزینه‌ی «Think»</small></div>
-      <div><b>Gemini</b><small>سطح فکر Low، Medium یا High، پس از انتخاب دستی مدل</small></div>
     </div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-where2">
+  <div class="wrap">
+    <div class="kick">در عمل</div>
+    <h2>در ابزارهای دیگر، تلاش را کجا تنظیم کنیم؟</h2>
+<div class="mapr"><div><b><i class="lg lg-openai" aria-hidden="true"></i>ChatGPT</b><small>همان لغزنده‌ی انتخاب مدل؛ سطح استدلال و مدل با هم جابه‌جا می‌شوند. در نسخه‌ی رایگان، گزینه‌ی «Think»</small></div>
+<div><b><i class="lg lg-codex" aria-hidden="true"></i>Codex</b><small>در انتخاب‌گر مدل؛ یا دستور <code dir="ltr">/reasoning</code> در اپ دسکتاپ و <code dir="ltr">/model</code> در خط فرمان</small></div>
+<div><b><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</b><small>کنار نام مدل در فهرست مدل‌ها؛ در خط فرمان، دستور <code dir="ltr">/effort</code></small></div>
+<div><b><i class="lg lg-gemini" aria-hidden="true"></i>Gemini</b><small>سطح فکر Low، Medium یا High، پس از انتخاب دستی مدل</small></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-where3">
+  <div class="wrap">
+    <div class="kick">همین در ChatGPT و Antigravity</div>
+    <h2>پنج سطح، با نام‌های هر ابزار</h2>
+<table class="cmp"><thead><tr><th>سطح</th><th><i class="lg lg-claude" aria-hidden="true"></i>Claude</th><th><i class="lg lg-openai" aria-hidden="true"></i>ChatGPT و Codex</th><th><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</th></tr></thead><tbody><tr><td><b>کم</b></td><td>Low</td><td>Light</td><td>Low</td></tr>
+<tr><td><b>متوسط</b></td><td>Medium</td><td>Medium</td><td>Medium</td></tr>
+<tr><td><b>زیاد</b></td><td>High</td><td>High</td><td>High</td></tr>
+<tr><td><b>خیلی زیاد</b></td><td>Extra High</td><td>Extra High</td><td>Extra</td></tr>
+<tr><td><b>حداکثر</b></td><td>Max</td><td>Max و Ultra؛ روی لغزنده‌ی ChatGPT با نام Pro</td><td>برای مدل‌های Gemini ندارد</td></tr></tbody></table><div class="note"><b>نام یکی است، مقدار نه</b>«Medium» در دو ابزار به یک اندازه فکر کردن نیست. در هر ابزار، سطح‌ها را فقط با هم مقایسه کنید.</div><p class="small muted" style="margin-top:12px">از مستندات سه شرکت، دی ۱۴۰۵. همه‌ی سطح‌ها در همه‌ی مدل‌ها و اشتراک‌ها نیست. Instant در ChatGPT حالت سریعی است پایین‌تر از همه‌ی این سطح‌ها.</p>
   </div>
 </section>
 
@@ -460,9 +484,9 @@
     <div class="kick">واژه‌نامه · ۱ از ۲</div>
     <h2>فکر کردن</h2>
     <div class="gl">
-      <div><b>فکر کردن <i>Thinking</i></b><p>متن درونی مدل پیش از پاسخ.</p></div>
-      <div><b>فکر کردن تطبیقی <i>Adaptive Thinking</i></b><p>خود مدل تصمیم می‌گیرد کی و چقدر فکر کند.</p></div>
-      <div><b>توکن خروجی <i>Output Tokens</i></b><p>توکن‌های تولیدی، از جمله فکر؛ گران‌تر از ورودی.</p></div>
+      <div><b>فکر کردن <i>Thinking</i></b><p>متن درونی مدل پیش از پاسخ.</p><details name="s-words"><summary>بیشتر</summary><p>در بعضی برنامه‌ها خلاصه‌ای از آن را می‌بینید. آنچه نشان داده می‌شود الزاماً همه‌ی دلیل واقعی جواب نیست.</p></details></div>
+      <div><b>فکر کردن تطبیقی <i>Adaptive Thinking</i></b><p>خود مدل تصمیم می‌گیرد کی و چقدر فکر کند.</p><details name="s-words"><summary>بیشتر</summary><p>برای «سلام» فکر نمی‌کند و برای مسئله‌ی چندشرطی زیاد فکر می‌کند. تنظیم تلاش به این تصمیم جهت می‌دهد، ولی مقدارش را دقیق تعیین نمی‌کند.</p></details></div>
+      <div><b>توکن خروجی <i>Output Tokens</i></b><p>توکن‌های تولیدی، از جمله فکر؛ گران‌تر از ورودی.</p><details name="s-words"><summary>بیشتر</summary><p>یک جواب سه‌خطی ممکن است پشتش چند هزار توکن فکر داشته باشد؛ هزینه و زمان آن‌ها هم حساب می‌شود.</p></details></div>
     </div>
   </div>
 </section>
@@ -472,9 +496,9 @@
     <div class="kick">واژه‌نامه · ۲ از ۲</div>
     <h2>تلاش</h2>
     <div class="gl">
-      <div><b>میزان تلاش <i>Effort</i></b><p>مفصل بودن کل کار مدل: فکر، ابزار، بررسی و توضیح.</p></div>
-      <div><b>سطح‌های تلاش <i>low … max</i></b><p>کم، متوسط، زیاد، خیلی زیاد، حداکثر.</p></div>
-      <div><b>زیادی فکر کردن <i>Overthinking</i></b><p>پیچیده کردن کار ساده، بی‌آنکه کیفیت بهتر شود.</p></div>
+      <div><b>میزان تلاش <i>Effort</i></b><p>مفصل بودن کل کار مدل: فکر، ابزار، بررسی و توضیح.</p><details name="s-words2"><summary>بیشتر</summary><p>تلاش، مدل را باسوادتر نمی‌کند؛ فقط می‌گوید چقدر وقت و توکن صرف کند. اگر داده‌ی لازم روی میز نباشد، تلاش بیشتر هم کمکی نمی‌کند.</p></details></div>
+      <div><b>سطح‌های تلاش <i>low … max</i></b><p>کم، متوسط، زیاد، خیلی زیاد، حداکثر.</p><details name="s-words2"><summary>بیشتر</summary><p>نام و تعداد سطح‌ها در هر برنامه و هر مدل فرق دارد. حالت پیش‌فرض برای بیشتر کارها مناسب است و لازم نیست هر بار عوضش کنید.</p></details></div>
+      <div><b>زیادی فکر کردن <i>Overthinking</i></b><p>پیچیده کردن کار ساده، بی‌آنکه کیفیت بهتر شود.</p><details name="s-words2"><summary>بیشتر</summary><p>نشانه‌اش این است که برای پرسش ساده دیر جواب می‌دهد، حالت‌های بعید را بررسی می‌کند یا جواب را پر از شرط می‌کند. راهش کم کردن تلاش یا ساده‌تر کردن درخواست است.</p></details></div>
     </div>
   </div>
 </section>
@@ -488,7 +512,7 @@
       <li><a href="https://platform.claude.com/docs/en/build-with-claude/thinking" target="_blank" rel="noopener"><b dir="auto">Thinking</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: «فکر کردن» مدل چطور کار می‌کند و چطور با تلاش کنترل می‌شود.</small></a></li>
       <li><a href="https://www.anthropic.com/news/visible-extended-thinking" target="_blank" rel="noopener"><b dir="auto">Claude's extended thinking</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>یادداشت Anthropic درباره‌ی فایده‌ها و محدودیت‌های فکر کردن مدل؛ مربوط به نسل قدیمی‌تر، ولی مفهومش هنوز معتبر است.</small></a></li>
       <li><a href="https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits" target="_blank" rel="noopener"><b dir="auto">How do usage and length limits work?</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>راهنمای رسمی: سقف پنج‌ساعته و هفتگی، و اثر تلاش بالاتر بر مصرف سقف (درس ۱۴).</small></a></li>
-    </ul>
+      <li><a href="https://antigravity.google/docs/models" target="_blank" rel="noopener"><b dir="auto">Antigravity models</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>مستندات Google: سطح فکر و پیش‌فرض هر مدل در Antigravity.</small></a></li></ul>
   </div>
 </section>
 

@@ -8,6 +8,11 @@
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/look.js"></script>
+<style>
+.cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.cmp th{font-size:13px;color:var(--slate)}
+</style>
 </head>
 <body data-lesson="01">
 <header class="top">
@@ -375,7 +380,7 @@
     <div class="kick">حساب و عدد</div>
     <h2>از کجا بفهمیم مدل کدام راه را رفته؟</h2>
     <ul class="goals">
-      <li><div><b>به خود صفحه نگاه کنید، نه به ادعای مدل.</b> وقتی مدل کد اجرا می‌کند، در claude.ai و اپ دسکتاپ بخشی جداگانه در پاسخ دیده می‌شود که کد و نتیجه‌ی اجرا را نشان می‌دهد (معمولاً جمع‌شده و با کلیک باز می‌شود). در Claude Code هم اجرای دستور در فهرست کارها دیده می‌شود. ChatGPT و Gemini هم وقتی کد اجرا می‌کنند، بخش مشابهی در پاسخ نشان می‌دهند.</div></li>
+      <li><div><b>به خود صفحه نگاه کنید، نه به ادعای مدل.</b> وقتی مدل کد اجرا می‌کند، در claude.ai و اپ دسکتاپ بخشی جداگانه در پاسخ دیده می‌شود که کد و نتیجه‌ی اجرا را نشان می‌دهد (معمولاً جمع‌شده و با کلیک باز می‌شود). در Claude Code، Codex و Antigravity هم اجرای دستور در فهرست کارها دیده می‌شود. ChatGPT و Gemini هم وقتی کد اجرا می‌کنند، بخش مشابهی در پاسخ نشان می‌دهند.</div></li>
       <li><div><b>اگر چنین بخشی نیست،</b> یعنی جواب در ذهن مدل حساب شده است.</div></li>
     </ul>
   </div>
@@ -409,7 +414,18 @@
   </div>
 </section>
 
-<section class="slide" id="s-product2">
+<section class="slide" id="s-product-b">
+  <div class="wrap">
+    <div class="kick">همین در ChatGPT و Antigravity</div>
+    <h2>نام شرکت، نام مدل و نام محصول را قاطی نکنید</h2>
+<table class="cmp"><thead><tr><th></th><th><i class="lg lg-claude" aria-hidden="true"></i>Claude</th><th><i class="lg lg-openai" aria-hidden="true"></i>ChatGPT</th><th><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</th></tr></thead><tbody><tr><td><b>شرکت سازنده</b></td><td>Anthropic</td><td>OpenAI</td><td>Google</td></tr>
+<tr><td><b>خانواده‌ی مدل</b></td><td>Claude</td><td>GPT</td><td>بیشتر Gemini</td></tr>
+<tr><td><b>محصول گفتگو</b></td><td>اپ Claude</td><td>ChatGPT</td><td>ندارد؛ برای گفتگو اپ جداگانه‌ی Gemini هست</td></tr>
+<tr><td><b>محصول کار روی پوشه و کد</b></td><td>Claude Code</td><td>Codex</td><td>خود Antigravity</td></tr></tbody></table><div class="note"><b>مدل نیست، محصول است</b>‏Antigravity برنامه‌ای است که در آن می‌شود مدل را از فهرست انتخاب کرد؛ در این فهرست، کنار Gemini چند مدل Claude هم هست. پس «با Antigravity کار کردم» هنوز نمی‌گوید با کدام مدل.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-product2">
   <div class="wrap">
     <div class="kick">پیامد</div>
     <h2>محصول سه چیز به مدل اضافه می‌کند</h2>
@@ -422,7 +438,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-metaphor" data-nav="استعاره‌ی دوره">
+<section class="slide" id="s-metaphor" data-nav="استعاره‌ی دوره">
   <div class="wrap">
     <div class="kick">تصویری که تا آخر دوره همراه ماست</div>
     <h2>مشاوری بسیار باهوش، ولی کاملاً فراموشکار</h2>
@@ -430,7 +446,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-metaphor2">
+<section class="slide alt" id="s-metaphor2">
   <div class="wrap">
     <div class="kick">استعاره، جزءبه‌جزء</div>
     <h2>هر جزء استعاره، یک درس</h2>
@@ -445,7 +461,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-tomorrow" data-nav="از فردا">
+<section class="slide" id="s-tomorrow" data-nav="از فردا">
   <div class="wrap">
     <div class="kick">کاربرد</div>
     <h2>از فردا: درباره‌ی درستی</h2>
@@ -458,7 +474,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-tomorrow2">
+<section class="slide alt" id="s-tomorrow2">
   <div class="wrap">
     <div class="kick">کاربرد</div>
     <h2>از فردا: درباره‌ی انتظار</h2>
@@ -472,7 +488,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-quiz" data-nav="آزمونک">
+<section class="slide" id="s-quiz" data-nav="آزمونک">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۱ از ۴</div>
     <div class="quiz">
@@ -489,7 +505,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-quiz2">
+<section class="slide alt" id="s-quiz2">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۲ از ۴</div>
     <div class="quiz">
@@ -506,7 +522,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-quiz3">
+<section class="slide" id="s-quiz3">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۳ از ۴</div>
     <div class="quiz">
@@ -523,7 +539,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-quiz4">
+<section class="slide alt" id="s-quiz4">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۴ از ۴</div>
     <div class="quiz">
@@ -541,50 +557,50 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-words" data-nav="واژه‌نامه">
+<section class="slide" id="s-words" data-nav="واژه‌نامه">
   <div class="wrap">
     <div class="kick">واژه‌نامه · ۱ از ۳</div>
     <h2>سازوکار</h2>
     <div class="gl">
-      <div><b>هوش مصنوعی مولد <i>Generative AI</i></b><p>هوش مصنوعی‌ای که متن، کد یا تصویر تازه می‌سازد.</p></div>
-      <div><b>مدل زبانی بزرگ <i>LLM</i></b><p>برنامه‌ای که تکه‌ی بعدی متن را پیش‌بینی می‌کند.</p></div>
-      <div><b>توکن <i>Token</i></b><p>تکه‌ای از متن؛ گاهی یک واژه، گاهی بخشی از آن.</p></div>
-      <div><b>دما <i>Temperature</i></b><p>میزان تصادفی بودن انتخاب تکه‌ی بعدی.</p></div>
-      <div><b>فکر کردن <i>Thinking</i></b><p>متن درونی که مدل پیش از جواب می‌سازد تا مسئله را گام‌به‌گام حل کند.</p></div>
+      <div><b>هوش مصنوعی مولد <i>Generative AI</i></b><p>هوش مصنوعی‌ای که متن، کد یا تصویر تازه می‌سازد.</p><details name="s-words"><summary>بیشتر</summary><p>هوش مصنوعی‌های قدیمی‌تر بیشتر دسته‌بندی یا پیش‌بینی می‌کردند؛ مثلاً می‌گفتند ایمیل هرزنامه است یا نه. نوع مولد چیزی می‌سازد که قبلاً نبوده: متن، تصویر، صدا یا کد.</p></details></div>
+      <div><b>مدل زبانی بزرگ <i>LLM</i></b><p>برنامه‌ای که تکه‌ی بعدی متن را پیش‌بینی می‌کند.</p><details name="s-words"><summary>بیشتر</summary><p>«بزرگ» به تعداد پارامترها و حجم متن آموزشی اشاره دارد. Claude، GPT و Gemini نام خانواده‌هایی از این مدل‌ها هستند. مدل با اپی که در آن از مدل استفاده می‌کنید یکی نیست.</p></details></div>
+      <div><b>توکن <i>Token</i></b><p>تکه‌ای از متن؛ گاهی یک واژه، گاهی بخشی از آن.</p><details name="s-words"><summary>بیشتر</summary><p>مدل متن را حرف‌به‌حرف یا کلمه‌به‌کلمه نمی‌بیند؛ به این تکه‌ها می‌شکند. قیمت، سرعت و ظرفیت مدل هم با توکن سنجیده می‌شود. درس ۴ کامل درباره‌ی آن است.</p></details></div>
+      <div><b>دما <i>Temperature</i></b><p>میزان تصادفی بودن انتخاب تکه‌ی بعدی.</p><details name="s-words"><summary>بیشتر</summary><p>دمای پایین یعنی تقریباً همیشه محتمل‌ترین تکه انتخاب شود؛ دمای بالا یعنی تکه‌های کم‌احتمال‌تر هم شانس بگیرند. در اپ‌ها معمولاً دیده نمی‌شود و سازنده آن را تنظیم کرده است.</p></details></div>
+      <div><b>فکر کردن <i>Thinking</i></b><p>متن درونی که مدل پیش از جواب می‌سازد تا مسئله را گام‌به‌گام حل کند.</p><details name="s-words"><summary>بیشتر</summary><p>مدل پیش از جواب، راه‌حل را برای خودش می‌نویسد. این متن هم از توکن ساخته می‌شود، پس زمان و هزینه دارد. همه‌ی کارها به آن نیاز ندارند (درس ۳).</p></details></div>
     </div>
   </div>
 </section>
 
-<section class="slide" id="s-words2">
+<section class="slide alt" id="s-words2">
   <div class="wrap">
     <div class="kick">واژه‌نامه · ۲ از ۳</div>
     <h2>آموزش</h2>
     <div class="gl">
-      <div><b>پیش‌آموزش <i>Pre-training</i></b><p>یادگیری پیش‌بینی با خواندن حجم عظیمی از متن.</p></div>
-      <div><b>پارامترها <i>Parameters</i></b><p>میلیاردها عدد درون مدل که در آموزش تنظیم می‌شوند.</p></div>
-      <div><b>مدل پایه <i>Base Model</i></b><p>حاصل پیش‌آموزش؛ متن را ادامه می‌دهد ولی هنوز دستیار نیست.</p></div>
-      <div><b>تنظیم رفتار <i>Post-training</i></b><p>آموزشی که مدل را دستیاری مفید و ایمن می‌کند.</p></div>
-      <div><b>استنتاج <i>Inference</i></b><p>استفاده از مدل آموزش‌دیده برای تولید پاسخ.</p></div>
-      <div><b>تاریخ قطع دانش <i>Knowledge Cutoff</i></b><p>زمانی که داده‌های آموزشی مدل در آن متوقف شده.</p></div>
+      <div><b>پیش‌آموزش <i>Pre-training</i></b><p>یادگیری پیش‌بینی با خواندن حجم عظیمی از متن.</p><details name="s-words2"><summary>بیشتر</summary><p>مدل میلیاردها بار تکه‌ی بعدی یک متن را حدس می‌زند و با هر خطا کمی اصلاح می‌شود. از همین کار، دستور زبان، دانش عمومی و الگوهای استدلال را یاد می‌گیرد. ماه‌ها زمان و هزینه‌ی زیادی می‌برد.</p></details></div>
+      <div><b>پارامترها <i>Parameters</i></b><p>میلیاردها عدد درون مدل که در آموزش تنظیم می‌شوند.</p><details name="s-words2"><summary>بیشتر</summary><p>هیچ‌کدام از این عددها به‌تنهایی معنایی ندارد؛ دانش مدل در ترکیب همه‌ی آن‌ها پخش است. برای همین نمی‌شود یک «واقعیت» را مثل ردیف پایگاه داده پیدا و پاک کرد.</p></details></div>
+      <div><b>مدل پایه <i>Base Model</i></b><p>حاصل پیش‌آموزش؛ متن را ادامه می‌دهد ولی هنوز دستیار نیست.</p><details name="s-words2"><summary>بیشتر</summary><p>اگر از مدل پایه بپرسید «پایتخت ایران کجاست؟»، ممکن است به‌جای جواب، چند پرسش مشابه دیگر بنویسد؛ چون فقط متن را ادامه می‌دهد. جواب دادن را در مرحله‌ی بعد یاد می‌گیرد.</p></details></div>
+      <div><b>تنظیم رفتار <i>Post-training</i></b><p>آموزشی که مدل را دستیاری مفید و ایمن می‌کند.</p><details name="s-words2"><summary>بیشتر</summary><p>در این مرحله مدل از نمونه‌ی جواب‌های خوب و از بازخورد یاد می‌گیرد چطور کمک کند، کجا رد کند و با چه لحنی حرف بزند. تفاوت «شخصیت» مدل‌ها تا حد زیادی از همین‌جا می‌آید.</p></details></div>
+      <div><b>استنتاج <i>Inference</i></b><p>استفاده از مدل آموزش‌دیده برای تولید پاسخ.</p><details name="s-words2"><summary>بیشتر</summary><p>آموزش یک بار و پرهزینه است؛ استنتاج هر بار که پیام می‌دهید انجام می‌شود. در استنتاج، پارامترهای مدل عوض نمی‌شود؛ پس مدل از گفتگوی شما همان لحظه چیزی «یاد نمی‌گیرد».</p></details></div>
+      <div><b>تاریخ قطع دانش <i>Knowledge Cutoff</i></b><p>زمانی که داده‌های آموزشی مدل در آن متوقف شده.</p><details name="s-words2"><summary>بیشتر</summary><p>اگر درباره‌ی چیزی بعد از این تاریخ بپرسید، مدل یا نمی‌داند یا حدس می‌زند. راهش جستجوی وب یا دادن خود متن به مدل است.</p></details></div>
     </div>
   </div>
 </section>
 
-<section class="slide alt" id="s-words3">
+<section class="slide" id="s-words3">
   <div class="wrap">
     <div class="kick">واژه‌نامه · ۳ از ۳</div>
     <h2>ضعف‌ها و محصول</h2>
     <div class="gl">
-      <div><b>توهم <i>Hallucination</i></b><p>متنی روان و باورپذیر که نادرست است.</p></div>
-      <div><b>چاپلوسی <i>Sycophancy</i></b><p>تمایل مدل به تأیید نظر کاربر، حتی وقتی درست نیست.</p></div>
-      <div><b>اجرای کد <i>Code Execution</i></b><p>مدل برنامه می‌نویسد و محصول آن را اجرا می‌کند؛ برای حساب دقیق.</p></div>
-      <div><b>دستورالعمل سیستم <i>System Prompt</i></b><p>متنی که محصول پیش از پیام شما به مدل می‌دهد.</p></div>
-      <div><b>هارنس <i>Harness</i></b><p>بخشی از محصول که دور مدل ساخته شده و به آن دستورالعمل، ابزار و حافظه می‌دهد.</p></div>
+      <div><b>توهم <i>Hallucination</i></b><p>متنی روان و باورپذیر که نادرست است.</p><details name="s-words3"><summary>بیشتر</summary><p>مدل دنبال ادامه‌ی محتمل است، نه لزوماً درست؛ برای همین گاهی نام کتاب، ماده‌ی قانون یا پیوندی می‌سازد که وجود ندارد. لحن مطمئن نشانه‌ی درستی نیست.</p></details></div>
+      <div><b>چاپلوسی <i>Sycophancy</i></b><p>تمایل مدل به تأیید نظر کاربر، حتی وقتی درست نیست.</p><details name="s-words3"><summary>بیشتر</summary><p>اگر بگویید «به نظرم طرحم عالی است، تو چه می‌گویی؟»، احتمال تأیید بیشتر می‌شود. پرسش خنثی بهتر است: «سه ضعف جدی این طرح را بگو.»</p></details></div>
+      <div><b>اجرای کد <i>Code Execution</i></b><p>مدل برنامه می‌نویسد و محصول آن را اجرا می‌کند؛ برای حساب دقیق.</p><details name="s-words3"><summary>بیشتر</summary><p>مدل در حساب بلند ذهنی اشتباه می‌کند، ولی در نوشتن برنامه‌ی کوتاهی که همان حساب را انجام بدهد خوب است. محصول برنامه را اجرا می‌کند و عدد دقیق را برمی‌گرداند.</p></details></div>
+      <div><b>دستورالعمل سیستم <i>System Prompt</i></b><p>متنی که محصول پیش از پیام شما به مدل می‌دهد.</p><details name="s-words3"><summary>بیشتر</summary><p>در آن نوشته شده دستیار چه نامی دارد، چه لحنی داشته باشد، چه ابزارهایی دارد و چه کارهایی نکند. شما معمولاً آن را نمی‌بینید، ولی در هر پیام همراه بسته فرستاده می‌شود.</p></details></div>
+      <div><b>هارنس <i>Harness</i></b><p>بخشی از محصول که دور مدل ساخته شده و به آن دستورالعمل، ابزار و حافظه می‌دهد.</p><details name="s-words3"><summary>بیشتر</summary><p>یک مدل در دو هارنس متفاوت، دو جور رفتار می‌کند. درس ۷ شش کار هارنس را با مثال نشان می‌دهد.</p></details></div>
     </div>
   </div>
 </section>
 
-<section class="slide" id="s-more" data-nav="مطالعه‌ی بیشتر">
+<section class="slide alt" id="s-more" data-nav="مطالعه‌ی بیشتر">
   <div class="wrap">
     <div class="kick">برای مطالعه‌ی بیشتر</div>
     <h2>اگر خواستید عمیق‌تر شوید</h2>
@@ -597,7 +613,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-next" data-nav="پایان درس">
+<section class="slide" id="s-next" data-nav="پایان درس">
   <div class="wrap">
     <div class="kick">پایان درس ۱</div>
     <h2>خلاصه در یک جمله</h2>

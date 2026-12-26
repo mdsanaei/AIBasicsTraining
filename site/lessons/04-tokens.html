@@ -62,7 +62,7 @@
 <section class="slide" id="s-intro" data-nav="شروع">
   <div class="wrap two wide">
     <div>
-      <div class="crumb"><a href="../index.html#ch2">فصل ۲: توکن و زمینه</a><span>·</span><span>درس ۴ از ۳۱</span></div>
+      <div class="crumb"><a href="../index.html#ch2">فصل ۲: توکن و زمینه</a><span>·</span><span>درس ۴ از ۳۳</span></div>
       <h1 style="margin-top:12px">چرا متن فارسی بیش از دو برابر «جا» می‌گیرد؟</h1>
       <p class="lead">مدل متن را با واحدی به نام «توکن» <span class="en">Token</span> می‌خواند و می‌نویسد (درس ۱). در این درس توکن‌ها را واقعاً می‌شماریم: یک متن، به فارسی و انگلیسی، با نیم‌فاصله و بی‌نیم‌فاصله، با عدد فارسی و لاتین.</p>
       <div class="meta"><span class="pill">حدود ۱۵ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز: درس ۱</span></div>
@@ -74,13 +74,14 @@
 <section class="slide alt" id="s-goals">
   <div class="wrap">
     <div class="kick">در این درس</div>
-    <h2>پنج چیزی که یاد می‌گیرید</h2>
+    <h2>شش چیزی که یاد می‌گیرید</h2>
     <ul class="goals">
       <li>چرا فارسی به تکه‌های بیشتری شکسته می‌شود</li>
       <li>عددهای واقعی: فارسی، انگلیسی، نیم‌فاصله، «ی/ک» عربی و رقم‌ها</li>
       <li>توکن بیشتر در عمل یعنی چه: جا، سقف، هزینه و سرعت</li>
       <li>توکن ورودی، خروجی و «فکر»، و کجا شمارشان را ببینیم</li>
       <li>چند عادت ساده که واقعاً توکن کم می‌کند</li>
+      <li>مدل زبان‌های مختلف را چطور یاد می‌گیرد، و سؤال سخت را به چه زبانی بپرسیم</li>
     </ul>
   </div>
 </section>
@@ -291,6 +292,46 @@
   </div>
 </section>
 
+<section class="slide" id="s-lang" data-nav="زبان‌های مختلف">
+  <div class="wrap">
+    <div class="kick">زبان‌های مختلف · ۱ از ۴</div>
+    <h2>یک مدل برای همه‌ی زبان‌ها، نه یک مدل برای هر زبان</h2>
+<p class="lead">برای فارسی مدل جدایی آموزش نمی‌دهند. متن آموزشی از اول مخلوطی از زبان‌هاست و همان یک مدل همه را با هم یاد می‌گیرد (درس ۱).</p><ul class="goals"><li><span><b>مفهوم‌ها تا حدی مشترک‌اند.</b> پژوهش Anthropic نشان داد «کوچک» و «متضاد» در زبان‌های مختلف بخش‌های مشترکی از مدل را فعال می‌کنند.</span></li>
+<li><span><b>پس آموخته‌ها منتقل می‌شود.</b> چیزی که مدل در متن انگلیسی یاد گرفته، تا حد زیادی در جواب فارسی هم به کار می‌آید.</span></li>
+<li><span><b>ولی سهم زبان‌ها برابر نیست.</b> از زبانی که متن کمتری داشته، مدل اصطلاح و ظرافت کمتری دیده است.</span></li></ul>
+  </div>
+</section>
+
+<section class="slide alt" id="s-lang2">
+  <div class="wrap">
+    <div class="kick">زبان‌های مختلف · ۲ از ۴</div>
+    <h2>کیفیت در زبان‌های دیگر چقدر کمتر است؟</h2>
+<p class="lead">یک آزمون دانش و استدلال را به زبان‌های مختلف از Claude گرفته‌اند. اگر امتیاز انگلیسی هر مدل ۱۰۰ باشد:</p><table class="cmp"><thead><tr><th>زبان</th><th>رده‌ی Opus</th><th>رده‌ی Haiku</th></tr></thead><tbody><tr><td>عربی</td><td>۹۹٫۲</td><td>۹۶٫۶</td></tr>
+<tr><td>هندی</td><td>۹۹٫۲</td><td>۹۶٫۶</td></tr>
+<tr><td>سواحیلی</td><td>۹۸٫۴</td><td>۹۴٫۰</td></tr>
+<tr><td>یوروبا</td><td>۹۷٫۲</td><td>۸۷٫۰</td></tr></tbody></table><p class="small muted" style="margin-top:12px">مستندات Anthropic، آزمون Global-MMLU با بالاترین میزان تلاش، دی ۱۴۰۵. این آزمون روانی و زیبایی متن را نمی‌سنجد.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-lang2b">
+  <div class="wrap">
+    <div class="kick">زبان‌های مختلف · ۳ از ۴</div>
+    <h2>فارسی در این جدول کجاست؟</h2>
+<p class="lead">در این جدول رسمی <b>نیست</b>، پس عدد دقیقی نداریم. دو چیز را می‌شود دید: در مدل قوی فاصله کم است، و در مدل کوچک و زبان کم‌متن بیشتر می‌شود.</p><div class="key" style="margin-top:18px">برای جواب مهم به فارسی از مدل قوی‌تر استفاده کنید، و متن نهایی را خودتان از نظر روانی و اصطلاح بخوانید.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-lang3">
+  <div class="wrap">
+    <div class="kick">زبان‌های مختلف · ۴ از ۴</div>
+    <h2>پس سؤال سخت را به انگلیسی بپرسم؟</h2>
+<p class="lead">معمولاً نه. با مدل قوی، به زبانی بپرسید که <b>منظورتان را دقیق‌تر می‌گویید</b>. انگلیسیِ مبهم از فارسیِ روشن بدتر است.</p><table class="cmp"><thead><tr><th>وضعیت</th><th>زبان</th></tr></thead><tbody><tr><td>موضوع ایرانی: قانون، نامه‌ی اداری، مشتری</td><td>فارسی</td></tr>
+<tr><td>بحث و تصمیم پیچیده</td><td>زبانی که در آن دقیق‌ترید</td></tr>
+<tr><td>کد و موضوع فنی</td><td>فارسی، با اصل انگلیسی اصطلاح‌ها</td></tr>
+<tr><td>مدل کوچک، یا کاری که هزاران بار اجرا می‌شود</td><td>انگلیسی را هم امتحان کنید؛ توکن کمتری می‌خورد</td></tr></tbody></table><div class="ask good">در منبع‌های انگلیسی هم جستجو کن، ولی جواب را به فارسی بنویس و اصل انگلیسی اصطلاح‌ها را در پرانتز بیاور.</div><p class="small muted" style="margin-top:12px">شک دارید؟ یک سؤال را که جوابش را می‌دانید، در دو گفتگوی تازه به دو زبان بپرسید و مقایسه کنید.</p>
+  </div>
+</section>
+
 <section class="slide" id="s-est" data-nav="آزمایش: متن شما">
   <div class="wrap">
     <div class="kick">آزمایش کنید</div>
@@ -323,11 +364,12 @@
 
 <section class="slide" id="s-count2">
   <div class="wrap">
-    <div class="kick">شمار واقعی · ChatGPT و Gemini</div>
+    <div class="kick">شمار واقعی · ChatGPT و Antigravity</div>
     <h2>OpenAI توکن‌سازش را منتشر کرده است</h2>
     <div class="mapr">
       <div><b>ChatGPT</b><small>صفحه‌ی Tokenizer در مستندات OpenAI متن را می‌گیرد، توکن‌ها را رنگی نشان می‌دهد و می‌شمارد. اسلایدهای «تکه‌به‌تکه» همین درس با همان توکن‌ساز ساخته شده‌اند. عددش برای مدل‌های OpenAI است، نه Claude.</small></div>
       <div><b>Gemini</b><small>Google AI Studio شمار توکن را کنار جعبه‌ی پیام نشان می‌دهد؛ برای مدل‌های Gemini.</small></div>
+      <div><b>Codex و Antigravity</b><small>پر شدن پنجره را نشان می‌دهند: در Codex دستور <code dir="ltr">/status</code> و در خط فرمان Antigravity دستور <code dir="ltr">/context</code> (درس ۵).</small></div>
       <div><b>برای Claude چه کنیم؟</b><small>اگر کلید API ندارید، تخمین‌گر همین درس کافی است. برای کار روزمره عدد دقیق لازم نیست؛ مهم این است که بدانید چه چیزی زیاد توکن می‌خورد.</small></div>
     </div>
   </div>

@@ -78,6 +78,21 @@
 .br .new{border:2px solid var(--ink)}
 .five5{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:600px){.five5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lanes{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:7px;background:linear-gradient(var(--line),var(--line)) 16.66% 0/2px 100% no-repeat,linear-gradient(var(--line),var(--line)) 50% 0/2px 100% no-repeat,linear-gradient(var(--line),var(--line)) 83.33% 0/2px 100% no-repeat}
+.lanes li{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));text-align:center}
+.lanes .hd b{grid-column:span 2;justify-self:center;min-width:92px;padding:4px 14px;border-radius:10px;background:var(--ink);color:var(--bg)}
+.lanes .hd b:last-child{background:var(--yellow);color:var(--on-yellow)}
+.lanes .ms{position:relative;padding:5px 26px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:14.5px;line-height:1.6;display:grid;align-items:center}
+.lanes .up .ms,.lanes .pu .ms{grid-column:2/4}
+.lanes .pm .ms,.lanes .mp .ms{grid-column:4/6}
+.lanes .up .ms,.lanes .pu .ms{margin-inline:-14px 4px}
+.lanes .pm .ms,.lanes .mp .ms{margin-inline:4px -14px}
+.lanes .pp .ms{grid-column:2/6;justify-self:center;background:var(--panel2);font-weight:700}
+.lanes .mp .ms{border-color:var(--yellow)}
+.lanes .up .ms::after,.lanes .pm .ms::after{content:"←";position:absolute;left:7px;font-weight:800}
+.lanes .pu .ms::after,.lanes .mp .ms::after{content:"→";position:absolute;right:7px;font-weight:800}
+.lanes .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:600px){.lanes .up .ms,.lanes .pu .ms{grid-column:1/5;margin:0}.lanes .pm .ms,.lanes .mp .ms{grid-column:3/7;margin:0}}
 </style>
 </head>
 <body data-lesson="06">
@@ -122,14 +137,28 @@
     <h2>سه نفر در این مسیر کار می‌کنند</h2>
     <div class="mapr">
       <div><b>شما</b><small>پیام را می‌نویسید و جواب را می‌سنجید.</small></div>
-      <div><b>برنامه</b><small>همان سایت، اپ یا Claude Code که در آن می‌نویسید (درس ۵). بسته را می‌سازد، ابزارها را اجرا می‌کند و گفتگو را نگه می‌دارد.</small></div>
+      <div><b>برنامه</b><small>همان سایت، اپ یا ابزاری مثل Claude Code، Codex و Antigravity که در آن می‌نویسید (درس ۵). بسته را می‌سازد، ابزارها را اجرا می‌کند و گفتگو را نگه می‌دارد.</small></div>
       <div><b>مدل</b><small>روی سرور شرکت سازنده است. فقط متن می‌خواند و متن می‌نویسد.</small></div>
     </div>
     <p style="margin-top:16px">بیشتر سوءتفاهم‌ها از اینجا می‌آید که کار برنامه را به حساب مدل می‌گذاریم. مثلاً «یادش مانده» و «فایل را باز کرد» هر دو کار برنامه است.</p>
   </div>
 </section>
 
-<section class="slide alt" id="s-path" data-nav="نقشه‌ی مسیر">
+<section class="slide alt" id="s-toolwhat" data-nav="ابزار یعنی چه">
+  <div class="wrap">
+    <div class="kick">پیش از نقشه</div>
+    <h2>یک یادآوری: «ابزار» یعنی چه؟</h2>
+    <p class="lead">مدل فقط متن می‌خواند و متن می‌نویسد. هر کار دیگری را باید برنامه برایش انجام بدهد. به هر کدام از این کارهای آماده «ابزار» <span class="en">Tool</span> می‌گویند. سه نمونه:</p>
+    <div class="mapr">
+      <div><b>جستجوی وب</b><small>قیمت امروز را نمی‌داند؛ برنامه جستجو می‌کند و نتیجه را برایش می‌آورد.</small></div>
+      <div><b>خواندن فایل</b><small>پوشه‌ی شما را نمی‌بیند؛ برنامه فایل را باز می‌کند و متنش را می‌دهد.</small></div>
+      <div><b>اجرای کد</b><small>در حساب بلند اشتباه می‌کند؛ کد می‌نویسد و برنامه آن را اجرا می‌کند.</small></div>
+    </div>
+    <p style="margin-top:14px">خیلی از پیام‌ها به ابزار نیازی ندارند. در نقشه‌ی بعدی، اول مسیر بدون ابزار را ببینید.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-path" data-nav="نقشه‌ی مسیر">
   <div class="wrap">
     <div class="kick">نقشه‌ی مسیر</div>
     <h2>شش ایستگاه از ارسال تا جواب</h2>
@@ -145,7 +174,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-order" data-nav="بازی: ترتیب">
+<section class="slide alt" id="s-order" data-nav="بازی: ترتیب">
   <div class="wrap">
     <div class="kick">اول حدس بزنید</div>
     <h2>ایستگاه‌ها را به ترتیب بزنید</h2>
@@ -158,7 +187,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-pack" data-nav="چیدن بسته">
+<section class="slide" id="s-pack" data-nav="چیدن بسته">
   <div class="wrap">
     <div class="kick">ایستگاه ۱ و ۲ · برنامه</div>
     <h2>اول بسته آماده می‌شود، بعد نوبت مدل است</h2>
@@ -168,7 +197,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-wait" data-nav="مکث و نوشتن">
+<section class="slide alt" id="s-wait" data-nav="مکث و نوشتن">
   <div class="wrap">
     <div class="kick">ایستگاه ۳ تا ۵ · مدل</div>
     <h2>چرا اول مکث، بعد نوشتن؟</h2>
@@ -177,7 +206,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-wait2">
+<section class="slide" id="s-wait2">
   <div class="wrap">
     <div class="kick">سه جور انتظار</div>
     <h2>منتظر کدام ایستگاه هستید؟</h2>
@@ -191,7 +220,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-stop">
+<section class="slide alt" id="s-stop">
   <div class="wrap">
     <div class="kick">همان لحظه به کار بیاید</div>
     <h2>لازم نیست تا آخر جواب صبر کنید</h2>
@@ -201,18 +230,33 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-tool" data-nav="ابزار">
+<section class="slide" id="s-tool" data-nav="ابزار">
   <div class="wrap">
     <div class="kick">میان‌بر ابزار</div>
     <h2>مدل ابزار را اجرا نمی‌کند؛ درخواست می‌دهد</h2>
     <p class="lead">مدل فقط متن می‌نویسد. وقتی به جستجو، فایل یا حساب دقیق نیاز دارد، متنی با قالب مشخص می‌نویسد: «این ابزار را با این ورودی اجرا کن». به این متن «فراخوانی ابزار» <span class="en">Tool Call</span> می‌گویند.</p>
     <div class="chat">
-      <div class="bub u">نرخ امروز بلیت قطار تهران به مشهد چقدر است؟</div>
       <div class="bub th tc">ابزار: جستجوی وب · ورودی: «قیمت بلیت قطار تهران مشهد»</div>
-      <div class="bub th tr">سه نتیجه برگشت: …</div>
-      <div class="bub a">طبق سایت فروش بلیت که امروز دیدم، …</div>
     </div>
-    <p style="margin-top:14px">برنامه درخواست را اجرا می‌کند و نتیجه را روی میز می‌گذارد. ChatGPT و Gemini هم همین‌طور کار می‌کنند.</p>
+    <p style="margin-top:14px">این هنوز فقط یک متن است؛ چیزی جستجو نشده. جستجو را برنامه انجام می‌دهد. ChatGPT و Gemini هم همین‌طور کار می‌کنند.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-lanes">
+  <div class="wrap">
+    <div class="kick">سه بازیگر</div>
+    <h2>همان پرسش، میان شما، برنامه و مدل</h2>
+    <ol class="lanes" aria-label="رفت‌وآمد پیام میان شما، برنامه و مدل">
+      <li class="hd" aria-hidden="true"><b>شما</b><b>برنامه</b><b>مدل</b></li>
+      <li class="up"><span class="sr">از شما به برنامه: </span><span class="ms">«نرخ امروز بلیت قطار تهران به مشهد چقدر است؟»</span></li>
+      <li class="pm"><span class="sr">از برنامه به مدل: </span><span class="ms">بسته: دستورالعمل‌ها، فهرست ابزارها و پیام شما</span></li>
+      <li class="mp"><span class="sr">از مدل به برنامه: </span><span class="ms">فراخوانی ابزار: «جستجوی وب، قیمت بلیت قطار تهران مشهد»</span></li>
+      <li class="pp"><span class="sr">خود برنامه: </span><span class="ms">برنامه جستجو را اجرا می‌کند.</span></li>
+      <li class="pm"><span class="sr">از برنامه به مدل: </span><span class="ms">همان بسته، به‌اضافه‌ی سه نتیجه‌ی جستجو</span></li>
+      <li class="mp"><span class="sr">از مدل به برنامه: </span><span class="ms">متن جواب: «طبق سایت فروش بلیت که امروز دیدم، …»</span></li>
+      <li class="pu"><span class="sr">از برنامه به شما: </span><span class="ms">جواب را روی صفحه نشان می‌دهد.</span></li>
+    </ol>
+    <p style="margin-top:14px">شما و مدل هیچ‌وقت مستقیم با هم حرف نمی‌زنید؛ همه‌چیز از برنامه می‌گذرد.</p>
   </div>
 </section>
 
@@ -319,7 +363,17 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-diag" data-nav="بازی: عیب‌یابی">
+<section class="slide alt" id="s-branch3">
+  <div class="wrap">
+    <div class="kick">همین در Codex و Antigravity</div>
+    <h2>وقتی گفتگو عقب می‌رود، فایل‌ها هم برمی‌گردند؟</h2>
+<p class="lead">در ابزارهایی که فایل عوض می‌کنند، برگشتن گفتگو و برگشتن فایل دو چیز جداست:</p><div class="mapr"><div><b><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code</b><small>با <code dir="ltr">/rewind</code> انتخاب می‌کنید: فقط گفتگو، فقط فایل‌ها، یا هر دو.</small></div>
+<div><b><i class="lg lg-codex" aria-hidden="true"></i>Codex</b><small>با <code dir="ltr">/fork</code> گفتگو به یک گفتگوی تازه کپی می‌شود و اصلش می‌ماند. فایل‌ها با آن به عقب برنمی‌گردند.</small></div>
+<div><b><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</b><small>دکمه‌ی Undo روی هر نوبت؛ با گزینه‌ی «Revert file changes» تعیین می‌کنید فایل‌ها هم برگردند یا نه.</small></div></div><p style="margin-top:14px">درس ۱۰ می‌گوید چه چیزهایی در هیچ‌کدام برنمی‌گردد.</p><p class="small muted" style="margin-top:12px">از مستندات سه شرکت، دی ۱۴۰۵.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-diag" data-nav="بازی: عیب‌یابی">
   <div class="wrap">
     <div class="kick">عیب‌یابی</div>
     <h2>گیر در کدام ایستگاه است؟</h2>
@@ -327,7 +381,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-tomorrow" data-nav="از فردا">
+<section class="slide alt" id="s-tomorrow" data-nav="از فردا">
   <div class="wrap">
     <div class="kick">از فردا</div>
     <h2>چهار عادت</h2>
@@ -340,7 +394,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-tomorrow2">
+<section class="slide" id="s-tomorrow2">
   <div class="wrap">
     <div class="kick">از فردا</div>
     <h2>از مدل بخواهید مسیرش را بگوید</h2>
@@ -350,7 +404,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-quiz" data-nav="آزمونک">
+<section class="slide alt" id="s-quiz" data-nav="آزمونک">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۱ از ۴</div>
 
@@ -368,7 +422,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-quiz2">
+<section class="slide" id="s-quiz2">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۲ از ۴</div>
 
@@ -386,7 +440,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-quiz3">
+<section class="slide alt" id="s-quiz3">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۳ از ۴</div>
 
@@ -404,7 +458,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-quiz4">
+<section class="slide" id="s-quiz4">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۴ از ۴</div>
 
@@ -423,31 +477,31 @@
   </div>
 </section>
 
-<section class="slide" id="s-words" data-nav="واژه‌نامه">
+<section class="slide alt" id="s-words" data-nav="واژه‌نامه">
   <div class="wrap">
     <div class="kick">واژه‌نامه · ۱ از ۲</div>
     <h2>خواندن و نوشتن</h2>
     <div class="gl">
-      <div><b>پخش تدریجی <i>Streaming</i></b><p>نشان دادن جواب، هم‌زمان با ساخته شدن هر تکه.</p></div>
-      <div><b>کش پرامپت <i>Prompt Caching</i></b><p>نگه داشتن موقت نتیجه‌ی خواندن بخش تکراری روی سرور، تا دوباره از صفر خوانده نشود.</p></div>
-      <div><b>شاخه <i>Branch</i></b><p>مسیر تازه‌ی گفتگو که با ویرایش یک پیام قبلی ساخته می‌شود.</p></div>
+      <div><b>پخش تدریجی <i>Streaming</i></b><p>نشان دادن جواب، هم‌زمان با ساخته شدن هر تکه.</p><details name="s-words"><summary>بیشتر</summary><p>جواب را زودتر تمام نمی‌کند؛ فقط زودتر شروع به دیدنش می‌کنید. خوبی‌اش این است که اگر مسیر اشتباه بود، همان اول متوقفش می‌کنید.</p></details></div>
+      <div><b>کش پرامپت <i>Prompt Caching</i></b><p>نگه داشتن موقت نتیجه‌ی خواندن بخش تکراری روی سرور، تا دوباره از صفر خوانده نشود.</p><details name="s-words"><summary>بیشتر</summary><p>فقط وقتی کار می‌کند که ابتدای بسته عین قبل باشد. متن جواب را نگه نمی‌دارد؛ نتیجه‌ی خواندن بسته را نگه می‌دارد. بعد از مدتی بی‌استفاده ماندن از بین می‌رود.</p></details></div>
+      <div><b>شاخه <i>Branch</i></b><p>مسیر تازه‌ی گفتگو که با ویرایش یک پیام قبلی ساخته می‌شود.</p><details name="s-words"><summary>بیشتر</summary><p>پیام‌های مسیر قبلی پاک نمی‌شوند، ولی در بسته‌ی مسیر تازه هم نیستند. برای همین اصلاح پیام قبلی، میز را تمیزتر از فرستادن «نه، منظورم این بود» نگه می‌دارد.</p></details></div>
     </div>
   </div>
 </section>
 
-<section class="slide alt" id="s-words2">
+<section class="slide" id="s-words2">
   <div class="wrap">
     <div class="kick">واژه‌نامه · ۲ از ۲</div>
     <h2>ابزار</h2>
     <div class="gl">
-      <div><b>فراخوانی ابزار <i>Tool Call</i></b><p>متنی که مدل می‌نویسد تا برنامه ابزاری را با ورودی مشخص اجرا کند.</p></div>
-      <div><b>نتیجه‌ی ابزار <i>Tool Result</i></b><p>چیزی که برنامه بعد از اجرا به بسته اضافه می‌کند و مدل می‌خواند.</p></div>
-      <div><b>حلقه‌ی ایجنتی <i>Agentic Loop</i></b><p>تکرار «درخواست ابزار، اجرا، خواندن نتیجه» تا کار تمام شود (فصل ۷).</p></div>
+      <div><b>فراخوانی ابزار <i>Tool Call</i></b><p>متنی که مدل می‌نویسد تا برنامه ابزاری را با ورودی مشخص اجرا کند.</p><details name="s-words2"><summary>بیشتر</summary><p>مثلاً: «ابزار جستجو، ورودی: قیمت بلیت». نوشتن این متن هیچ کاری انجام نمی‌دهد تا وقتی برنامه آن را اجرا کند؛ برای همین برنامه می‌تواند قبلش از شما اجازه بگیرد.</p></details></div>
+      <div><b>نتیجه‌ی ابزار <i>Tool Result</i></b><p>چیزی که برنامه بعد از اجرا به بسته اضافه می‌کند و مدل می‌خواند.</p><details name="s-words2"><summary>بیشتر</summary><p>مدل این متن را هم مثل بقیه‌ی بسته می‌خواند. اگر صفحه‌ی وب اشتباه یا فریبنده باشد، همان وارد کار مدل می‌شود؛ پس منبع مهم است.</p></details></div>
+      <div><b>حلقه‌ی ایجنتی <i>Agentic Loop</i></b><p>تکرار «درخواست ابزار، اجرا، خواندن نتیجه» تا کار تمام شود (فصل ۷).</p><details name="s-words2"><summary>بیشتر</summary><p>هر دور یعنی یک بار خواندن دوباره‌ی کل میز. به همین دلیل کار ایجنتی چندمرحله‌ای خیلی بیشتر از یک پرسش ساده مصرف دارد.</p></details></div>
     </div>
   </div>
 </section>
 
-<section class="slide" id="s-more" data-nav="مطالعه‌ی بیشتر">
+<section class="slide alt" id="s-more" data-nav="مطالعه‌ی بیشتر">
   <div class="wrap">
     <div class="kick">برای مطالعه‌ی بیشتر</div>
     <h2>اگر خواستید عمیق‌تر شوید</h2>
@@ -460,7 +514,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-next" data-nav="پایان درس">
+<section class="slide" id="s-next" data-nav="پایان درس">
   <div class="wrap">
     <div class="kick">پایان درس ۶ و فصل ۲</div>
     <h2>خلاصه در یک جمله</h2>

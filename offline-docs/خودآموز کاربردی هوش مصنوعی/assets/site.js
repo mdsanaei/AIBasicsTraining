@@ -3,7 +3,7 @@ window.COURSE = (function () {
   const chapters = [
     { t: "مدل‌ها و فکر کردن", d: "مدل زبانی واقعاً چه می‌کند، کدام مدل برای کدام کار، و «فکر کردن» چیست.", lessons: [
       { id: "01", t: "مدل زبانی واقعاً چه کار می‌کند؟", d: "پیش‌بینی تکه‌ی بعدی، آموزش و استفاده، توهم، و فرق مدل با محصول.", a: "همه", file: "lessons/01-what-is-llm.html", min: 15 },
-      { id: "02", t: "خانواده‌ی مدل‌ها و انتخاب مدل", d: "رده‌های Fable، Opus، Sonnet و Haiku و اینکه کی کدام.", a: "همه", file: "lessons/02-models.html", min: 15 },
+      { id: "02", t: "خانواده‌ی مدل‌ها و انتخاب مدل", d: "رده‌های Fable، Opus، Sonnet و Haiku، معادلشان در ChatGPT و Antigravity، و اینکه کی کدام.", a: "همه", file: "lessons/02-models.html", min: 15 },
       { id: "03", t: "میزان تلاش و «فکر کردن»", d: "سطح‌های تلاش، اثرشان بر کیفیت، سرعت و هزینه.", a: "همه", file: "lessons/03-effort.html", min: 15 }
     ]},
     { t: "توکن و زمینه", d: "مدل با چه واحدی می‌خواند، چه چیزی می‌بیند، و یک پیام چه مسیری طی می‌کند.", lessons: [
@@ -12,21 +12,21 @@ window.COURSE = (function () {
       { id: "06", t: "مسیر یک پیام", d: "از لحظه‌ی فشردن دکمه‌ی ارسال تا پاسخ، ایستگاه‌به‌ایستگاه: بسته، خواندن، فکر، نوشتن، ابزار و کش.", a: "همه", file: "lessons/06-message-path.html", min: 15 }
     ]},
     { t: "محیط‌ها و هارنس", d: "یک مدل در محیط‌های مختلف، و نرم‌افزاری که دور آن پیچیده شده است.", lessons: [
-      { id: "07", t: "هارنس چیست؟", d: "موتور و بدنه: چرا یک مدل در دو برنامه رفتار متفاوت دارد.", a: "همه" },
-      { id: "08", t: "وب، دسکتاپ، خط فرمان و API", d: "هر محیط به چه چیزی دسترسی دارد و برای چه کسی است.", a: "همه" },
-      { id: "09", t: "API از نزدیک", d: "مدل بدون هارنس: درخواست، پاسخ و کلید.", a: "فنی" },
-      { id: "10", t: "کنترل‌های هارنس", d: "حالت‌های مجوز، برگشت به عقب، و کنترل مرورگر و کامپیوتر.", a: "همه" }
+      { id: "07", t: "هارنس چیست؟", d: "موتور و بدنه: چرا یک مدل در دو برنامه رفتار متفاوت دارد.", a: "همه", file: "lessons/07-harness.html", min: 15 },
+      { id: "08", t: "وب، دسکتاپ، خط فرمان و API", d: "هر محیط به چه چیزی دسترسی دارد و برای چه کسی است.", a: "همه", file: "lessons/08-environments.html", min: 15 },
+      { id: "09", t: "API از نزدیک", d: "مدل بدون هارنس: درخواست، پاسخ و کلید.", a: "فنی", file: "lessons/09-api.html", min: 15 },
+      { id: "10", t: "کنترل‌های هارنس", d: "حالت‌های مجوز، برگشت به عقب، و کنترل مرورگر و کامپیوتر.", a: "همه", file: "lessons/10-controls.html", min: 15 }
     ]},
     { t: "کار روزمره", d: "عادت‌هایی که کیفیت کار را بالا و هزینه را پایین نگه می‌دارند.", lessons: [
       { id: "11", t: "سشن و حافظه", d: "مدل چه چیزی را به یاد می‌آورد، و سشن و حافظه چطور کار می‌کنند.", a: "همه" },
       { id: "12", t: "مدیریت زمینه و compact", d: "فشرده‌سازی، شروع دوباره، یا ویرایش پیام قبلی.", a: "همه" },
       { id: "13", t: "درخواست مؤثر و مهندسی زمینه", d: "چه بگوییم، چه چیزی روی میز بگذاریم، و چطور راه بررسی بدهیم.", a: "همه" },
-      { id: "14", t: "سقف استفاده و گفتگوی سرد", d: "سقف پنج‌ساعته و هفتگی، کش پرامپت، و چرا پیام بعد از یک ساعت گران‌تر است.", a: "همه" }
+      { id: "14", t: "سقف استفاده و گفتگوی سرد", d: "سقف پنج‌ساعته و هفتگی در سه ابزار، کش پرامپت، و چرا پیام بعد از یک ساعت گران‌تر است.", a: "همه" }
     ]},
     { t: "کار با مستندات", d: "مستند منبع اصلی است و گفتگو موقت: پروژه، پوشه، اندازه‌ی سشن و قواعد نوشتن.", lessons: [
       { id: "15", t: "فایل‌ها و قالب‌ها: چرا Markdown؟", d: "فایل md چیست، با چه بخوانیم، و فرقش با PDF و Word از نگاه مدل.", a: "همه" },
       { id: "16", t: "کار با هوش یعنی کار با مستندات", d: "چرا «یک گفتگوی بی‌پایان» گران، فراموشکار و گم‌شدنی است، و چرخه‌ی درست کار.", a: "همه" },
-      { id: "17", t: "پروژه و پوشه: راه‌اندازی درست", d: "پروژه در claude.ai، پوشه در Claude Code، و الگوی پوشه‌ی یک کار.", a: "همه" },
+      { id: "17", t: "پروژه و پوشه: راه‌اندازی درست", d: "پروژه در Claude و ChatGPT، پوشه در Claude Code، Codex و Antigravity، و الگوی پوشه‌ی یک کار.", a: "همه" },
       { id: "18", t: "اندازه‌ی سشن و قواعد مستندسازی", d: "یک سشن یعنی یک کار؛ کی ببندیم، پیش از بستن چه بنویسیم، و مستند خوب چه شکلی است.", a: "همه" }
     ]},
     { t: "افزونه‌ها", d: "راه‌هایی که هارنس را برای کار خودمان شکل می‌دهیم.", lessons: [
@@ -42,7 +42,7 @@ window.COURSE = (function () {
       { id: "26", t: "چهار لایه‌ی مهندسی", d: "از پرامپت تا حلقه؛ و مفاهیم هم‌خانواده.", a: "همه" }
     ]},
     { t: "داده، امنیت و مسئولیت", d: "چه چیزی کجا می‌ماند، با رمز و اسرار چه کنیم، و مسئولیت با کیست.", lessons: [
-      { id: "27", t: "گفتگوی ما کجا ذخیره می‌شود؟", d: "سرور شرکت، پوشه‌ی داده‌های Claude روی کامپیوتر، دقیقاً چه چیزی در فایل سشن هست، و از بیرون چه دیده می‌شود.", a: "همه" },
+      { id: "27", t: "گفتگوی ما کجا ذخیره می‌شود؟", d: "سرور شرکت، پوشه‌ی داده‌های Claude، Codex و Antigravity روی کامپیوتر، دقیقاً چه چیزی در فایل سشن هست، و از بیرون چه دیده می‌شود.", a: "همه" },
       { id: "28", t: "پاک کردن و ردپا", d: "پاک کردن گفتگو چه چیزی را از کجا پاک می‌کند و چه چیزی را نه؛ و چرا رمز لو رفته را باید عوض کرد.", a: "همه" },
       { id: "29", t: "رمزها و اطلاعات محرمانه", d: "مدل از رمز استفاده کند، بی‌آنکه آن را ببیند.", a: "همه" },
       { id: "30", t: "هزینه و انتخاب هوشمند", d: "هزینه‌ی API، عوامل هزینه و هزینه به‌ازای کار انجام‌شده.", a: "همه" },
@@ -175,18 +175,56 @@ window.COURSE = (function () {
     }
     if (prevB) { prevB.textContent = cur || !pv ? "قبلی" : `درس ${fa(+prevL.id)}`; prevB.disabled = !cur && !pv; }
     mark(cur);
+    pin(); label();
     window.scrollTo(0, 0);
     document.dispatchEvent(new CustomEvent("slidechange"));
   };
+  // Hold the slide's top edge where it first appears, so an answer that opens below never moves what is above it.
+  const pin = () => {
+    const s = slides[cur], w = s && s.querySelector(".wrap");
+    if (!w || !body.classList.contains("present")) return;
+    const room = innerHeight - 88, least = Math.min(56, Math.max(20, innerHeight * 0.04));
+    const grow = s.querySelector(".why[hidden]") || s.querySelector(".quiz") ? 110 : s.querySelector(".demo,details") ? 40 : 0;
+    s.style.setProperty("--pin", Math.max(least, (room - w.offsetHeight - grow) / 2) + "px");
+  };
+  addEventListener("resize", pin);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(pin);
+
+  // A box with several cases or tabs: the bar's buttons walk through it first, then leave the slide.
+  const PV = "[data-pv],#pkPrev,#dgPrev,#prPrev,#gPrev", NX = "[data-nx],#pkNext,#dgNext,#prNext,#gNext";
+  const seen = b => b && !b.disabled && !b.closest("[hidden]");
+  // the button inside the current slide that this step should press, or null when the box is at its end
+  const inner = d => {
+    const s = slides[cur], pv = s.querySelector(PV), nx = s.querySelector(NX);
+    if (nx) return d > 0 ? (nx.textContent.trim() === "از اول" ? null : nx) : (seen(pv) ? pv : null);
+    const go = s.querySelector("#mNext");
+    if (d > 0 && seen(go)) return go;
+    const t = [...s.querySelectorAll(".ptabs button")], at = t.findIndex(b => b.getAttribute("aria-pressed") === "true");
+    return at < 0 ? null : t[at + d] || null;
+  };
+  const press = b => { const f = document.activeElement; b.click(); if (f && f.isConnected && f !== document.activeElement) f.focus({ preventScroll: true }); };
+  const rewind = d => { for (let k = 0, b; k < 60 && (b = inner(d)); k++) press(b); };
+  const label = () => {
+    if (!nextB || !slides[cur].querySelector(NX + ",.ptabs")) return;
+    if (inner(1)) { nextB.textContent = slides[cur].querySelector(NX) ? "مورد بعدی" : "بعدی"; nextB.title = ""; }
+    else if (cur < slides.length - 1) nextB.textContent = "بعدی";
+    if (prevB) prevB.textContent = inner(-1) && slides[cur].querySelector(PV) ? "مورد قبلی" : "قبلی";
+  };
+  document.addEventListener("click", () => { if (body.classList.contains("present")) label(); });
   // Past the last slide: the next lesson, still presenting. Before the first: the end of the previous lesson.
   const goLesson = (l, at) => {
     S.set(GO, { l: l.id, at, fs: !!document.fullscreenElement, t: Date.now() });
     location.href = "../" + l.file;
   };
   const step = d => {
+    const b = inner(d);
+    if (b) { press(b); label(); return; }
     if (d > 0 && cur === slides.length - 1) { if (nextL && nextL.file) goLesson(nextL, "first"); else location.href = "../index.html#toc"; }
     else if (d < 0 && cur === 0) { if (prevL && prevL.file) goLesson(prevL, "last"); }
-    else show(cur + d);
+    else {
+      show(cur + d);
+      if (slides[cur].querySelector(NX + ",.ptabs")) { rewind(-d); pin(); label(); }
+    }
   };
   const enter = () => { const k = nearest(); body.classList.add("present"); show(k); };
   const leave = () => {
@@ -333,7 +371,7 @@ window.COURSE = (function () {
     $("nWhere").textContent = `اسلاید ${fa(target.n)} از ${fa(slides.length)}: ${target.t}`;
     $("nSub").textContent = lessonName(lesson);
     const mine = a.map((x, i) => ({ ...x, i })).filter(x => x.l === lesson && x.s === target.s);
-    $("nList").innerHTML = mine.map(x => `<li><div>${esc(x.x)}<small>${esc(fa(x.at))}</small></div><button type="button" data-del="${x.i}">حذف</button></li>`).join("");
+    $("nList").innerHTML = mine.map(x => `<li><div>${esc(x.x)}<small>${esc(fa(x.at))}</small></div><span class="nact"><button type="button" data-edit="${x.i}">ویرایش</button><button type="button" data-del="${x.i}">حذف</button></span></li>`).join("");
   };
   const refreshOut = () => { $("nOut").value = exportText() || "هنوز یادداشتی ثبت نشده است."; };
   const open = v => {
@@ -367,7 +405,33 @@ window.COURSE = (function () {
   $("nSave").addEventListener("click", () => add(false));
   // Ctrl/Cmd + Enter: save and close the panel
   $("nText").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); add(true); } });
+  // edit in place: the note turns into a text box with its own save and cancel
+  const editing = () => $("nList").querySelector("textarea");
+  const startEdit = b => {
+    paint();
+    const i = +b.dataset.edit, x = load()[i], li = $("nList").querySelector(`[data-edit="${i}"]`).closest("li");
+    if (!x) return;
+    li.className = "ned"; li.dataset.i = i;
+    li.innerHTML = `<textarea rows="4" aria-label="ویرایش یادداشت"></textarea><div class="nrow"><button class="btn main" type="button" data-ok>ذخیره‌ی تغییر</button><button class="btn" type="button" data-no>انصراف</button></div>`;
+    const t = li.querySelector("textarea");
+    t.value = x.x; t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+  };
+  const endEdit = keep => {
+    const t = editing(); if (!t) return;
+    const i = +t.closest("li").dataset.i, v = t.value.trim();
+    if (keep) { if (!v) { t.focus(); return; } const a = load(); if (a[i]) { a[i].x = v; save(a); } }
+    paint();
+    if (!$("nExp").hidden) refreshOut();
+    const back = $("nList").querySelector(`[data-edit="${i}"]`); if (back) back.focus();
+  };
+  $("nList").addEventListener("keydown", e => {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && e.target.matches("textarea")) { e.preventDefault(); endEdit(true); }
+  });
   $("nList").addEventListener("click", e => {
+    const ed = e.target.closest("[data-edit]");
+    if (ed) { startEdit(ed); return; }
+    if (e.target.closest("[data-ok]")) { endEdit(true); return; }
+    if (e.target.closest("[data-no]")) { endEdit(false); return; }
     const b = e.target.closest("[data-del]");
     if (!b) return;
     const a = load(); a.splice(+b.dataset.del, 1); save(a); paint();
@@ -411,14 +475,14 @@ window.COURSE = (function () {
 
   // keys: N (or the same key on a Persian keyboard) opens; Esc closes before it can leave presentation mode
   window.addEventListener("keydown", e => {
-    if (e.key === "Escape" && !pan.hidden) { e.stopPropagation(); e.preventDefault(); open(false); btn.focus(); return; }
+    if (e.key === "Escape" && !pan.hidden) { e.stopPropagation(); e.preventDefault(); if (editing()) { endEdit(false); return; } open(false); btn.focus(); return; }
     if (e.target.closest("input,textarea,select,[contenteditable]")) return;
     if ((e.key === "n" || e.key === "N" || e.key === "د") && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); open(pan.hidden); }
   }, true);
   document.addEventListener("slidechange", () => {
-    if (pan.hidden || $("nText").value.trim()) return;
+    if (pan.hidden || $("nText").value.trim() || editing()) return;
     target = current(); paint();
   });
-  document.addEventListener("click", e => { if (!pan.hidden && !pan.contains(e.target) && !btn.contains(e.target) && !e.target.closest(".pbar")) open(false); });
+  document.addEventListener("click", e => { if (e.isTrusted && !pan.hidden && !e.composedPath().includes(pan) && !btn.contains(e.target) && !e.target.closest(".pbar")) open(false); });
   paint();
 }
