@@ -19,7 +19,7 @@ window.COURSE = (function () {
     ]},
     { t: "کار روزمره", d: "عادت‌هایی که کیفیت کار را بالا و هزینه را پایین نگه می‌دارند.", lessons: [
       { id: "11", t: "سشن و حافظه", d: "مدل چه چیزی را به یاد می‌آورد، و سشن و حافظه چطور کار می‌کنند.", a: "همه" },
-      { id: "12", t: "مدیریت زمینه و compact", d: "فشرده‌سازی، شروع دوباره، یا ویرایش پیام قبلی.", a: "همه" },
+      { id: "12", t: "مدیریت زمینه و Compact", d: "فشرده‌سازی، شروع دوباره، یا ویرایش پیام قبلی.", a: "همه" },
       { id: "13", t: "درخواست مؤثر و مهندسی زمینه", d: "ویژگی‌های پرامپت خوب، کلی یا جزئی، اثر اینتر و نقطه و بالت، و راه بررسی.", a: "همه", file: "lessons/13-prompting.html", min: 15 },
       { id: "14", t: "سقف استفاده و گفتگوی سرد", d: "سقف پنج‌ساعته و هفتگی در سه ابزار، کش پرامپت، و چرا پیام بعد از یک ساعت گران‌تر است.", a: "همه" }
     ]},
@@ -46,7 +46,7 @@ window.COURSE = (function () {
       { id: "28", t: "پاک کردن و ردپا", d: "پاک کردن گفتگو چه چیزی را از کجا پاک می‌کند و چه چیزی را نه؛ و چرا رمز لو رفته را باید عوض کرد.", a: "همه" },
       { id: "29", t: "رمزها و اطلاعات محرمانه", d: "مدل از رمز استفاده کند، بی‌آنکه آن را ببیند.", a: "همه" },
       { id: "30", t: "هزینه و انتخاب هوشمند", d: "هزینه‌ی API، عوامل هزینه و هزینه به‌ازای کار انجام‌شده.", a: "همه" },
-      { id: "31", t: "مسئولیت و بازبینی: چالش «Looks good to me»", d: "چرا کم‌کم نخوانده تأیید می‌کنیم، انحراف‌های کوچک چطور بزرگ می‌شوند، و قاعده‌های تیم.", a: "همه", file: "lessons/31-responsibility.html", min: 15 }
+      { id: "31", t: "مسئولیت و بازبینی: چالش «Looks Good To Me»", d: "چرا کم‌کم نخوانده تأیید می‌کنیم، انحراف‌های کوچک چطور بزرگ می‌شوند، و قاعده‌های تیم.", a: "همه", file: "lessons/31-responsibility.html", min: 15 }
     ]},
     { t: "کاربرد و آینده", d: "با هوش چه کارهایی می‌شود کرد، و برای آنچه در راه است چطور آماده شویم.", lessons: [
       { id: "32", t: "با هوش چه کارهایی می‌شود کرد؟", d: "نوشتن، کدنویسی و اپ، مالی و کار تکراری؛ با نمونه‌های واقعی و راه پیدا کردن کار مناسب.", a: "همه", file: "lessons/32-use-cases.html", min: 15 },
@@ -62,6 +62,21 @@ window.COURSE = (function () {
   const setDone = (id, v) => { const p = load(); if (v) p[id] = 1; else delete p[id]; save(p); };
   return { chapters, all, fa, isDone, setDone };
 })();
+
+// Prompts look like the message box of a chat app. The buttons are only a picture, so screen readers skip them.
+{
+  const ico = (c, d) => { const i = document.createElement("span"); i.className = "ci " + c; i.setAttribute("aria-hidden", "true"); i.innerHTML = `<svg viewBox="0 0 24 24" width="19" height="19">${d}</svg>`; return i; };
+  document.querySelectorAll(".ask").forEach(a => {
+    const box = document.createElement("div"), txt = document.createElement("div");
+    box.className = "composer"; txt.className = "ctext";
+    txt.append(...a.childNodes); box.append(txt); a.append(box); a.classList.add("sim");
+  });
+  document.querySelectorAll(".composer").forEach(b => {
+    b.prepend(ico("add", '<path d="M12 5v14M5 12h14"/>'));
+    b.append(ico("mic", '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>'),
+      ico("go", '<path d="M12 19V5M6 11l6-6 6 6"/>'));
+  });
+}
 
 // Shared lesson behaviour: section nav, presentation mode, quiz, done-marker, prev/next.
 {

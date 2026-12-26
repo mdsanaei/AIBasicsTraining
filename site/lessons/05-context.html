@@ -6,8 +6,8 @@
 <title>درس ۵: پنجره‌ی زمینه</title>
 <meta name="claude:search" content="Lesson 5 of a Persian AI fundamentals course: the context window, called the model's desk. A viewer opens the full text sent with one message, layer by layer. Covers which text the word instructions means, how past chats reach the model, window sizes in Claude, ChatGPT and Gemini, a growing-conversation simulator, context rot and whether more thinking effort makes up for it, and retrieval (RAG). Readable lesson and slide deck, with games, a quiz and a glossary.">
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/look.js"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261226b">
+<script src="../assets/look.js?v=20261226b"></script>
 <style>
 .desk{display:grid;gap:6px;margin-top:16px}
 .desk > div{display:grid;grid-template-columns:minmax(0,34px) minmax(0,1fr);gap:12px;align-items:start;padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
@@ -132,7 +132,8 @@
     <div class="kick">با چشم خودتان ببینید</div>
     <h2>در هر پیام، دقیقاً چه متنی فرستاده می‌شود؟</h2>
     <div class="demo" aria-label="متن کامل بسته‌ای که برای مدل فرستاده می‌شود">
-      <div class="dh"><b>پیام شما فقط این بود: «حالا برای مدیرم در سه جمله خلاصه‌اش کن.»</b><span class="small muted">بازسازی آموزشی</span></div>
+      <div class="dh"><b>شما فقط این را نوشتید:</b><span class="small muted">بازسازی آموزشی</span></div>
+      <div class="composer" style="margin-bottom:12px"><div class="ctext">حالا برای مدیرم در سه جمله خلاصه‌اش کن.</div></div>
       <div class="ptabs" id="pTabs" role="group" aria-label="لایه‌های بسته"></div>
       <div class="why" id="pSum" aria-live="polite"></div>
       <div class="ptext" id="pText" tabindex="0" aria-label="متن لایه"></div>
@@ -161,7 +162,7 @@
     <p class="lead">این واژه برای سه متن مختلف به کار می‌رود. فرقشان در این است که چه کسی آن را نوشته و کجا اثر دارد.</p>
     <div class="desk">
       <div><i>۱</i><div><b>دستورالعمل سیستم <span class="en">System Prompt</span></b><small>سازنده‌ی برنامه نوشته است؛ نمی‌توانید عوضش کنید. در همه‌ی گفتگوها هست.</small></div></div>
-      <div class="y"><i>۲</i><div><b>دستورالعمل شخصی شما</b><small>خودتان در تنظیمات می‌نویسید؛ در همه‌ی گفتگوهایتان اثر دارد. در ChatGPT نامش Custom instructions است؛ در Claude و Gemini هم در تنظیمات جای مشابهی هست. در Claude Code فایل <code dir="ltr">CLAUDE.md</code> در پوشه‌ی کاربری‌تان است.</small></div></div>
+      <div class="y"><i>۲</i><div><b>دستورالعمل شخصی شما</b><small>خودتان در تنظیمات می‌نویسید؛ در همه‌ی گفتگوهایتان اثر دارد. در ChatGPT نامش Custom Instructions است؛ در Claude و Gemini هم در تنظیمات جای مشابهی هست. در Claude Code فایل <code dir="ltr">CLAUDE.md</code> در پوشه‌ی کاربری‌تان است.</small></div></div>
       <div class="y"><i>۳</i><div><b>دستورالعمل پروژه <span class="en">Project Instructions</span></b><small>خودتان برای یک پروژه می‌نویسید؛ فقط در گفتگوهای همان پروژه اثر دارد. در Claude و ChatGPT بخش Instructions پروژه، و در Claude Code فایل <code dir="ltr">CLAUDE.md</code> در پوشه‌ی پروژه است.</small></div></div>
     </div>
     <p class="small muted" style="margin-top:12px">پس <code dir="ltr">CLAUDE.md</code> یکی از شکل‌های «دستورالعمل» است. نامش در ابزارهای دیگر فرق دارد (اسلاید بعد) و درس ۱۷ نوشتنش را نشان می‌دهد.</p>
@@ -213,7 +214,7 @@
       <thead><tr><th>ابزار</th><th>رفتار</th><th>خاموش کردن</th></tr></thead>
       <tbody>
         <tr><td>ChatGPT</td><td>با روشن بودن حافظه، از گفتگوهای گذشته‌تان هم کمک می‌گیرد. گفتگوهای هر پروژه می‌توانند به هم ارجاع بدهند.</td><td>تنظیمات، Personalization، بخش Memory</td></tr>
-        <tr><td>Claude</td><td>حافظه در حساب‌های شخصی پیش‌فرض روشن است. جستجو در گفتگوهای قبلی برای اشتراک‌های پولی است و وقتی انجام شود، در گفتگو به شکل یک ابزار دیده می‌شود.</td><td>تنظیمات، «Search and reference chats» و بخش حافظه</td></tr>
+        <tr><td>Claude</td><td>حافظه در حساب‌های شخصی پیش‌فرض روشن است. جستجو در گفتگوهای قبلی برای اشتراک‌های پولی است و وقتی انجام شود، در گفتگو به شکل یک ابزار دیده می‌شود.</td><td>تنظیمات، «Search and Reference Chats» و بخش حافظه</td></tr>
         <tr><td>Gemini</td><td>با روشن بودن حافظه، از گفتگوهای گذشته برای شخصی‌تر کردن جواب استفاده می‌کند.</td><td>تنظیمات، بخش شخصی‌سازی</td></tr>
       </tbody>
     </table>
@@ -227,7 +228,7 @@
     <div class="kick">گفتگوهای قبلی</div>
     <h2>در ابزارهای کار روی پوشه، از قبل چه می‌ماند؟</h2>
 <table class="cmp"><thead><tr><th>ابزار</th><th>یادداشت خودکار از کارهای قبلی</th><th>چیزی که همیشه می‌آید</th></tr></thead><tbody><tr><td><b><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code</b></td><td>برای هر پروژه یادداشت برمی‌دارد و در گفتگوی بعدی همان پروژه می‌آورد.</td><td><code dir="ltr">CLAUDE.md</code> یا <code dir="ltr">AGENTS.md</code></td></tr>
-<tr><td><b><i class="lg lg-codex" aria-hidden="true"></i>Codex</b></td><td>حافظه‌ی خودش را دارد، جدا از حافظه‌ی ChatGPT؛ پیش‌فرض خاموش است و در تنظیمات با «Enable Codex memories» روشن می‌شود.</td><td><code dir="ltr">AGENTS.md</code></td></tr>
+<tr><td><b><i class="lg lg-codex" aria-hidden="true"></i>Codex</b></td><td>حافظه‌ی خودش را دارد، جدا از حافظه‌ی ChatGPT؛ پیش‌فرض خاموش است و در تنظیمات با «Enable Codex Memories» روشن می‌شود.</td><td><code dir="ltr">AGENTS.md</code></td></tr>
 <tr><td><b><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</b></td><td>در مستنداتی که بررسی کردیم توضیح روشنی نیست؛ رویش حساب نکنید.</td><td><code dir="ltr">AGENTS.md</code> یا <code dir="ltr">GEMINI.md</code></td></tr></tbody></table><p style="margin-top:14px">راه مطمئن در هر سه یکی است: چیزی را که باید همیشه بداند، در فایل دستورالعمل بنویسید، نه در گفتگو.</p><p class="small muted" style="margin-top:12px">از مستندات سه شرکت، دی ۱۴۰۵.</p>
   </div>
 </section>
@@ -371,7 +372,7 @@
     <div class="mapr">
       <div><b>گفتگو در Claude، اشتراک پولی</b><small>اگر اجرای کد روشن باشد، Claude نزدیک سقف، پیام‌های قدیمی‌تر را خودکار خلاصه می‌کند تا گفتگو ادامه پیدا کند. متن کامل گفتگو برای شما می‌ماند، ولی مدل از آن بخش فقط خلاصه را می‌بیند؛ و گفتگوی طولانی سقف استفاده را زودتر پر می‌کند.</small></div>
       <div><b>Claude Code، Codex و Antigravity</b><small>نزدیک سقف، گفتگو را خودکار فشرده می‌کنند؛ در هر سه با دستور <code dir="ltr">/compact</code> هم می‌شود خودتان این کار را بکنید (درس ۱۲).</small></div>
-      <div><b>ChatGPT</b><small>وقتی پنجره پر شود، پیام «Context window full» می‌دهد و در آن گفتگو جای پیام تازه نمی‌ماند.</small></div>
+      <div><b>ChatGPT</b><small>وقتی پنجره پر شود، پیام «Context Window Full» می‌دهد و در آن گفتگو جای پیام تازه نمی‌ماند.</small></div>
     </div>
     <p class="small muted">خلاصه یعنی جزئیات از دست می‌رود. اگر جزئیاتی مهم است، آن را در یک فایل یا دستورالعمل پروژه نگه دارید، نه فقط در گفتگو.</p>
   </div>
@@ -571,7 +572,7 @@
   <button class="btn main" id="pnext" type="button">بعدی</button>
 </div>
 
-<script src="../assets/site.js"></script>
+<script src="../assets/site.js?v=20261226b"></script>
 <script>
 {
   const fa = window.COURSE.fa;

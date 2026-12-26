@@ -6,8 +6,8 @@
 <title>درس ۱۰: کنترل‌های هارنس</title>
 <meta name="claude:search" content="Lesson 10 of a Persian AI fundamentals course: staying in control of an AI agent before, during and after its work. Five Claude Code permission modes simulated on five actions, choosing a mode, reading approval prompts, deny rules, stopping, rewinding with checkpoints and what it cannot undo, Git, browser and computer control, prompt injection, and the matching modes in Codex and Antigravity. Readable lesson and slide deck with a quiz and glossary.">
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/look.js"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261226b">
+<script src="../assets/look.js?v=20261226b"></script>
 <style>
 .ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
 .yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
@@ -154,9 +154,9 @@
   <div class="wrap">
     <div class="kick">ابزارهای دیگر</div>
     <h2>همین سه پله در Codex و Antigravity</h2>
-<table class="cmp"><thead><tr><th>پله</th><th>Claude Code</th><th>Codex</th><th>Antigravity</th></tr></thead><tbody><tr><td><b>محتاط</b></td><td><i class="lg lg-claudecode" aria-hidden="true"></i>Manual یا Plan</td><td><i class="lg lg-codex" aria-hidden="true"></i>Ask for approval</td><td><i class="lg lg-antigravity" aria-hidden="true"></i>Request Review</td></tr>
-<tr><td><b>میانه</b></td><td>Accept edits یا Auto</td><td>Approve for me</td><td>Auto</td></tr>
-<tr><td><b>بی‌پرسش</b></td><td>Bypass permissions</td><td>Full access</td><td>Turbo</td></tr></tbody></table><p class="small muted" style="margin-top:12px">هم‌ارزی تقریبی، از مستندات سه شرکت، دی ۱۴۰۵. Codex و Antigravity بیشتر به «محیط محدود» <span class="en">Sandbox</span> تکیه دارند: دستور اجرا می‌شود، ولی دسترسی‌اش به بیرون از پوشه و اینترنت بسته است. دو اسلاید بعد هر کدام را باز می‌کند.</p>
+<table class="cmp"><thead><tr><th>پله</th><th>Claude Code</th><th>Codex</th><th>Antigravity</th></tr></thead><tbody><tr><td><b>محتاط</b></td><td><i class="lg lg-claudecode" aria-hidden="true"></i>Manual یا Plan</td><td><i class="lg lg-codex" aria-hidden="true"></i>Ask for Approval</td><td><i class="lg lg-antigravity" aria-hidden="true"></i>Request Review</td></tr>
+<tr><td><b>میانه</b></td><td>Accept Edits یا Auto</td><td>Approve for Me</td><td>Auto</td></tr>
+<tr><td><b>بی‌پرسش</b></td><td>Bypass Permissions</td><td>Full Access</td><td>Turbo</td></tr></tbody></table><p class="small muted" style="margin-top:12px">هم‌ارزی تقریبی، از مستندات سه شرکت، دی ۱۴۰۵. Codex و Antigravity بیشتر به «محیط محدود» <span class="en">Sandbox</span> تکیه دارند: دستور اجرا می‌شود، ولی دسترسی‌اش به بیرون از پوشه و اینترنت بسته است. دو اسلاید بعد هر کدام را باز می‌کند.</p>
   </div>
 </section>
 
@@ -164,9 +164,9 @@
   <div class="wrap">
     <div class="kick">ابزارهای دیگر · Codex</div>
     <h2>در Codex: دیوار محیط، و کسی که اجازه می‌دهد</h2>
-<p class="lead">در Codex ایجنت داخل «محیط محدود» کار می‌کند: پوشه‌ی کار باز است، بیرون و اینترنت بسته. حالت مجوز می‌گوید برای رد شدن از این دیوار چه کسی اجازه بدهد:</p><div class="desk"><div><i>۱</i><div><b>از من بپرس <span class="en np">Ask for approval</span></b><small>برای ویرایش بیرون از پوشه و استفاده از اینترنت همیشه از خودتان می‌پرسد.</small></div></div>
-<div><i>۲</i><div><b>به‌جای من تأیید کن <span class="en np">Approve for me</span></b><small>یک مدل بررسی‌کننده‌ی جدا درخواست‌ها را می‌سنجد و فقط برای موارد مشکوک می‌پرسد. پیش‌فرض اپ دسکتاپ همین است.</small></div></div>
-<div><i>۳</i><div><b>دسترسی کامل <span class="en np">Full access</span></b><small>دیواری نیست: همه‌ی فایل‌های کامپیوتر و اینترنت.</small></div></div></div><p class="small muted" style="margin-top:12px">این منو زیر کادر پیام است. حالت برنامه‌ریزی جداست: دستور <code dir="ltr">/plan</code>. از مستندات OpenAI، دی ۱۴۰۵.</p>
+<p class="lead">در Codex ایجنت داخل «محیط محدود» کار می‌کند: پوشه‌ی کار باز است، بیرون و اینترنت بسته. حالت مجوز می‌گوید برای رد شدن از این دیوار چه کسی اجازه بدهد:</p><div class="desk"><div><i>۱</i><div><b>از من بپرس <span class="en np">Ask for Approval</span></b><small>برای ویرایش بیرون از پوشه و استفاده از اینترنت همیشه از خودتان می‌پرسد.</small></div></div>
+<div><i>۲</i><div><b>به‌جای من تأیید کن <span class="en np">Approve for Me</span></b><small>یک مدل بررسی‌کننده‌ی جدا درخواست‌ها را می‌سنجد و فقط برای موارد مشکوک می‌پرسد. پیش‌فرض اپ دسکتاپ همین است.</small></div></div>
+<div><i>۳</i><div><b>دسترسی کامل <span class="en np">Full Access</span></b><small>دیواری نیست: همه‌ی فایل‌های کامپیوتر و اینترنت.</small></div></div></div><p class="small muted" style="margin-top:12px">این منو زیر کادر پیام است. حالت برنامه‌ریزی جداست: دستور <code dir="ltr">/plan</code>. از مستندات OpenAI، دی ۱۴۰۵.</p>
   </div>
 </section>
 
@@ -206,8 +206,8 @@
     <h2>در هر ابزار، کدام کلید؟</h2>
 <table class="cmp"><thead><tr><th>ابزار</th><th>با Enter</th><th>راه دیگر</th></tr></thead><tbody><tr><td><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code، خط فرمان</td><td>در صف دیده می‌شود، ولی همین که ابزار در حال اجرا تمام شد، در همان کار به مدل می‌رسد</td><td>ارسال فوری: <span dir="ltr">Ctrl + Enter</span><br>پس گرفتن از صف: کلید ↑<br>توقف: Esc</td></tr>
 <tr><td><i class="lg lg-claude" aria-hidden="true"></i>اپ دسکتاپ Claude</td><td>بدون توقف فرستاده می‌شود و پس از تمام شدن عمل جاری خوانده می‌شود</td><td>توقف: دکمه‌ی توقف</td></tr>
-<tr><td><i class="lg lg-codex" aria-hidden="true"></i>Codex</td><td>در خط فرمان: هدایت</td><td>صف: کلید Tab<br>در اپ: Settings، General، Follow-up behavior</td></tr>
-<tr><td><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</td><td>به تنظیم پیام‌های صف بستگی دارد</td><td>گزینه‌ی «send now»<br>در خط فرمان: <span dir="ltr">Alt + M</span></td></tr></tbody></table><p class="small muted" style="margin-top:12px">از مستندات سه شرکت، دی ۱۴۰۵. این رفتارها در همین سال چند بار عوض شده‌اند؛ در ابزار خودتان یک بار امتحان کنید.</p>
+<tr><td><i class="lg lg-codex" aria-hidden="true"></i>Codex</td><td>در خط فرمان: هدایت</td><td>صف: کلید Tab<br>در اپ: Settings، General، Follow-up Behavior</td></tr>
+<tr><td><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</td><td>به تنظیم پیام‌های صف بستگی دارد</td><td>گزینه‌ی «Send Now»<br>در خط فرمان: <span dir="ltr">Alt + M</span></td></tr></tbody></table><p class="small muted" style="margin-top:12px">از مستندات سه شرکت، دی ۱۴۰۵. این رفتارها در همین سال چند بار عوض شده‌اند؛ در ابزار خودتان یک بار امتحان کنید.</p>
   </div>
 </section>
 
@@ -269,7 +269,7 @@
     <div class="kick">همین در Codex و Antigravity</div>
     <h2>برگشت به عقب در سه ابزار</h2>
 <table class="cmp"><thead><tr><th>ابزار</th><th>چطور</th><th>فایل‌ها هم برمی‌گردند؟</th></tr></thead><tbody><tr><td><b><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code</b></td><td>دستور <code dir="ltr">/rewind</code></td><td>به انتخاب شما</td></tr>
-<tr><td><b><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</b></td><td>دکمه‌ی Undo روی همان نوبت؛ در خط فرمان <code dir="ltr">/rewind</code></td><td>در اپ با گزینه‌ی «Revert file changes»؛ در خط فرمان بله</td></tr>
+<tr><td><b><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</b></td><td>دکمه‌ی Undo روی همان نوبت؛ در خط فرمان <code dir="ltr">/rewind</code></td><td>در اپ با گزینه‌ی «Revert File Changes»؛ در خط فرمان بله</td></tr>
 <tr><td><b><i class="lg lg-codex" aria-hidden="true"></i>Codex</b></td><td>دستور برگشت در فهرست رسمی دستورهایش پیدا نکردیم</td><td>با گیت؛ خود OpenAI هم همین را توصیه می‌کند</td></tr></tbody></table><div class="key" style="margin-top:18px">گیت در هر سه یک‌جور کار می‌کند. اگر با چند ابزار کار می‌کنید، روی گیت حساب کنید، نه روی دکمه‌ی یک ابزار.</div><p class="small muted" style="margin-top:12px">از مستندات سه شرکت، دی ۱۴۰۵.</p>
   </div>
 </section>
@@ -299,7 +299,7 @@
     <h2>مرورگر و کنترل کامپیوتر در سه ابزار</h2>
 <table class="cmp"><thead><tr><th></th><th><i class="lg lg-claude" aria-hidden="true"></i>Claude</th><th><i class="lg lg-openai" aria-hidden="true"></i>ChatGPT و Codex</th><th><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</th></tr></thead><tbody><tr><td><b>مرورگر داخل اپ</b></td><td>دارد</td><td>دارد؛ با <code dir="ltr">@Browser</code></td><td>دارد؛ با <code dir="ltr">/browser</code></td></tr>
 <tr><td><b>مرورگر خودتان</b></td><td>افزونه‌ی Claude in Chrome</td><td>افزونه؛ با <code dir="ltr">@Chrome</code></td><td>در خط فرمان، Chrome همان کامپیوتر</td></tr>
-<tr><td><b>کنترل کامپیوتر</b></td><td>ویندوز و مک</td><td>ویندوز و مک؛ Settings، بعد Computer use</td><td>در مستندات پیدا نکردیم</td></tr></tbody></table><p style="margin-top:14px">خطرها هم مشترک است: هر ابزاری که با ورودهای شما وارد سایت‌ها شود، به همان چیزهایی می‌رسد که شما می‌رسید.</p><p class="small muted" style="margin-top:12px">از مستندات سه شرکت، دی ۱۴۰۵. مرورگر داخل اپ ChatGPT در بخش Codex است.</p>
+<tr><td><b>کنترل کامپیوتر</b></td><td>ویندوز و مک</td><td>ویندوز و مک؛ Settings، بعد Computer Use</td><td>در مستندات پیدا نکردیم</td></tr></tbody></table><p style="margin-top:14px">خطرها هم مشترک است: هر ابزاری که با ورودهای شما وارد سایت‌ها شود، به همان چیزهایی می‌رسد که شما می‌رسید.</p><p class="small muted" style="margin-top:12px">از مستندات سه شرکت، دی ۱۴۰۵. مرورگر داخل اپ ChatGPT در بخش Codex است.</p>
   </div>
 </section>
 
@@ -349,7 +349,7 @@
 <section class="slide alt" id="s-quiz" data-nav="آزمونک">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۱ از ۴</div>
-<div class="quiz"><div class="q" data-a="1"><b>می‌خواهید Claude ساختار یک پوشه‌ی مهم را بررسی کند و پیشنهاد بدهد، ولی هنوز چیزی عوض نشود. کدام حالت؟</b><div class="opts"><button class="o" type="button">پذیرش ویرایش‌ها (Accept edits)</button><button class="o" type="button">برنامه‌ریزی (Plan)</button><button class="o" type="button">دور زدن مجوزها (Bypass)</button></div><div class="fb">اول برنامه می‌دهد و ویرایش را بعد از تأیید شما شروع می‌کند.</div></div></div>
+<div class="quiz"><div class="q" data-a="1"><b>می‌خواهید Claude ساختار یک پوشه‌ی مهم را بررسی کند و پیشنهاد بدهد، ولی هنوز چیزی عوض نشود. کدام حالت؟</b><div class="opts"><button class="o" type="button">پذیرش ویرایش‌ها (Accept Edits)</button><button class="o" type="button">برنامه‌ریزی (Plan)</button><button class="o" type="button">دور زدن مجوزها (Bypass)</button></div><div class="fb">اول برنامه می‌دهد و ویرایش را بعد از تأیید شما شروع می‌کند.</div></div></div>
   </div>
 </section>
 
@@ -428,7 +428,7 @@
   <button class="btn main" id="pnext" type="button">بعدی</button>
 </div>
 
-<script src="../assets/site.js"></script>
+<script src="../assets/site.js?v=20261226b"></script>
 <script>
 {
   const fa = window.COURSE.fa;
@@ -461,7 +461,7 @@
   game("g1", [
     { t: "پوشه‌ی یک پروژه‌ی قدیمی را از همکارتان گرفته‌اید و می‌خواهید ببینید اصلاً چه چیزی باید عوض شود.", a: "p", w: "هنوز نمی‌دانید چه می‌خواهید. برنامه‌ریزی (Plan) اول می‌خواند و پیشنهاد می‌دهد." },
     { t: "باید تنظیمات سرور واقعی سازمان را دست بزند؛ هر اشتباه گران است.", a: "m", w: "کار حساس است؛ در حالت دستی (Manual) هر قدم را خودتان ببینید." },
-    { t: "متن بیست فایل گزارش را یک‌دست می‌کند؛ در گیت نقطه ثبت کرده‌اید و در پایان همه را مرور می‌کنید.", a: "e", w: "تغییرها فقط در فایل‌هاست، برگشت دارد و خودتان می‌بینید. پذیرش ویرایش‌ها (Accept edits) وقتتان را نمی‌گیرد." },
+    { t: "متن بیست فایل گزارش را یک‌دست می‌کند؛ در گیت نقطه ثبت کرده‌اید و در پایان همه را مرور می‌کنید.", a: "e", w: "تغییرها فقط در فایل‌هاست، برگشت دارد و خودتان می‌بینید. پذیرش ویرایش‌ها (Accept Edits) وقتتان را نمی‌گیرد." },
     { t: "کاری یک‌ساعته با ده‌ها دستور است و نمی‌خواهید پای آن بنشینید.", a: "a", w: "خودکار (Auto) کم می‌پرسد، ولی بررسی‌کننده مراقب کارهای پرخطر است." },
     { t: "یک اسکریپت در کانتینری دورریختنی و بدون اینترنت اجرا می‌شود.", a: "b", w: "تنها جای درست دور زدن مجوزها (Bypass) همین‌جاست: چیزی برای خراب شدن نیست." }
   ], [["m", "دستی"], ["e", "پذیرش ویرایش"], ["p", "برنامه‌ریزی"], ["a", "خودکار"], ["b", "دور زدن"]], "gopts five5");
@@ -476,7 +476,7 @@
   const ST = { g: ["ok", "بی‌پرسش"], q: ["ask", "از شما می‌پرسد"], c: ["chk", "بررسی‌کننده می‌سنجد"], x: ["no", "جلویش گرفته می‌شود"], w: ["no", "منتظر تأیید برنامه"], d: ["bad", "بی‌پرسش، بی‌بررسی"] };
   const MD = [
     { n: "Manual", s: "gqqqq", w: "فقط خواندن آزاد است. کند، ولی هر تغییر را پیش از انجام می‌بینید." },
-    { n: "Accept edits", s: "gggqq", w: "پاک کردن فایل داخل پوشه هم بی‌پرسش است! پیش از این حالت، گیت یا کپی داشته باشید." },
+    { n: "Accept Edits", s: "gggqq", w: "پاک کردن فایل داخل پوشه هم بی‌پرسش است! پیش از این حالت، گیت یا کپی داشته باشید." },
     { n: "Plan", s: "gwwcx", w: "ویرایش تا تأیید برنامه صبر می‌کند. ممکن است برای بررسی، دستور هم اجرا کند؛ اگر حالت خودکار در دسترس باشد، بررسی‌کننده آن‌ها را می‌سنجد، وگرنه از شما می‌پرسد." },
     { n: "Auto", s: "ggccx", w: "ویرایش آزاد است و بقیه سنجیده می‌شود. پاک کردن بی‌برگشت فایل‌هایی که از قبل بوده‌اند، به‌طور پیش‌فرض رد می‌شود، مگر خودتان روشن خواسته باشید." },
     { n: "Bypass", s: "ggddd", w: "کار آخر را ببینید: هیچ‌کس جلوی فرستادن داده را نمی‌گیرد. برای همین فقط در محیط جداافتاده و بدون اینترنت." }

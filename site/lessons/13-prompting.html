@@ -6,8 +6,8 @@
 <title>درس ۱۳: درخواست مؤثر و مهندسی زمینه</title>
 <meta name="claude:search" content="Lesson 13 of a Persian AI fundamentals course: writing an effective prompt. Six parts of a good request with a live prompt builder, when to be general and when to be exact, whether prompting depends on the model, how line breaks, punctuation and bullets affect understanding with research evidence, context engineering, giving the model a way to check its work. Quiz and glossary.">
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/look.js"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261226b">
+<script src="../assets/look.js?v=20261226b"></script>
 <style>
 .ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
 .yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
@@ -109,7 +109,7 @@
   <div class="wrap">
     <div class="kick">خودتان بسازید</div>
     <h2>هر جزء، یک حدس را از بین می‌برد</h2>
-<div class="demo" aria-label="سازنده‌ی درخواست"><div class="dh"><b>جزءها را بزنید تا به درخواست اضافه شوند</b></div><div class="pbs" id="bT" role="group" aria-label="جزءهای درخواست"></div><div class="raw" id="bP" aria-live="polite"></div><div class="why" id="bW" aria-live="polite"></div></div>
+<div class="demo" aria-label="سازنده‌ی درخواست"><div class="dh"><b>جزءها را بزنید تا به درخواست اضافه شوند</b></div><div class="pbs" id="bT" role="group" aria-label="جزءهای درخواست"></div><div class="composer" style="margin-top:12px"><div class="ctext" id="bP" aria-live="polite"></div></div><div class="why" id="bW" aria-live="polite"></div></div>
   </div>
 </section>
 
@@ -173,7 +173,7 @@
   <div class="wrap">
     <div class="kick">شبیه‌سازی کنید</div>
     <h2>یک درخواست، سه جور نوشتن</h2>
-<div class="demo" aria-label="یک درخواست با سه شکل نوشتن"><div class="ptabs" id="fT" role="group" aria-label="شکل نوشتن"></div><div class="raw" id="fP"></div><div class="why" id="fW" aria-live="polite"></div></div><p class="small muted" style="margin-top:12px">نمونه‌ی ساختگی برای آموزش. مدل قوی معمولاً نسخه‌ی اول را هم درست می‌فهمد؛ فرق در کار بلند و پرشرط پیدا می‌شود.</p>
+<div class="demo" aria-label="یک درخواست با سه شکل نوشتن"><div class="ptabs" id="fT" role="group" aria-label="شکل نوشتن"></div><div class="composer" style="margin-top:12px"><div class="ctext" id="fP"></div></div><div class="why" id="fW" aria-live="polite"></div></div><p class="small muted" style="margin-top:12px">نمونه‌ی ساختگی برای آموزش. مدل قوی معمولاً نسخه‌ی اول را هم درست می‌فهمد؛ فرق در کار بلند و پرشرط پیدا می‌شود.</p>
   </div>
 </section>
 
@@ -328,7 +328,7 @@
   <button class="btn main" id="pnext" type="button">بعدی</button>
 </div>
 
-<script src="../assets/site.js"></script>
+<script src="../assets/site.js?v=20261226b"></script>
 <script>
 {
   const fa = window.COURSE.fa;

@@ -454,3 +454,19 @@ main .demo .why b.tg{font-size:13.5px}
 main .demo .ptask{min-height:3.4em}
 main h1,main h2{text-wrap:balance}
 @media(max-width:480px){main table.cmp{font-size:13.5px}main table.cmp th,main table.cmp td{padding:8px 5px}}
+
+/* A prompt, shown the way it looks in an app's message box. site.js adds the buttons. */
+.composer{display:flex;align-items:flex-end;gap:10px;direction:ltr;padding:9px 12px;border-radius:20px;background:var(--bg);border:1px solid color-mix(in srgb,var(--slate) 32%,var(--line));box-shadow:0 2px 10px color-mix(in srgb,var(--ink) 8%,transparent)}
+.composer .ctext{flex:1;min-width:0;direction:rtl;text-align:start;text-justify:auto;white-space:normal;padding:2px 0;font-size:15px;line-height:1.85;font-weight:500;color:var(--ink);overflow-wrap:anywhere}
+.composer #bP,.composer #fP{white-space:pre-wrap}
+.composer textarea.ctext{font-family:inherit;border:0;background:none;resize:vertical;min-height:112px;outline:0}
+.composer:focus-within{border-color:var(--ink)}
+.composer .ci{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:var(--slate)}
+.composer .ci svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.composer .ci.go{background:var(--ink);color:var(--bg)}
+.composer .ci.go svg{width:16px;height:16px;stroke-width:2.2}
+.ask.sim,.slide.alt .ask.sim{padding:0;background:none;text-align:start}
+.ask.sim::before{margin-bottom:4px}
+.ask[data-n].bad::before{content:"✗ به‌جای این · " attr(data-n)}
+.ask[data-n].good::before{content:"✓ این‌طور بنویسید · " attr(data-n)}
+@media(max-width:600px){.composer{gap:6px;padding:8px 10px}.composer .ci.mic{display:none}}

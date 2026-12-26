@@ -6,8 +6,8 @@
 <title>درس ۶: مسیر یک پیام</title>
 <meta name="claude:search" content="Lesson 6 of a Persian AI fundamentals course: what happens between pressing send and getting an answer. Six stations (packing, sending, reading, thinking, writing, saving), streaming, tool calls that the app runs, prompt caching, and editing a message to start a new branch. Has an ordering game, a step-by-step message simulator, a cache game and a find-the-fault game, a measured real example, a quiz and a glossary. Readable lesson and slide deck.">
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/look.js"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261226b">
+<script src="../assets/look.js?v=20261226b"></script>
 <style>
 .ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
 .yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
@@ -357,8 +357,8 @@
       <div class="card"><h3>ویرایش، وقتی…</h3><p>درخواستتان ناقص یا مبهم بود و جواب به کار نمی‌آید. جواب غلط روی میز نمی‌ماند.</p></div>
       <div class="card"><h3>پیام تازه، وقتی…</h3><p>جواب بیشترش خوب است و فقط بخشی باید عوض شود. مدل باید متن قبلی را ببیند.</p></div>
     </div>
-    <div class="ask bad">(پیام تازه، زیر یک جواب انگلیسی و بلند) نه، منظورم فارسی و کوتاه بود.</div>
-    <div class="ask good">(ویرایش همان پیام اول) متن زیر را به فارسی، در پنج خط و برای مدیر مالی خلاصه کن: …</div>
+    <div class="ask bad" data-n="پیام تازه، زیر یک جواب انگلیسی و بلند">نه، منظورم فارسی و کوتاه بود.</div>
+    <div class="ask good" data-n="ویرایش همان پیام اول">متن زیر را به فارسی، در پنج خط و برای مدیر مالی خلاصه کن: …</div>
     <div class="note"><b>حواستان باشد</b>ویرایش فقط متن گفتگو را عقب می‌برد. ایمیلی که فرستاده شده یا فایلی که در این میان عوض شده، برنمی‌گردد.</div>
   </div>
 </section>
@@ -369,7 +369,7 @@
     <h2>وقتی گفتگو عقب می‌رود، فایل‌ها هم برمی‌گردند؟</h2>
 <p class="lead">در ابزارهایی که فایل عوض می‌کنند، برگشتن گفتگو و برگشتن فایل دو چیز جداست:</p><div class="mapr"><div><b><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code</b><small>با <code dir="ltr">/rewind</code> انتخاب می‌کنید: فقط گفتگو، فقط فایل‌ها، یا هر دو.</small></div>
 <div><b><i class="lg lg-codex" aria-hidden="true"></i>Codex</b><small>با <code dir="ltr">/fork</code> گفتگو به یک گفتگوی تازه کپی می‌شود و اصلش می‌ماند. فایل‌ها با آن به عقب برنمی‌گردند.</small></div>
-<div><b><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</b><small>دکمه‌ی Undo روی هر نوبت؛ با گزینه‌ی «Revert file changes» تعیین می‌کنید فایل‌ها هم برگردند یا نه.</small></div></div><p style="margin-top:14px">درس ۱۰ می‌گوید چه چیزهایی در هیچ‌کدام برنمی‌گردد.</p><p class="small muted" style="margin-top:12px">از مستندات سه شرکت، دی ۱۴۰۵.</p>
+<div><b><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</b><small>دکمه‌ی Undo روی هر نوبت؛ با گزینه‌ی «Revert File Changes» تعیین می‌کنید فایل‌ها هم برگردند یا نه.</small></div></div><p style="margin-top:14px">درس ۱۰ می‌گوید چه چیزهایی در هیچ‌کدام برنمی‌گردد.</p><p class="small muted" style="margin-top:12px">از مستندات سه شرکت، دی ۱۴۰۵.</p>
   </div>
 </section>
 
@@ -539,7 +539,7 @@
   <button class="btn main" id="pnext" type="button">بعدی</button>
 </div>
 
-<script src="../assets/site.js"></script>
+<script src="../assets/site.js?v=20261226b"></script>
 <script>
 {
   const fa = window.COURSE.fa;
