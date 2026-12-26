@@ -325,6 +325,7 @@ body.present .pbar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:3
 .pbar .track{flex:1;height:6px;background:var(--panel2);border-radius:99px;overflow:hidden}
 .pbar .track i{display:block;height:100%;background:var(--yellow);transition:width .2s}
 .pbar .btn{min-height:40px;padding:0 14px;font-size:14px}
+.pbar #pexit{gap:.3em}
 
 /* Persian body text is justified */
 main p,main li,.lead{text-align:justify;text-justify:inter-word}
@@ -434,9 +435,12 @@ body.present .side{top:0;bottom:65px}
   .pbar .track,.pbar #pfs{display:none!important}
   .pbar .where{flex:1;max-width:none}
   .pbar .btn{padding:0 10px}
-  .pbar .sbtn span{display:none}
+  .pbar .sbtn span,.pbar #pexit span{display:none}
+  .pbar .btn{white-space:nowrap}
+  body.present #pnext,body.present #pprev{min-width:72px}
   .pbar .cnt{min-width:0;font-size:13px}
 }
+@media(max-width:480px){.pbar .where{display:none}.pbar .cnt{flex:1}}
 @media(max-width:560px){.top .wrap{gap:8px;flex-wrap:nowrap}.top .brand{font-size:0;gap:0}.top .btn{padding:0 11px;font-size:14px;white-space:nowrap}}
 
 /* the box that explains the answer: the one thing on the slide to read */

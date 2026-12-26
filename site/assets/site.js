@@ -125,7 +125,7 @@ window.COURSE = (function () {
   });
 
   // Side menu: the lesson's sections, beside the text and beside the slides
-  const S = window.AIB.store, SIDE = "aib-side-v1", GO = "aib-go-v1";
+  const S = window.AIB.store, SIDE = "aib-side-v1", GO = "aib-go-v1", MODE = "aib-mode-v1";
   const L = C.all[i], prevL = C.all[i - 1], nextL = C.all[i + 1];
   const pbar = document.querySelector(".pbar");
   // sections = slides with data-nav; the slides after one belong to it
@@ -196,6 +196,8 @@ window.COURSE = (function () {
     mark(cur);
     pin(); label();
     window.scrollTo(0, 0);
+    // the address follows the slide, so a reload or a shared link opens the same one
+    try { history.replaceState(history.state, "", "#" + slides[cur].id); } catch (e) {}
     document.dispatchEvent(new CustomEvent("slidechange"));
   };
   // Hold the slide's top edge where it first appears, so an answer that opens below never moves what is above it.
@@ -245,10 +247,13 @@ window.COURSE = (function () {
       if (slides[cur].querySelector(NX + ",.ptabs")) { rewind(-d); pin(); label(); }
     }
   };
-  const enter = () => { const k = nearest(); body.classList.add("present"); show(k); };
+  // Presenting is the default. Leaving it is remembered as the reader's choice, until they turn it on again.
+  const enter = () => { S.set(MODE, "present"); const k = nearest(); body.classList.add("present"); show(k); };
   const leave = () => {
     const s = slides[cur];
+    S.set(MODE, "read");
     body.classList.remove("present");
+    try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) {}
     slides.forEach(x => x.classList.remove("on"));
     try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
     if (s) s.scrollIntoView();
@@ -261,7 +266,12 @@ window.COURSE = (function () {
   on("pnext", () => step(1));
   on("pprev", () => step(-1));
   on("pexit", leave);
+  const exitB = document.getElementById("pexit");
+  if (exitB) { exitB.innerHTML = "<span>حالت</span> خواندن"; exitB.title = "دیدن همه‌ی درس در یک صفحه"; }
   on("pfs", fs);
+  // some browsers also send the page the Esc that closed full screen; that one must not leave the lesson
+  let fsOff = 0;
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) fsOff = Date.now(); });
   document.addEventListener("keydown", e => {
     if (e.target.closest("input,textarea,select")) return;
     if (e.code === "KeyM" && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); openSide(side.hidden, true); return; }
@@ -273,7 +283,11 @@ window.COURSE = (function () {
     else if (k === "ArrowRight" || k === "PageUp" || k === "Backspace") { e.preventDefault(); if (!e.repeat || cur > 0) step(-1); }
     else if (k === "Home") show(0);
     else if (k === "End") show(slides.length - 1);
-    else if (k === "Escape") leave();
+    else if (k === "Escape") {
+      // first Esc: out of full screen, same slide; the next one: back to the list of lessons
+      if (document.fullscreenElement) fs();
+      else if (!e.repeat && Date.now() - fsOff > 500) location.href = "../index.html#toc";
+    }
     else if (k === "f" || k === "F" || k === "ف") fs();
   });
 
@@ -281,6 +295,7 @@ window.COURSE = (function () {
   mark(nearest());
   // Arrived from another lesson's presentation: carry on presenting. Browsers drop full screen on a page change
   // and give it back only on a click or key press, so ask again at the first one.
+  const hashed = () => slides.findIndex(s => "#" + s.id === location.hash);
   const go = S.get(GO);
   if (go) S.set(GO, null);
   if (go && go.l === id && Date.now() - go.t < 30000) {
@@ -293,7 +308,12 @@ window.COURSE = (function () {
       };
       addEventListener("pointerup", again, true); addEventListener("keydown", again, true);
     }
+  } else if (S.get(MODE) !== "read" && slides.length) {
+    body.classList.add("present"); show(Math.max(0, hashed()));
   }
+  // the lesson's own script fills its boxes after this one, so measure the open slide again
+  addEventListener("load", () => { if (body.classList.contains("present")) { pin(); label(); } });
+  addEventListener("hashchange", () => { const k = hashed(); if (k >= 0 && body.classList.contains("present")) show(k); });
   }
 }
 
