@@ -6,8 +6,8 @@
 <title>درس ۱۰: کنترل‌های هارنس</title>
 <meta name="claude:search" content="Lesson 10 of a Persian AI fundamentals course: staying in control of an AI agent before, during and after its work. Five Claude Code permission modes simulated on five actions, choosing a mode, reading approval prompts, deny rules, stopping, rewinding with checkpoints and what it cannot undo, Git, browser and computer control, prompt injection, and the matching modes in Codex and Antigravity. Readable lesson and slide deck with a quiz and glossary.">
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261228d">
-<script src="../assets/look.js?v=20261228d"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261228e">
+<script src="../assets/look.js?v=20261228e"></script>
 <style>
 .ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
 .yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
@@ -417,7 +417,7 @@ main .acts div{font-size:.96em}main .acts b{font-size:.86em}
 <ol class="todo"><li><div><b>کار بزرگ را در حالت برنامه‌ریزی <span class="en">Plan</span> شروع کنید</b><br><span class="muted">اصلاح برنامه ارزان‌تر از اصلاح ده فایل است.</span></div></li>
 <li><div><b>در پوشه‌ی ناآشنا، حالت دستی <span class="en">Manual</span></b><br><span class="muted">پیش از هر تغییر از شما می‌پرسد.</span></div></li>
 <li><div><b>پیش از کار بزرگ، یک نقطه در گیت <span class="en">Commit</span> یا یک کپی از پوشه</b><br><span class="muted">اگر کار خراب شد، به همان نقطه برمی‌گردید.</span></div></li>
-<li><div><b>فرستادن پیام، خرید و پاک کردن را به تأیید خودتان گره بزنید</b><br><span class="muted">این سه کار معمولاً برگشت ندارند. در هر حالتی که هستید، در درخواست بنویسید: «پیش از فرستادن، متن را نشانم بده و منتظر تأییدم بمان.»</span></div></li>
+<li><div><b>فرستادن پیام، خرید و پاک کردن را به تأیید خودتان گره بزنید</b><br><span class="muted">این سه کار معمولاً برگشت ندارند. در هر حالتی که هستید، در دستوره <bdi>(Prompt)</bdi> بنویسید: «پیش از فرستادن، متن را نشانم بده و منتظر تأییدم بمان.»</span></div></li>
 <li><div><b>حالت دور زدن مجوزها <span class="en">Bypass Permissions</span> را روی کامپیوتر اصلی‌تان روشن نکنید</b><br><span class="muted">در این حالت هارنس تقریباً هیچ‌چیز نمی‌پرسد و اشتباه مدل به فایل‌های واقعی‌تان می‌رسد.</span></div></li></ol>
   </div>
 </section>
@@ -505,7 +505,7 @@ main .acts div{font-size:.96em}main .acts b{font-size:.86em}
   <button class="btn main" id="pnext" type="button">بعدی</button>
 </div>
 
-<script src="../assets/site.js?v=20261228d"></script>
+<script src="../assets/site.js?v=20261228e"></script>
 <script>
 {
   const fa = window.COURSE.fa;

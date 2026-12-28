@@ -6,8 +6,8 @@
 <title>درس ۸: وب، دسکتاپ، خط فرمان و API</title>
 <meta name="claude:search" content="Lesson 8 of a Persian AI fundamentals course: choosing where to use a model. Three questions pick the environment; web and mobile, the desktop app, the terminal, cloud sessions and the API are compared by file access, what happens when the laptop closes, and payment. Has a choose-the-environment game, ChatGPT and Gemini equivalents, and what sets model knowledge, web search and deep research apart. Readable lesson and slide deck with a quiz and glossary.">
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261228d">
-<script src="../assets/look.js?v=20261228d"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261228e">
+<script src="../assets/look.js?v=20261228e"></script>
 <style>
 .ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
 .yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
@@ -250,7 +250,7 @@
   <div class="wrap">
     <div class="kick">چه کسی دستورش را داده؟</div>
     <h2>«بررسی کردم» خودش هم یک متن است</h2>
-    <p class="lead">این بررسی‌ها از سه جا می‌آید: عادتی که مدل در آموزش یاد گرفته، دستوری که سازنده در هارنس گذاشته، یا درخواست خود شما. ولی جمله‌ی «سه بار بررسی شد» را هم مدل نوشته و ممکن است دقیق نباشد. مدرک بخواهید:</p>
+    <p class="lead">این بررسی‌ها از سه جا می‌آید: عادتی که مدل در آموزش یاد گرفته، دستوری که سازنده در هارنس گذاشته، یا دستوره‌ی خود شما <bdi>(Prompt)</bdi>. ولی جمله‌ی «سه بار بررسی شد» را هم مدل نوشته و ممکن است دقیق نباشد. مدرک بخواهید:</p>
 <div class="ask bad">مطمئنی؟ دوباره بررسی کن.</div>
 <div class="ask good">برای هر عدد جدول بگو چطور بررسی‌اش کردی: با اجرای کد، با باز کردن منبع، یا فقط با مرور خودت. خروجی کد یا پیوند صفحه را هم بیاور. هر چیزی را که فقط مرور کرده‌ای، «بررسی‌نشده» علامت بزن.</div>
 <p style="margin-top:14px">در برنامه‌هایی که ردّ ابزار را نشان می‌دهند، خودتان هم ببینید واقعاً کدی اجرا یا صفحه‌ای باز شده است یا نه.</p>
@@ -271,10 +271,10 @@
 <section class="slide alt" id="s-tomorrow2">
   <div class="wrap">
     <div class="kick">از فردا</div>
-    <h2>نمونه‌ی درخواست برای کار روی پوشه</h2>
+    <h2>نمونه‌ی دستوره <bdi>(Prompt)</bdi> برای کار روی پوشه</h2>
 <div class="ask bad">پوشه‌ام را مرتب کن.</div>
 <div class="ask good">در پوشه‌ی «فاکتورها» فقط فایل‌های PDF را بررسی کن. اول فهرستی بده که هر فایل به چه نامی عوض می‌شود (قالب: تاریخ، فروشنده، مبلغ). هیچ فایلی را پاک نکن و تا تأیید نکرده‌ام، نامی را عوض نکن.</div>
-<p style="margin-top:14px">سه چیز به درخواست اضافه شد: محدوده‌ی کار، قالب خروجی، و نقطه‌ی توقف پیش از تغییر.</p>
+<p style="margin-top:14px">سه چیز به دستوره اضافه شد: محدوده‌ی کار، قالب خروجی، و نقطه‌ی توقف پیش از تغییر.</p>
   </div>
 </section>
 
@@ -373,7 +373,7 @@
   <button class="btn main" id="pnext" type="button">بعدی</button>
 </div>
 
-<script src="../assets/site.js?v=20261228d"></script>
+<script src="../assets/site.js?v=20261228e"></script>
 <script>
 {
   const fa = window.COURSE.fa;

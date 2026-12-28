@@ -6,8 +6,8 @@
 <title>درس ۱۲: مدیریت زمینه و Compact</title>
 <meta name="claude:search" content="Lesson 12 of a Persian AI fundamentals course: managing the context window. What compaction is, what survives a summary and what gets lost, steering /compact, saving facts to a file first, automatic compaction, editing an earlier message, partial summaries with /rewind, branching, side questions with /btw, and choosing between continuing, editing, compacting and starting fresh in Claude, ChatGPT, Codex and Antigravity. Simulation, games, quiz and glossary.">
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261228d">
-<script src="../assets/look.js?v=20261228d"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261228e">
+<script src="../assets/look.js?v=20261228e"></script>
 <style>
 .ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
 .yn button,.gopts button{border-radius:12px;padding:12px 10px;background:var(--panel);border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;color:inherit;line-height:1.5}
@@ -187,7 +187,7 @@
   <div class="wrap">
     <div class="kick">ویرایش پیام قبلی</div>
     <h2>خرابی تازه را خلاصه نکنید؛ برگردید</h2>
-<p class="lead">اگر جواب آخر به بیراهه رفت چون درخواستتان مبهم بود، فشرده‌سازی کمکی نمی‌کند: اشتباه هم وارد خلاصه می‌شود. پیام خودتان را ویرایش کنید تا جواب غلط از روی میز برود (درس ۶).</p><div class="ask bad" data-n="پیام سوم، زیر دو جواب غلط">باز هم نشد! گفتم بند فسخ را برای مستأجر بنویس، نه موجر.</div><div class="ask good" data-n="ویرایش همان پیام اول">بند فسخ را از نگاه مستأجر بنویس: مستأجر بتواند با دو ماه اعلام قبلی قرارداد را تمام کند و ودیعه را کامل پس بگیرد.</div><div class="note"><b>قاعده‌ی دو بار</b>اگر دو بار اصلاح کردید و نشد، بار سوم تذکر ندهید. راهنمای Claude Code هم همین را می‌گوید: چیزی را که یاد گرفتید در یک درخواست بهتر بنویسید و از گفتگوی پاک شروع کنید.</div>
+<p class="lead">اگر جواب آخر به بیراهه رفت چون دستوره‌تان <bdi>(Prompt)</bdi> مبهم بود، فشرده‌سازی کمکی نمی‌کند: اشتباه هم وارد خلاصه می‌شود. پیام خودتان را ویرایش کنید تا جواب غلط از روی میز برود (درس ۶).</p><div class="ask bad" data-n="پیام سوم، زیر دو جواب غلط">باز هم نشد! گفتم بند فسخ را برای مستأجر بنویس، نه موجر.</div><div class="ask good" data-n="ویرایش همان پیام اول">بند فسخ را از نگاه مستأجر بنویس: مستأجر بتواند با دو ماه اعلام قبلی قرارداد را تمام کند و ودیعه را کامل پس بگیرد.</div><div class="note"><b>قاعده‌ی دو بار</b>اگر دو بار اصلاح کردید و نشد، بار سوم تذکر ندهید. راهنمای Claude Code هم همین را می‌گوید: چیزی را که یاد گرفتید در یک دستوره‌ی بهتر بنویسید و از گفتگوی پاک شروع کنید.</div>
   </div>
 </section>
 
@@ -232,7 +232,7 @@
   <div class="wrap">
     <div class="kick">همه کنار هم</div>
     <h2>هر راه چه چیزی را روی میز می‌گذارد؟</h2>
-<table class="cmp"><thead><tr><th>راه</th><th>روی میز چه می‌ماند</th><th>مناسب برای</th></tr></thead><tbody><tr><td><b>ویرایش</b></td><td>گفتگو تا پیش از آن پیام</td><td>درخواست مبهم و جواب بد تازه</td></tr>
+<table class="cmp"><thead><tr><th>راه</th><th>روی میز چه می‌ماند</th><th>مناسب برای</th></tr></thead><tbody><tr><td><b>ویرایش</b></td><td>گفتگو تا پیش از آن پیام</td><td>دستوره‌ی مبهم <bdi>(Prompt)</bdi> و جواب بد تازه</td></tr>
 <tr><td><b>شاخه</b></td><td>همه‌ی گفتگو، در یک کپی</td><td>امتحان کردن راه دوم</td></tr>
 <tr><td><b>فشرده‌سازی</b></td><td>خلاصه‌ی گفتگو</td><td>ادامه‌ی همان کار، وقتی گفتگو سنگین شده</td></tr>
 <tr><td><b>سشن تازه</b></td><td>فقط یادداشتی که می‌برید</td><td>کار تازه، یا گفتگوی پر از اشتباه</td></tr></tbody></table><div class="key" style="margin-top:18px">فرق فشرده‌سازی و سشن تازه با یادداشت: در اولی خلاصه را مدل می‌نویسد و معمولاً آن را نمی‌خوانید؛ در دومی یادداشت را می‌خوانید و اصلاح می‌کنید.</div>
@@ -303,7 +303,7 @@
 <section class="slide" id="s-quiz2">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۲ از ۴</div>
-<div class="quiz"><div class="q" data-a="1"><b>درخواستتان مبهم بود و همین حالا یک جواب بی‌ربط گرفتید. بهترین کار؟</b><div class="opts"><button class="o" type="button">گفتگو را فشرده کنید</button><button class="o" type="button">همان پیام را ویرایش و روشن کنید</button><button class="o" type="button">سه تذکر پشت سر هم بفرستید</button></div><div class="fb">با ویرایش، جواب بی‌ربط از روی میز می‌رود. فشرده‌سازی آن را در خلاصه نگه می‌دارد.</div></div></div>
+<div class="quiz"><div class="q" data-a="1"><b>دستوره‌تان <bdi>(Prompt)</bdi> مبهم بود و همین حالا یک جواب بی‌ربط گرفتید. بهترین کار؟</b><div class="opts"><button class="o" type="button">گفتگو را فشرده کنید</button><button class="o" type="button">همان پیام را ویرایش و روشن کنید</button><button class="o" type="button">سه تذکر پشت سر هم بفرستید</button></div><div class="fb">با ویرایش، جواب بی‌ربط از روی میز می‌رود. فشرده‌سازی آن را در خلاصه نگه می‌دارد.</div></div></div>
   </div>
 </section>
 
@@ -374,7 +374,7 @@
   <button class="btn main" id="pnext" type="button">بعدی</button>
 </div>
 
-<script src="../assets/site.js?v=20261228d"></script>
+<script src="../assets/site.js?v=20261228e"></script>
 <script>
 {
   const fa = window.COURSE.fa;
@@ -414,7 +414,7 @@
   ], [["y", "می‌داند"], ["m", "شاید"], ["f", "باید فایل را بخواند"]], "gopts g3");
 
   game("g2", [
-    { t: "نوشتید «خلاصه کن» و جواب به انگلیسی و سه‌صفحه‌ای آمد.", a: "e", w: "درخواست مبهم بود و جواب به کار نمی‌آید. زبان و اندازه را به همان پیام اضافه کنید." },
+    { t: "نوشتید «خلاصه کن» و جواب به انگلیسی و سه‌صفحه‌ای آمد.", a: "e", w: "دستوره مبهم بود و جواب به کار نمی‌آید. زبان و اندازه را به همان پیام اضافه کنید." },
     { t: "بعد از ۵۰ پیام، تحلیل داده تمام شده و می‌خواهید از روی همان نتیجه‌ها گزارش بنویسید. جواب‌ها کند شده‌اند.", a: "c", w: "همان کار ادامه دارد و یک مرحله تمام شده است. نتیجه‌ها را در فایل بنویسید و فشرده کنید. سشن تازه با یادداشت هم انتخاب خوبی است." },
     { t: "قرارداد تمام شد و حالا می‌خواهید برنامه‌ی سفر کاری بچینید.", a: "n", w: "ربطی به قرارداد ندارد؛ حتی خلاصه‌ی قرارداد هم به کار سفر نمی‌آید." },
     { t: "طرح جلسه خوب شده و می‌خواهید ببینید نسخه‌ی یک‌ساعته‌اش چه شکلی می‌شود، بی‌آنکه نسخه‌ی اول قاطی شود.", a: "b", w: "شاخه بگیرید. هر دو نسخه جدا می‌مانند و می‌توانید مقایسه کنید." },

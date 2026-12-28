@@ -6,8 +6,8 @@
 <title>درس ۳۲: با هوش چه کارهایی می‌شود کرد؟</title>
 <meta name="claude:search" content="Lesson 32 of a Persian AI fundamentals course: what AI can be used for. Usage data from OpenAI and Anthropic, a map of use cases (writing, research, coding and app building, finance, data, automation), published company cases with caveats, this course as a first-hand case, a suitability test, and a game. Quiz and glossary.">
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261228d">
-<script src="../assets/look.js?v=20261228d"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261228e">
+<script src="../assets/look.js?v=20261228e"></script>
 <style>
 .ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
 .yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
@@ -70,7 +70,7 @@
     <div class="kick">در این درس</div>
     <h2>چهار چیزی که یاد می‌گیرید</h2>
 <ul class="goals"><li><span>مردم در عمل هوش مصنوعی را برای چه کاری به کار می‌برند</span></li>
-<li><span>در نوشتن، کدنویسی، مالی و کار تکراری چه کارهایی ممکن است، با نمونه‌ی درخواست</span></li>
+<li><span>در نوشتن، کدنویسی، مالی و کار تکراری چه کارهایی ممکن است، با نمونه‌ی دستوره <bdi>(Prompt)</bdi></span></li>
 <li><span>نمونه‌های واقعی شرکت‌ها، و چرا عددهایشان را با احتیاط بخوانیم</span></li>
 <li><span>چطور کار مناسب را از کار نامناسب جدا کنید</span></li></ul>
   </div>
@@ -131,7 +131,7 @@
   <div class="wrap">
     <div class="kick">کار تکراری</div>
     <h2>وقتی کاری را سه بار با مدل کردید، خودکارش کنید</h2>
-<ol class="todo"><li><div><b>اول دستی، با گفتگو</b><br><span class="muted">تا درخواست خوب پیدا شود.</span></div></li>
+<ol class="todo"><li><div><b>اول دستی، با گفتگو</b><br><span class="muted">تا دستوره‌ی خوب <bdi>(Prompt)</bdi> پیدا شود.</span></div></li>
 <li><div><b>بعد به شکل اسکیل</b><br><span class="muted">روال ثابت، با یک دستور کوتاه (درس ۱۹).</span></div></li>
 <li><div><b>آخر، زمان‌بندی‌شده</b><br><span class="muted">مثلاً هر دوشنبه ساعت ۸. خروجی را تا چند هفته خودتان بررسی کنید.</span></div></li></ol><p class="small muted" style="margin-top:12px">زودتر از موقع خودکار کردن، یک اشتباه را هر هفته تکرار می‌کند.</p>
   </div>
@@ -164,7 +164,7 @@
     <h2>همین خودآموز با هوش مصنوعی ساخته شده است</h2>
 <div class="mapr"><div><b>انسان چه کرد؟</b><small>هدف و مخاطب را تعیین کرد، درس‌ها را خواند، روی اسلایدها یادداشت گذاشت و گفت چه چیزی مبهم یا بی‌فایده است.</small></div>
 <div><b>مدل چه کرد؟</b><small>متن و کد صفحه‌ها را نوشت، در منبع‌ها جستجو کرد، بازی‌ها را ساخت و صفحه‌ها را در مرورگر آزمود.</small></div>
-<div><b>چه چیزی کار را جلو برد؟</b><small>یک فایل طرح، قاعده‌های نوشته‌شده، و اعمال هر یادداشت روی همه‌ی درس‌ها.</small></div></div><div class="note"><b>درس این تجربه</b>نسخه‌ی اول درس‌ها مبهم و شلوغ بود. کیفیت از بازخورد مشخص آمد، نه از یک درخواست جادویی.</div>
+<div><b>چه چیزی کار را جلو برد؟</b><small>یک فایل طرح، قاعده‌های نوشته‌شده، و اعمال هر یادداشت روی همه‌ی درس‌ها.</small></div></div><div class="note"><b>درس این تجربه</b>نسخه‌ی اول درس‌ها مبهم و شلوغ بود. کیفیت از بازخورد مشخص آمد، نه از یک دستوره‌ی جادویی <bdi>(Prompt)</bdi>.</div>
   </div>
 </section>
 
@@ -201,7 +201,7 @@
     <h2>سه قدم در یک هفته</h2>
 <ol class="todo"><li><div><b>یک کار انتخاب کنید، نه پنج کار</b><br><span class="muted">کاری که هر هفته تکرار می‌شود و نتیجه‌اش را زود می‌سنجید.</span></div></li>
 <li><div><b>وقتش را پیش و پس بنویسید</b><br><span class="muted">با وقت بازبینی.</span></div></li>
-<li><div><b>نتیجه را با تیم در میان بگذارید</b><br><span class="muted">درخواستی که جواب داد، و جایی که مدل اشتباه کرد.</span></div></li></ol>
+<li><div><b>نتیجه را با تیم در میان بگذارید</b><br><span class="muted">دستوره‌ای <bdi>(Prompt)</bdi> که جواب داد، و جایی که مدل اشتباه کرد.</span></div></li></ol>
   </div>
 </section>
 
@@ -270,7 +270,7 @@
   <button class="btn main" id="pnext" type="button">بعدی</button>
 </div>
 
-<script src="../assets/site.js?v=20261228d"></script>
+<script src="../assets/site.js?v=20261228e"></script>
 <script>
 {
   const fa = window.COURSE.fa;

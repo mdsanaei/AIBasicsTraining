@@ -6,8 +6,8 @@
 <title>درس ۱: مدل زبانی چه می‌کند؟</title>
 <meta name="claude:search" content="Lesson 1 of a Persian AI fundamentals course: what a large language model actually does. A step-by-step cycle diagram and a live demo build a sentence token by token; a second demo varies temperature. Covers next-token prediction, tokens, thinking, how pre-training and post-training work, why answers vary, hallucination, sycophancy, calculating with code, model versus product, example prompts, a short quiz and a glossary. Readable as a page or presentable slide by slide.">
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261228d">
-<script src="../assets/look.js?v=20261228d"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261228e">
+<script src="../assets/look.js?v=20261228e"></script>
 <style>
 .cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
 .cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
@@ -96,7 +96,7 @@
     <h2>چرا حالا؟ سه چیز به هم رسیدند</h2>
 <ol class="todo"><li><div><b>یک طراحی تازه: ترنسفورمر <span class="en">Transformer</span>، ۲۰۱۷</b><br><span class="muted">مدل هنگام خواندن هر تکه، به بخش‌های دیگر متن هم توجه می‌کند؛ پس ربط اول و آخر متن گم نمی‌شود.</span></div></li>
 <li><div><b>متن و سخت‌افزار در اندازه‌ی بسیار بزرگ</b><br><span class="muted">وقتی مدل و متن آموزشی بزرگ‌تر شد، کارهایی مثل ترجمه و کدنویسی هم بهتر شد، بی‌آنکه برای هر کدام برنامه‌ی جدا بنویسند.</span></div></li>
-<li><div><b>تبدیل شدن به دستیار، و ChatGPT در پایان ۲۰۲۲</b><br><span class="muted">مدل را طوری تنظیم کردند که به درخواست جواب بدهد و آن را در یک صفحه‌ی گفتگوی ساده گذاشتند. چگونگی تنظیم در همین درس می‌آید.</span></div></li></ol>
+<li><div><b>تبدیل شدن به دستیار، و ChatGPT در پایان ۲۰۲۲</b><br><span class="muted">مدل را طوری تنظیم کردند که به دستوره <bdi>(Prompt)</bdi>، یعنی پیامی که شما می‌نویسید، جواب بدهد و آن را در یک صفحه‌ی گفتگوی ساده گذاشتند. چگونگی تنظیم در همین درس می‌آید.</span></div></li></ol>
   </div>
 </section>
 
@@ -585,7 +585,7 @@
     <div class="kick">آزمونک · پرسش ۳ از ۴</div>
     <div class="quiz">
       <div class="q" data-a="1">
-        <b>کدام درخواست بیشترین احتمال توهم را دارد؟</b>
+        <b>کدام دستوره <bdi>(Prompt)</bdi> بیشترین احتمال توهم را دارد؟</b>
         <div class="opts">
           <button class="o" type="button">خلاصه کردن متنی که خودتان چسبانده‌اید.</button>
           <button class="o" type="button">پرسیدن نام نویسنده و شماره‌ی صفحه‌ی یک مقاله‌ی کم‌شناخته.</button>
@@ -696,7 +696,7 @@
   <button class="btn main" id="pnext" type="button">بعدی</button>
 </div>
 
-<script src="../assets/site.js?v=20261228d"></script>
+<script src="../assets/site.js?v=20261228e"></script>
 <script>
 {
   // Next-token demo. Scores are illustrative, not from a real model.

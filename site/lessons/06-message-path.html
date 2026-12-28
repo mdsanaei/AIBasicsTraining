@@ -6,8 +6,8 @@
 <title>درس ۶: مسیر یک پیام</title>
 <meta name="claude:search" content="Lesson 6 of a Persian AI fundamentals course: what happens between pressing send and getting an answer. Six stations (packing, sending, reading, thinking, writing, saving), streaming, tool calls that the app runs, prompt caching, and editing a message to start a new branch. Has an ordering game, a step-by-step message simulator, a cache game and a find-the-fault game, a measured real example, a quiz and a glossary. Readable lesson and slide deck.">
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261228d">
-<script src="../assets/look.js?v=20261228d"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261228e">
+<script src="../assets/look.js?v=20261228e"></script>
 <style>
 .ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
 .yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
@@ -213,7 +213,7 @@
     <div class="waits">
       <div><b>گفتگوی بلند، جواب کوتاه</b><span><i class="r" style="width:55%">خواندن</i><i class="t" style="width:15%"></i><i class="w" style="width:12%"></i></span><small>درمان: گفتگوی تازه با خلاصه (درس ۵).</small></div>
       <div><b>مسئله‌ی دشوار</b><span><i class="r" style="width:8%"></i><i class="t" style="width:62%">فکر کردن</i><i class="w" style="width:20%">نوشتن</i></span><small>طبیعی است. اگر کار ساده بود، تلاش را کم کنید (درس ۳).</small></div>
-      <div><b>گزارش ده‌صفحه‌ای</b><span><i class="r" style="width:8%"></i><i class="t" style="width:12%"></i><i class="w" style="width:75%">نوشتن</i></span><small>درمان: طول جواب را در درخواست بگویید.</small></div>
+      <div><b>گزارش ده‌صفحه‌ای</b><span><i class="r" style="width:8%"></i><i class="t" style="width:12%"></i><i class="w" style="width:75%">نوشتن</i></span><small>درمان: طول جواب را در دستوره <bdi>(Prompt)</bdi> بگویید.</small></div>
     </div>
     <div class="lgw"><span class="r">خواندن</span><span class="t">فکر کردن</span><span class="w">نوشتن</span></div>
     <p class="small muted" style="margin-top:12px">طول نوارها نمایشی است، نه اندازه‌گیری.</p>
@@ -313,7 +313,7 @@
   <div class="wrap">
     <div class="kick">کش</div>
     <h2>بخش تکراری دوباره از صفر خوانده نمی‌شود</h2>
-    <p class="lead">اول هر بسته معمولاً عین بسته‌ی قبلی است. سرور نتیجه‌ی خواندن آن بخش را مدتی نگه می‌دارد و دفعه‌ی بعد فقط ادامه‌اش را پردازش می‌کند. به این کار «کش پرامپت» <span class="en">Prompt Caching</span> می‌گویند.</p>
+    <p class="lead">اول هر بسته معمولاً عین بسته‌ی قبلی است. سرور نتیجه‌ی خواندن آن بخش را مدتی نگه می‌دارد و دفعه‌ی بعد فقط ادامه‌اش را پردازش می‌کند. به این کار «کش دستوره» <span class="en">Prompt Caching</span> می‌گویند.</p>
     <div class="waits">
       <div><b>پیام اول</b><span><i class="w" style="width:40%">همه تازه</i></span></div>
       <div><b>پیام دوم</b><span><i class="r" style="width:40%">از کش</i><i class="w" style="width:16%">تازه</i></span></div>
@@ -345,7 +345,7 @@
         <div class="new"><b>پیام ۲، ویرایش‌شده</b><small>گفتگو از اینجا ادامه پیدا می‌کند.</small></div>
       </div>
     </div>
-    <p class="small muted" style="margin-top:12px">در Claude و ChatGPT با پیکان‌های زیر پیام میان نسخه‌ها جابه‌جا می‌شوید. در Gemini هم دکمه‌ی ویرایش کنار درخواست هست و جواب از نو ساخته می‌شود.</p>
+    <p class="small muted" style="margin-top:12px">در Claude و ChatGPT با پیکان‌های زیر پیام میان نسخه‌ها جابه‌جا می‌شوید. در Gemini هم دکمه‌ی ویرایش کنار دستوره <bdi>(Prompt)</bdi> هست و جواب از نو ساخته می‌شود.</p>
   </div>
 </section>
 
@@ -354,7 +354,7 @@
     <div class="kick">کی کدام؟</div>
     <h2>ویرایش کنم یا اصلاحیه بفرستم؟</h2>
     <div class="two">
-      <div class="card"><h3>ویرایش، وقتی…</h3><p>درخواستتان ناقص یا مبهم بود و جواب به کار نمی‌آید. جواب غلط روی میز نمی‌ماند.</p></div>
+      <div class="card"><h3>ویرایش، وقتی…</h3><p>دستوره‌تان <bdi>(Prompt)</bdi> ناقص یا مبهم بود و جواب به کار نمی‌آید. جواب غلط روی میز نمی‌ماند.</p></div>
       <div class="card"><h3>پیام تازه، وقتی…</h3><p>جواب بیشترش خوب است و فقط بخشی باید عوض شود. مدل باید متن قبلی را ببیند.</p></div>
     </div>
     <div class="ask bad" data-n="پیام تازه، زیر یک جواب انگلیسی و بلند">نه، منظورم فارسی و کوتاه بود.</div>
@@ -387,7 +387,7 @@
     <h2>چهار عادت</h2>
     <ol class="todo">
       <li><div><b>جواب عجیب؟ اول بسته را بررسی کنید</b><br><span class="muted">آیا فایل، دستورالعمل و داده‌ی لازم واقعاً برای مدل فرستاده شده بود؟</span></div></li>
-      <li><div><b>درخواست بد را ویرایش کنید، نه اینکه زیرش اصلاحیه بنویسید</b><br><span class="muted">میز تمیز می‌ماند.</span></div></li>
+      <li><div><b>دستوره‌ی بد <bdi>(Prompt)</bdi> را ویرایش کنید، نه اینکه زیرش اصلاحیه بنویسید</b><br><span class="muted">میز تمیز می‌ماند.</span></div></li>
       <li><div><b>راه اشتباه را همان خط‌های اول متوقف کنید</b></div></li>
       <li><div><b>مدل و ابزارها را اول کار انتخاب کنید، نه وسطش</b><br><span class="muted">عوض کردنشان وسط گفتگوی بلند، معمولاً یعنی خواندن همه‌چیز از صفر. برای گفتگوی کوتاه مهم نیست.</span></div></li>
     </ol>
@@ -446,7 +446,7 @@
 
     <div class="quiz">
       <div class="q" data-a="0">
-        <b>درخواستتان مبهم بود و جواب کاملاً بی‌ربط شد. بهترین کار؟</b>
+        <b>دستوره‌تان <bdi>(Prompt)</bdi> مبهم بود و جواب کاملاً بی‌ربط شد. بهترین کار؟</b>
         <div class="opts">
           <button class="o" type="button">همان پیام را ویرایش کنید.</button>
           <button class="o" type="button">زیرش بنویسید «نه، منظورم این نبود».</button>
@@ -483,7 +483,7 @@
     <h2>خواندن و نوشتن</h2>
     <div class="gl">
       <div><b>پخش تدریجی <i>Streaming</i></b><p>نشان دادن جواب، هم‌زمان با ساخته شدن هر تکه.</p><details name="s-words"><summary>بیشتر</summary><p>جواب را زودتر تمام نمی‌کند؛ فقط زودتر شروع به دیدنش می‌کنید. خوبی‌اش این است که اگر مسیر اشتباه بود، همان اول متوقفش می‌کنید.</p></details></div>
-      <div><b>کش پرامپت <i>Prompt Caching</i></b><p>نگه داشتن موقت نتیجه‌ی خواندن بخش تکراری روی سرور، تا دوباره از صفر خوانده نشود.</p><details name="s-words"><summary>بیشتر</summary><p>فقط وقتی کار می‌کند که ابتدای بسته عین قبل باشد. متن جواب را نگه نمی‌دارد؛ نتیجه‌ی خواندن بسته را نگه می‌دارد. بعد از مدتی بی‌استفاده ماندن از بین می‌رود.</p></details></div>
+      <div><b>کش دستوره <i>Prompt Caching</i></b><p>نگه داشتن موقت نتیجه‌ی خواندن بخش تکراری روی سرور، تا دوباره از صفر خوانده نشود.</p><details name="s-words"><summary>بیشتر</summary><p>فقط وقتی کار می‌کند که ابتدای بسته عین قبل باشد. متن جواب را نگه نمی‌دارد؛ نتیجه‌ی خواندن بسته را نگه می‌دارد. بعد از مدتی بی‌استفاده ماندن از بین می‌رود.</p></details></div>
       <div><b>شاخه <i>Branch</i></b><p>مسیر تازه‌ی گفتگو که با ویرایش یک پیام قبلی ساخته می‌شود.</p><details name="s-words"><summary>بیشتر</summary><p>پیام‌های مسیر قبلی پاک نمی‌شوند، ولی در بسته‌ی مسیر تازه هم نیستند. برای همین اصلاح پیام قبلی، میز را تمیزتر از فرستادن «نه، منظورم این بود» نگه می‌دارد.</p></details></div>
     </div>
   </div>
@@ -539,7 +539,7 @@
   <button class="btn main" id="pnext" type="button">بعدی</button>
 </div>
 
-<script src="../assets/site.js?v=20261228d"></script>
+<script src="../assets/site.js?v=20261228e"></script>
 <script>
 {
   const fa = window.COURSE.fa;

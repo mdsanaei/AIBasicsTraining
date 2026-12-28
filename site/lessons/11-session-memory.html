@@ -6,8 +6,8 @@
 <title>درس ۱۱: سشن و حافظه</title>
 <meta name="claude:search" content="Lesson 11 of a Persian AI fundamentals course: sessions and memory. What a session is, what carries over to a new chat, how memory works in Claude, ChatGPT, Claude Code, Codex and Antigravity, memory versus instructions versus files, viewing and cleaning memory, incognito and temporary chats, when to start a new session, and writing a handoff note. Games, quiz and glossary.">
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261228d">
-<script src="../assets/look.js?v=20261228d"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261228e">
+<script src="../assets/look.js?v=20261228e"></script>
 <style>
 .ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
 .yn button,.gopts button{border-radius:12px;padding:12px 10px;background:var(--panel);border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;color:inherit;line-height:1.5}
@@ -100,9 +100,9 @@
 <section class="slide" id="s-instr">
   <div class="wrap">
     <div class="kick">سه واژه‌ی شبیه هم</div>
-    <h2>دستورالعمل، پرامپت یا دستور؟</h2>
+    <h2>دستورالعمل، دستوره یا دستور؟</h2>
 <table class="cmp"><thead><tr><th></th><th>یعنی چه</th><th>نمونه</th><th>تا کی اثر دارد؟</th></tr></thead><tbody><tr><td><b>دستورالعمل</b> <span class="en">Instructions</span></td><td>قاعده‌ی ثابتی که یک بار می‌نویسید</td><td>«همیشه فارسی و کوتاه جواب بده.»</td><td>در همه‌ی گفتگوهای مربوط</td></tr>
-<tr><td><b>پرامپت</b> <span class="en">Prompt</span></td><td>همان پیامی که الان برای مدل می‌نویسید؛ معادل مصوب فرهنگستان: «دستوره»</td><td>«این نامه را خلاصه کن.»</td><td>در همین گفتگو</td></tr>
+<tr><td><b>دستوره</b> <span class="en">Prompt</span></td><td>همان پیامی که الان برای مدل می‌نویسید؛ همان «پرامپت»؛ دستوره واژه‌ی مصوب فرهنگستان است</td><td>«این نامه را خلاصه کن.»</td><td>در همین گفتگو</td></tr>
 <tr><td><b>دستور</b> <span class="en">Command</span></td><td>فرمان کوتاهی برای خود برنامه، که معمولاً با / شروع می‌شود</td><td><code dir="ltr">/clear</code> برای باز کردن گفتگوی تازه</td><td>همان لحظه</td></tr></tbody></table><div class="note"><b>در این درس</b>هر جا می‌گوییم «دستورالعمل»، منظور ردیف اول است: متنی که شما نوشته‌اید و خودبه‌خود به هر گفتگو می‌رسد.</div>
   </div>
 </section>
@@ -207,7 +207,7 @@
   <div class="wrap">
     <div class="kick">کجا بنویسم؟</div>
     <h2>چهار جا برای چهار جور اطلاعات</h2>
-<div class="desk"><div><i>۱</i><div><b>دستورالعمل <span class="en">Instructions</span>: قاعده‌ای که همیشه لازم است</b><small>«مبلغ‌ها به تومان»، «جواب‌ها فارسی و کوتاه».<br>جایش: تنظیمات اپ، تنظیمات پروژه، یا فایلی مثل <code dir="ltr">CLAUDE.md</code>. با پیام معمولی (پرامپت) فرق دارد: یک بار می‌نویسید و همیشه هست.</small></div></div>
+<div class="desk"><div><i>۱</i><div><b>دستورالعمل <span class="en">Instructions</span>: قاعده‌ای که همیشه لازم است</b><small>«مبلغ‌ها به تومان»، «جواب‌ها فارسی و کوتاه».<br>جایش: تنظیمات اپ، تنظیمات پروژه، یا فایلی مثل <code dir="ltr">CLAUDE.md</code>. با دستوره <bdi>(Prompt)</bdi> فرق دارد: یک بار می‌نویسید و همیشه هست.</small></div></div>
 <div><i>۲</i><div><b>حافظه: شناخت کلی از شما</b><small>«کارشناس خریدم»، «نتیجه را اول می‌خواهم، دلیل را بعد».</small></div></div>
 <div><i>۳</i><div><b>فایل: واقعیت‌ها و تصمیم‌های یک کار</b><small>«بودجه ۴۸۰ میلیون بسته شد»، فهرست قیمت، صورت‌جلسه. هر جا عدد دقیق مهم است، فایل (درس ۱۶).</small></div></div>
 <div><i>۴</i><div><b>همین گفتگو: چیزی که فردا لازم نیست</b><small>«این پاراگراف را کوتاه‌تر کن.»</small></div></div></div>
@@ -319,7 +319,7 @@
   <div class="wrap">
     <div class="kick">تحویل کار · ۲ از ۳</div>
     <h2>یادداشت خوب چه شکلی است؟</h2>
-<p class="lead">مدل با پرامپت اسلاید قبل، چنین فایلی می‌سازد:</p>
+<p class="lead">مدل با دستوره‌ی اسلاید قبل <bdi>(Prompt)</bdi>، چنین فایلی می‌سازد:</p>
 <div class="fwin"><div class="fbar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 2h8l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5M9 12h7M9 16h7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><b dir="ltr">handoff-laptops.md</b><span>فایل متنی، Markdown</span></div><div class="raw note11">هدف: خرید ۱۲ لپ‌تاپ برای تیم فروش، تحویل تا ۲۰ بهمن.
 
 تصمیم‌های قطعی:
@@ -361,7 +361,7 @@
     <div class="kick">از فردا</div>
     <h2>چهار عادت</h2>
 <ol class="todo"><li><div><b>برای هر کار تازه، سشن تازه</b><br><span class="muted">کار نامربوط را ته گفتگوی دیروز نچسبانید.</span></div></li>
-<li><div><b>پیش از رها کردن کار نیمه‌تمام، یادداشت تحویل</b><br><span class="muted">متن درخواست آماده در همین درس است؛ جایی نگهش دارید.</span></div></li>
+<li><div><b>پیش از رها کردن کار نیمه‌تمام، یادداشت تحویل</b><br><span class="muted">متن دستوره‌ی آماده <bdi>(Prompt)</bdi> در همین درس است؛ جایی نگهش دارید.</span></div></li>
 <li><div><b>عدد و تصمیم در فایل، نه در حافظه</b><br><span class="muted">حافظه برای شناخت کلی است.</span></div></li>
 <li><div><b>ماهی یک بار، سر زدن به صفحه‌ی حافظه</b><br><span class="muted">یادداشت‌های کهنه را پاک کنید. پنج دقیقه بیشتر طول نمی‌کشد.</span></div></li></ol>
   </div>
@@ -447,7 +447,7 @@
   <button class="btn main" id="pnext" type="button">بعدی</button>
 </div>
 
-<script src="../assets/site.js?v=20261228d"></script>
+<script src="../assets/site.js?v=20261228e"></script>
 <script>
 {
   const fa = window.COURSE.fa;

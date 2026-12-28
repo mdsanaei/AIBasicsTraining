@@ -6,8 +6,8 @@
 <title>درس ۲: خانواده‌ی مدل‌ها</title>
 <meta name="claude:search" content="Lesson 2 of a Persian AI fundamentals course: model families and choosing a model. A guess-first quiz asks the reader to match twelve everyday tasks to Claude's tiers (Fable, Opus, Sonnet, Haiku) before revealing the answer and why, with real list prices as bars and the matching ChatGPT and Gemini options. Covers a practical rule for choosing (can you check the answer yourself?), six signs of a complex task, ways to judge quality you cannot assess, giving the goal rather than the route, reading model names, fast mode speed, images and PDFs, where to switch models, a quiz and a glossary.">
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261228d">
-<script src="../assets/look.js?v=20261228d"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261228e">
+<script src="../assets/look.js?v=20261228e"></script>
 <style>
 .ptask{font-size:20px;font-weight:700;line-height:1.6;margin:6px 0 4px}
 .tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
@@ -75,7 +75,7 @@
       <p class="lead">هر شرکت سازنده‌ی هوش مصنوعی (مثل Anthropic، سازنده‌ی Claude) چند مدل عرضه می‌کند: یکی تواناتر و گران‌تر، یکی سریع‌تر و ارزان‌تر. انتخاب درست یعنی کیفیت لازم، با زمان و هزینه‌ی کمتر.</p>
       <div class="meta"><span class="pill">حدود ۱۵ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز: درس ۱</span></div>
     </div>
-    <div class="key">پاسخ کوتاه این درس: برای کار دشوار مدل قوی، برای کار روزمره مدل متوسط، و برای کار ساده و پرحجم مدل سبک. ولی پیش از قوی‌تر کردن مدل، درخواست را بهتر کنید.</div>
+    <div class="key">پاسخ کوتاه این درس: برای کار دشوار مدل قوی، برای کار روزمره مدل متوسط، و برای کار ساده و پرحجم مدل سبک. ولی پیش از قوی‌تر کردن مدل، دستوره <bdi>(Prompt)</bdi> را بهتر کنید.</div>
   </div>
 </section>
 
@@ -264,7 +264,7 @@
     <div class="kick">وقتی نمی‌توانید کیفیت را بسنجید</div>
     <h2>دو جواب را کنار هم بگذارید، و نقد بخواهید</h2>
     <ol class="todo">
-      <li><div><b>همان درخواست را با دو تنظیم بدهید</b><br><span class="muted">یک بار با مدل سریع، یک بار با قوی‌ترین مدل و تلاش زیاد. اگر فرق اساسی دارند، تفاوتشان نشان می‌دهد جواب ضعیف‌تر چه چیزی را جا انداخته. اگر تقریباً یکی‌اند، برای این نوع کار، دفعه‌ی بعد تنظیم سریع کافی است.</span></div></li>
+      <li><div><b>همان دستوره <bdi>(Prompt)</bdi> را با دو تنظیم بدهید</b><br><span class="muted">یک بار با مدل سریع، یک بار با قوی‌ترین مدل و تلاش زیاد. اگر فرق اساسی دارند، تفاوتشان نشان می‌دهد جواب ضعیف‌تر چه چیزی را جا انداخته. اگر تقریباً یکی‌اند، برای این نوع کار، دفعه‌ی بعد تنظیم سریع کافی است.</span></div></li>
       <li><div><b>نقد بخواهید، در یک گفتگوی تازه</b><br><span class="muted">در همان گفتگو، مدل تمایل دارد از جواب خودش دفاع کند (چاپلوسی، درس ۱).</span>
         <div class="ask">این تحلیل را مثل یک منتقد سخت‌گیر بررسی کن: سه ضعف اصلی، فرض‌هایی که ثابت نشده‌اند، و چیزهایی که جا افتاده‌اند را بگو. … (متن تحلیل)</div></div></li>
     </ol>
@@ -354,7 +354,7 @@
     <div class="kick">کاربرد</div>
     <h2>از فردا: ترتیب درست</h2>
     <ol class="todo" style="counter-reset:t 2">
-      <li><div><b>پیش از گران‌ترین مدل، درخواست را بهتر کنید</b><br><span class="muted">درخواست بهتر، بعد تلاش بیشتر، بعد مدل قوی‌تر.</span>
+      <li><div><b>پیش از گران‌ترین مدل، دستوره <bdi>(Prompt)</bdi> را بهتر کنید</b><br><span class="muted">دستوره‌ی بهتر، بعد تلاش بیشتر، بعد مدل قوی‌تر.</span>
         <div class="ask bad">این قرارداد را تحلیل کن.</div>
         <div class="ask good">این قرارداد تأمین کالا را از نگاه خریدار تحلیل کن: بندهای پرخطر، تعهدهای مبهم و جریمه‌ها را با شماره‌ی بند فهرست کن.</div></div></li>
       <li><div><b>اسکرین‌شات را برش دهید، عدد را متن بدهید</b><br><span class="muted">توکن کمتر، خطای کمتر.</span>
@@ -398,11 +398,11 @@
       <div class="q" data-a="0">
         <b>جواب مدل برای یک تحلیل پیچیده، سطحی است. اولین کار درست؟</b>
         <div class="opts">
-          <button class="o" type="button">درخواست را با زمینه و معیارهای روشن‌تر بازنویسی کنید.</button>
+          <button class="o" type="button">دستوره <bdi>(Prompt)</bdi> را با زمینه و معیارهای روشن‌تر بازنویسی کنید.</button>
           <button class="o" type="button">فوراً به گران‌ترین مدل بروید.</button>
           <button class="o" type="button">نتیجه بگیرید که هوش مصنوعی به کار این کار نمی‌آید.</button>
         </div>
-        <div class="fb">بیشتر جواب‌های ضعیف از زمینه‌ی ناکافی می‌آیند. درخواست بهتر، بعد تلاش بیشتر، بعد مدل قوی‌تر.</div>
+        <div class="fb">بیشتر جواب‌های ضعیف از زمینه‌ی ناکافی می‌آیند. دستوره‌ی بهتر، بعد تلاش بیشتر، بعد مدل قوی‌تر.</div>
       </div>
     </div>
   </div>
@@ -484,7 +484,7 @@
   <div class="wrap">
     <div class="kick">پایان درس ۲</div>
     <h2>خلاصه در یک جمله</h2>
-    <div class="key">بزرگ برای دشوار، متوسط برای روزمره، کوچک برای ساده و پرحجم؛ از پیش‌فرض شروع کنید و پیش از قوی‌تر کردن مدل، درخواست و تلاش را بهتر کنید.</div>
+    <div class="key">بزرگ برای دشوار، متوسط برای روزمره، کوچک برای ساده و پرحجم؛ از پیش‌فرض شروع کنید و پیش از قوی‌تر کردن مدل، دستوره <bdi>(Prompt)</bdi> و تلاش را بهتر کنید.</div>
     <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn y" id="doneBtn" type="button">این درس را خواندم</button>
       <a class="btn" href="../index.html#toc">بازگشت به فهرست</a>
@@ -505,7 +505,7 @@
   <button class="btn main" id="pnext" type="button">بعدی</button>
 </div>
 
-<script src="../assets/site.js?v=20261228d"></script>
+<script src="../assets/site.js?v=20261228e"></script>
 <script>
 {
   const TIERS = [["fable", "Fable", "دشوارترین"], ["opus", "Opus", "کار جدی"], ["sonnet", "Sonnet", "روزمره"], ["haiku", "Haiku", "ساده و پرحجم"]];

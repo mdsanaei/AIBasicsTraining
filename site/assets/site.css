@@ -384,7 +384,7 @@ body.present .npan{bottom:140px;max-height:min(68vh,600px)}
 .mapr .en{display:block;text-align:right;margin:2px 0 4px}
 /* Example prompt */
 .ask{margin:8px 0 0;padding:10px 14px;border-radius:12px;background:var(--panel2);font-size:15px;line-height:1.85;font-weight:500;color:var(--ink)}
-.ask::before{content:"نمونه‌ی درخواست";display:block;font-size:12.5px;font-weight:700;color:var(--slate)}
+.ask::before{content:"نمونه‌ی دستوره (Prompt)";display:block;font-size:12.5px;font-weight:700;color:var(--slate)}
 .ask.bad{opacity:.8}
 .ask.bad::before{content:"✗ به‌جای این"}
 .ask.good::before{content:"✓ این‌طور بنویسید"}

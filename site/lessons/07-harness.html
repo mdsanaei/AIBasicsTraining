@@ -6,8 +6,8 @@
 <title>درس ۷: هارنس چیست؟</title>
 <meta name="claude:search" content="Lesson 7 of a Persian AI fundamentals course: the harness, the part of an app built around the model. Six jobs of a harness, a game that sorts the work of the model from the work of the harness, one request simulated in three setups, risks of more access, telling a model fault from a harness fault, what users can adjust, and the split in Claude, ChatGPT and Gemini. Readable lesson and slide deck with a quiz and glossary.">
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261228d">
-<script src="../assets/look.js?v=20261228d"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261228e">
+<script src="../assets/look.js?v=20261228e"></script>
 <style>
 .ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
 .yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
@@ -67,7 +67,7 @@
     <h2>پنج چیزی که یاد می‌گیرید</h2>
 <ul class="goals"><li><span>هارنس چیست و شش کارش کدام است</span></li>
 <li><span>چه کاری از مدل است و چه کاری از هارنس</span></li>
-<li><span>چرا یک درخواست در سه برنامه سه نتیجه می‌دهد</span></li>
+<li><span>چرا یک دستوره <bdi>(Prompt)</bdi> در سه برنامه سه نتیجه می‌دهد</span></li>
 <li><span>وقتی جواب بد است، از کجا بفهمیم ایراد از مدل است یا هارنس</span></li>
 <li><span>کدام بخش‌های هارنس را خودتان می‌توانید تنظیم کنید</span></li></ul>
   </div>
@@ -130,9 +130,9 @@
 <section class="slide alt" id="s-three" data-nav="شبیه‌سازی: سه اتاق">
   <div class="wrap">
     <div class="kick">شبیه‌سازی کنید</div>
-    <h2>یک مدل، یک درخواست، سه اتاق</h2>
-<div class="demo" aria-label="یک درخواست در سه هارنس">
-<div class="dh"><b>درخواست: «جمع فاکتورهای آذر چقدر شد؟»</b><span class="small muted">نمونه‌ی ساختگی برای آموزش</span></div>
+    <h2>یک مدل، یک دستوره <bdi>(Prompt)</bdi>، سه اتاق</h2>
+<div class="demo" aria-label="یک دستوره در سه هارنس">
+<div class="dh"><b>دستوره: «جمع فاکتورهای آذر چقدر شد؟»</b><span class="small muted">نمونه‌ی ساختگی برای آموزش</span></div>
 <div class="ptabs" id="hTabs" role="group" aria-label="انتخاب هارنس"></div>
 <div class="chat" id="hChat" style="margin-top:12px"></div>
 <div class="why" id="hWhy" aria-live="polite"></div></div>
@@ -266,7 +266,7 @@
 <section class="slide alt" id="s-quiz4">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۴ از ۴</div>
-<div class="quiz"><div class="q" data-a="1"><b>می‌خواهید ببینید کدام مدل گزارش بهتری می‌نویسد. مقایسه‌ی درست کدام است؟</b><div class="opts"><button class="o" type="button">یکی با فایل پیوست، دیگری بدون فایل</button><button class="o" type="button">هر دو با همان فایل، همان درخواست و همان ابزارها</button><button class="o" type="button">هر کدام در برنامه‌ای که بیشتر دوست دارید</button></div><div class="fb">اگر شرایط یکی نباشد، نمی‌دانید فرق از مدل است یا هارنس.</div></div></div><p class="muted" style="margin-top:14px"><span class="score" id="score"></span></p>
+<div class="quiz"><div class="q" data-a="1"><b>می‌خواهید ببینید کدام مدل گزارش بهتری می‌نویسد. مقایسه‌ی درست کدام است؟</b><div class="opts"><button class="o" type="button">یکی با فایل پیوست، دیگری بدون فایل</button><button class="o" type="button">هر دو با همان فایل، همان دستوره <bdi>(Prompt)</bdi> و همان ابزارها</button><button class="o" type="button">هر کدام در برنامه‌ای که بیشتر دوست دارید</button></div><div class="fb">اگر شرایط یکی نباشد، نمی‌دانید فرق از مدل است یا هارنس.</div></div></div><p class="muted" style="margin-top:14px"><span class="score" id="score"></span></p>
   </div>
 </section>
 
@@ -314,7 +314,7 @@
   <button class="btn main" id="pnext" type="button">بعدی</button>
 </div>
 
-<script src="../assets/site.js?v=20261228d"></script>
+<script src="../assets/site.js?v=20261228e"></script>
 <script>
 {
   const fa = window.COURSE.fa;
@@ -357,7 +357,7 @@
     { t: "همه‌ی عددها را دارد و جمع را با کد هم حساب کرده، ولی نتیجه‌گیری‌اش از عددها غلط است.", a: "m", w: "داده و ابزار کامل بوده و استدلال ایراد دارد. تلاش را بالا ببرید یا مدل قوی‌تر انتخاب کنید." },
     { t: "خبر دیروز را نمی‌داند و جستجوی وب خاموش است.", a: "h", w: "دانش مدل تاریخ پایان دارد (درس ۱). ابزار جستجو را روشن کنید." },
     { t: "در سایت Claude پروژه‌ای به نام «بازاریابی» ساخته‌اید. هر سؤالی داخل این پروژه بپرسید، جواب با یک شعار تبلیغاتی شروع می‌شود. همان سؤال را در گفتگوی معمولی می‌پرسید و شعاری در کار نیست.", a: "h", w: "مدل در هر دو جا یکی است؛ پس فرق از چیزی است که پروژه روی میز می‌گذارد. احتمالاً در دستورالعمل پروژه (Instructions) نوشته شده «با شعار شروع کن»." },
-    { t: "با همان فایل و همان درخواست، مدل سبک دو شرط قرارداد را جا می‌اندازد و مدل قوی نه.", a: "m", w: "شرایط یکسان بوده و فقط مدل عوض شده است؛ پس فرق از مدل است." }
+    { t: "با همان فایل و همان دستوره، مدل سبک دو شرط قرارداد را جا می‌اندازد و مدل قوی نه.", a: "m", w: "شرایط یکسان بوده و فقط مدل عوض شده است؛ پس فرق از مدل است." }
   ], [["m", "مدل"], ["h", "هارنس"]], "yn");
   const H = [
     { n: "اتاق خالی: فقط گفتگو", c: [["u", "جمع فاکتورهای آذر چقدر شد؟"], ["a", "من فاکتورهای شما را ندارم. اگر متن یا فایلشان را بفرستید، جمع می‌زنم."]], w: "نه فایلی روی میز است، نه ابزاری برای پیدا کردنش. بهترین جواب ممکن همین است؛ جواب بدتر، حدس زدن عدد بود." },

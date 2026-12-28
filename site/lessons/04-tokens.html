@@ -6,8 +6,8 @@
 <title>درس ۴: توکن، و چرا فارسی گران‌تر است</title>
 <meta name="claude:search" content="Lesson 4 of a Persian AI fundamentals course: tokens. Measured on Claude Opus 5.5 in December 2026: a 77-word English purchasing request is 124 tokens and the same request in Persian is 293 (2.4 times). Replacing half-spaces with spaces saves about 7 percent, Arabic ye and kaf change almost nothing, and Persian digits cost about 2.5 times Latin digits. Also shows real token splits from OpenAI's published o200k tokenizer and compares Claude with GPT counts (Persian is 1.3 times English in o200k, 2.4 in Claude). Covers why tokenizers split Persian into more pieces, the effect on the context window, usage limits, cost and speed, input, output and thinking tokens, where to see token counts in Claude, ChatGPT and Gemini, a guess-first comparison game, a token estimator for pasted text, practical habits, a quiz and a glossary.">
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261228d">
-<script src="../assets/look.js?v=20261228d"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261228e">
+<script src="../assets/look.js?v=20261228e"></script>
 <style>
 .gopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 .gopts button,.pair button{border-radius:12px;padding:12px 10px;background:var(--panel);border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;color:inherit;line-height:1.5}
@@ -257,13 +257,13 @@
   <div class="wrap">
     <div class="kick">جای اصلی مصرف</div>
     <h2>پیام شما کوچک است؛ پیوست‌ها و جواب‌ها بزرگ‌اند</h2>
-    <p class="lead">لازم نیست درخواستتان را برای صرفه‌جویی به انگلیسی ترجمه کنید. یک درخواست معمولی چند صد توکن است؛ آنچه واقعاً توکن می‌خورد این‌هاست:</p>
+    <p class="lead">لازم نیست دستوره‌تان <bdi>(Prompt)</bdi> را برای صرفه‌جویی به انگلیسی ترجمه کنید. یک دستوره‌ی معمولی چند صد توکن است؛ آنچه واقعاً توکن می‌خورد این‌هاست:</p>
     <ul class="goals">
       <li><span><b>پیوست‌ها:</b> یک سند ۲۰ صفحه‌ای فارسی می‌تواند ده‌ها هزار توکن باشد.</span></li>
       <li><span><b>تاریخچه‌ی گفتگو:</b> در هر پیام، کل گفتگوی قبلی دوباره خوانده می‌شود (درس ۵ و ۶).</span></li>
       <li><span><b>جواب‌های بلند</b> و «فکر کردن» مدل (درس ۳).</span></li>
     </ul>
-    <p>درخواست را به زبانی بنویسید که دقیق‌تر می‌نویسید. دقت درخواست از چند صد توکن مهم‌تر است.</p>
+    <p>دستوره را به زبانی بنویسید که دقیق‌تر می‌نویسید. دقت دستوره از چند صد توکن مهم‌تر است.</p>
   </div>
 </section>
 
@@ -337,7 +337,7 @@
     <h2>متن خودتان چند توکن است؟</h2>
     <div class="demo est" aria-label="تخمین شمار توکن">
       <label for="estIn" class="small muted">یک متن را اینجا بچسبانید یا بنویسید. متن از مرورگر شما بیرون نمی‌رود.</label>
-      <div class="composer"><textarea id="estIn" class="ctext" dir="auto" placeholder="متن یا درخواستتان را اینجا بنویسید…">شرکت ما قصد دارد برای شعبه‌ی جدید صد دستگاه لپ‌تاپ بخرد. فاکتور شماره‌ی ۱۴۰۵۰۹۳۰۱۷ به مبلغ ۴۲۸۰۰۰۰۰۰ ریال است.</textarea></div>
+      <div class="composer"><textarea id="estIn" class="ctext" dir="auto" placeholder="متن یا دستوره‌تان را اینجا بنویسید…">شرکت ما قصد دارد برای شعبه‌ی جدید صد دستگاه لپ‌تاپ بخرد. فاکتور شماره‌ی ۱۴۰۵۰۹۳۰۱۷ به مبلغ ۴۲۸۰۰۰۰۰۰ ریال است.</textarea></div>
       <div class="estout">
         <div><b id="estN">۰</b><small>توکن، حدوداً</small></div>
         <div><b id="estW">۰</b><small>از پنجره‌ی یک‌میلیونی Claude</small></div>
@@ -392,7 +392,7 @@
     <div class="kick">از فردا</div>
     <h2>و دو کاری که لازم نیست</h2>
     <ul class="goals">
-      <li><span><b>ترجمه‌ی درخواست به انگلیسی:</b> درخواست کوچک است؛ اگر فارسی دقیق‌تر می‌نویسید، فارسی بنویسید.</span></li>
+      <li><span><b>ترجمه‌ی دستوره <bdi>(Prompt)</bdi> به انگلیسی:</b> دستوره کوچک است؛ اگر فارسی دقیق‌تر می‌نویسید، فارسی بنویسید.</span></li>
       <li><span><b>حذف نیم‌فاصله یا شکستن فارسی:</b> ۷٪ صرفه‌جویی، به بهای متن بد.</span></li>
     </ul>
     <div class="note"><b>یک استثنا</b>اگر جوابی بلند را فقط برای کار خودتان می‌خواهید و انگلیسی را راحت می‌خوانید، جواب انگلیسی تقریباً ۲٫۴ برابر کم‌مصرف‌تر و سریع‌تر است. متنی که برای همکار یا مشتری است، فارسی بخواهید.</div>
@@ -423,8 +423,8 @@
       <div class="q" data-a="2">
         <b>کدام کار بیشترین توکن را صرفه‌جویی می‌کند؟</b>
         <div class="opts">
-          <button class="o" type="button">حذف نیم‌فاصله‌ها از درخواست.</button>
-          <button class="o" type="button">ترجمه‌ی درخواست سه‌خطی به انگلیسی.</button>
+          <button class="o" type="button">حذف نیم‌فاصله‌ها از دستوره <bdi>(Prompt)</bdi>.</button>
+          <button class="o" type="button">ترجمه‌ی دستوره‌ی سه‌خطی به انگلیسی.</button>
           <button class="o" type="button">خواستن جواب کوتاه با قالب مشخص.</button>
         </div>
         <div class="fb">جواب‌ها بلندترند و توکن خروجی ۵ برابر گران‌تر است؛ دو گزینه‌ی دیگر چند ده توکن صرفه‌جویی می‌کنند.</div>
@@ -530,7 +530,7 @@
   <button class="btn main" id="pnext" type="button">بعدی</button>
 </div>
 
-<script src="../assets/site.js?v=20261228d"></script>
+<script src="../assets/site.js?v=20261228e"></script>
 <script>
 {
   const fa = window.COURSE.fa;
