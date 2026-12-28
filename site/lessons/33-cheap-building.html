@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درس ۳۳: وقتی ساختن ارزان می‌شود</title>
+<meta name="claude:search" content="Lesson 33 of a Persian AI fundamentals course: when building gets cheap. GitHub and App Store growth data with caveats, what stays expensive (judgment, review, maintenance), search vs ready-made vs build, duplicate tools, security of quickly built apps, trusting public apps, a cost calculator and a game. Quiz and glossary.">
+<link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=20261228a">
+<script src="../assets/look.js?v=20261228a"></script>
+<style>
+.ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
+.yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
+.yn button,.gopts button{border-radius:12px;padding:12px 10px;background:var(--panel);border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;color:inherit;line-height:1.5}
+.yn button:disabled,.gopts button:disabled{cursor:default}
+.yn .best,.gopts .best{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:var(--ok)}
+.yn .miss,.gopts .miss{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border-color:var(--bad)}
+.gopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:600px){.gopts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.why{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel);font-size:15px;line-height:1.8}
+.why b{display:block}
+.pnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.simm{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14.5px;color:var(--slate)}
+.simm b{color:var(--ink)}
+.ptabs{display:flex;flex-wrap:wrap;gap:6px}
+.ptabs button{min-height:40px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:14px;font-weight:700}
+.ptabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.five5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:600px){.five5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.desk{display:grid;gap:6px;margin-top:16px}
+.desk > div{display:grid;grid-template-columns:minmax(0,34px) minmax(0,1fr);gap:12px;align-items:start;padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.desk > div > i{font-style:normal;font-weight:700;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--panel2)}
+.desk > div.y > i{background:var(--yellow);color:var(--on-yellow)}
+.desk b{display:block}
+.desk small{display:block;color:var(--slate);font-size:14px;text-align:justify}
+.cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.cmp th{font-size:13px;color:var(--slate)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pbs{display:flex;flex-wrap:wrap;gap:8px}
+.pbs button{min-height:40px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:inherit}
+.pbs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.raw{white-space:pre-wrap;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:15.5px;line-height:1.9;margin-top:12px}
+.cst{display:grid;gap:4px}
+.cst label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 5.5em;gap:12px;align-items:center;font-size:15px}
+.cst input{width:100%;accent-color:var(--yellow)}
+.cst output{font-weight:700}
+@media(max-width:600px){.cst label{grid-template-columns:minmax(0,1fr) 5.5em}.cst input{grid-column:1/-1;grid-row:2}}
+.cbar{margin-top:10px;font-size:15px}
+.cbar b{display:flex;justify-content:space-between;gap:10px}
+.cbar i{display:block;height:14px;border-radius:7px;background:var(--slate);margin-top:5px;min-width:4px}
+.cbar.y i{background:var(--yellow)}
+</style>
+</head>
+<body data-lesson="33">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i>ه</i>خودآموز کاربردی هوش مصنوعی</a>
+    <span class="sp"></span>
+    <button class="btn" data-present type="button">حالت ارائه</button>
+  </div>
+</header>
+
+<main>
+<section class="slide" id="s-intro" data-nav="شروع">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="../index.html#ch9">فصل ۹: کاربرد و آینده</a><span>·</span><span>درس ۳۳ از ۳۴</span></div>
+      <h1 style="margin-top:12px">وقتی ساختن ارزان می‌شود</h1>
+      <p class="lead">هوش مصنوعی آن‌قدر سریع می‌سازد که گاهی ابزاری را از نو می‌نویسیم که آماده‌اش هست. هر روز هم اپ‌های بیشتری منتشر می‌شود. کی بگردیم، کی آماده بگیریم و کی بسازیم؟</p>
+      <div class="meta"><span class="pill">حدود ۱۵ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز: درس ۳۱ و ۳۲</span></div>
+    </div>
+    <div class="key" style="margin-top:24px">پاسخ کوتاه این درس: نوشتن نسخه‌ی اول ارزان شده، ولی <b>فهمیدن مسئله، بازبینی و نگهداری</b> نه. اول بگردید، بعد آماده بگیرید، و فقط چیزی را بسازید که پیدا نمی‌شود و کسی نگهش می‌دارد.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-goals">
+  <div class="wrap">
+    <div class="kick">در این درس</div>
+    <h2>پنج چیزی که یاد می‌گیرید</h2>
+<ul class="goals"><li><span>آمار GitHub و فروشگاه‌های اپ درباره‌ی موج ساختن چه می‌گوید، و چه چیزی را نمی‌گوید</span></li>
+<li><span>وقتی ساختن ارزان می‌شود، چه چیزی همچنان گران می‌ماند</span></li>
+<li><span>کی بگردیم، کی ابزار آماده بگیریم و کی خودمان بسازیم</span></li>
+<li><span>به اپی که دیگران با عجله ساخته‌اند، چطور اعتماد کنیم یا نکنیم</span></li>
+<li><span>پیش از آنکه ابزار خودمان را به همکاران بدهیم، چه چیزی را روشن کنیم</span></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-scene" data-nav="یک ماجرای آشنا">
+  <div class="wrap">
+    <div class="kick">یک ماجرای آشنا</div>
+    <h2>یک ساعته ساختیم؛ ولی لازم بود؟</h2>
+<div class="chat"><div class="bub u">یک برنامه بساز که فایل‌های PDF را به هم بچسباند.</div><div class="bub a">ساختم. فایل‌ها را انتخاب کنید و دکمه‌ی «ادغام» را بزنید.</div><div class="bub u">عالی! حالا چرخاندن صفحه را هم اضافه کن.</div><div class="bub a">اضافه شد. برای فایل‌های رمزدار هم کاری بکنم؟</div></div><p style="margin-top:14px">نتیجه کار می‌کند، ولی برنامه‌های رایگان و آزموده‌ای برای همین کار هست. ما نگشتیم و مدل هم نگفت، چون از او <b>ساختن</b> خواسته بودیم، نه حل کردن مسئله.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-shift">
+  <div class="wrap">
+    <div class="kick">چه چیزی عوض شد؟</div>
+    <h2>قبلاً سختی ساختن، ما را وادار به جستجو می‌کرد</h2>
+<table class="cmp"><thead><tr><th></th><th>قبلاً</th><th>حالا</th></tr></thead><tbody><tr><td>ساختن یک ابزار کوچک</td><td>چند روز کار یک برنامه‌نویس</td><td>گاهی یک ساعت، با چند پیام</td></tr>
+<tr><td>جستجوی ابزار آماده</td><td>راه کوتاه‌تر</td><td>گاهی کندتر از ساختن به نظر می‌رسد</td></tr>
+<tr><td>پرسش «واقعاً لازم است؟»</td><td>خودبه‌خود پیش می‌آمد</td><td>باید خودمان بپرسیم</td></tr></tbody></table><div class="note"><b>نکته</b>ساختن به‌جای گشتن همیشه اشتباه نیست. اشتباه این است که اصلاً انتخاب نکرده باشیم.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-github" data-nav="در آمار">
+  <div class="wrap">
+    <div class="kick">در آمار · GitHub</div>
+    <h2>در یک سال، ثبت تغییر کد ۲٫۷ برابر شد</h2>
+<p class="lead">GitHub سایتی است که برنامه‌نویس‌ها کدشان را در آن می‌گذارند. هر بار ثبت تغییر در کد یک «کامیت» <span class="en">Commit</span> است.</p><div class="desk"><div><i>۱</i><div><b>از ۱۲٫۹ به ۳۴٫۳ میلیارد کامیت</b><small>دوازده ماه تا پایان سپتامبر ۲۰۲۶، در مقایسه با دوازده ماه پیش از آن.</small></div></div>
+<div><i>۲</i><div><b>حدود ۵۵٪ کامیت‌ها در مخزن‌های تازه</b><small>از ژوئن ۲۰۲۶ به بعد. «مخزن» همان پوشه‌ی یک پروژه در GitHub است.</small></div></div>
+<div><i>۳</i><div><b>بیش از ۴۰٪ درخواست‌های ادغام با ایجنت شروع شده</b><small>در سپتامبر ۲۰۲۶؛ در مارس همان سال ۱۷٪ بود. «درخواست ادغام» یعنی پیشنهاد یک تغییر برای اضافه شدن به کد اصلی.</small></div></div></div><p class="small muted" style="margin-top:12px">منبع: گزارش Octoverse از خود GitHub، اکتبر ۲۰۲۶.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-apps">
+  <div class="wrap">
+    <div class="kick">در آمار · App Store</div>
+    <h2>اپ‌ها دو برابر شدند؛ دانلودها فقط ۲٪ بیشتر</h2>
+<table class="cmp"><thead><tr><th>App Store اپل</th><th>اپ تازه</th><th>دانلود</th></tr></thead><tbody><tr><td>سال ۲۰۲۵</td><td>۳۰٪ بیشتر؛ حدود ۶۰۰ هزار</td><td>۳٪ بیشتر</td></tr>
+<tr><td>نیمه‌ی اول ۲۰۲۶</td><td><b>دو برابر؛ حدود ۵۶۰ هزار</b></td><td><b>۲٪ بیشتر</b></td></tr></tbody></table><div class="key" style="margin-top:18px">سازنده زیاد شده، ولی وقت و توجه کاربر نه.</div><p class="small muted" style="margin-top:12px">منبع: برآورد شرکت Sensor Tower، به نقل از نیویورک‌تایمز، ژوئیه‌ی ۲۰۲۶.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-read">
+  <div class="wrap">
+    <div class="kick">این عددها را چطور بخوانیم؟</div>
+    <h2>رشد فعالیت، رشد کیفیت نیست</h2>
+<ul class="goals"><li><span><b>کامیت بیشتر یعنی فعالیت بیشتر.</b> از آن نمی‌شود فهمید محصول بهتر شده یا کسی از آن استفاده می‌کند.</span></li>
+<li><span><b>علت قطعی نیست.</b> هم‌زمانی با ابزارهای هوش مصنوعی روشن است، ولی گزارش‌های فروشگاه اپ نشمرده‌اند چند اپ واقعاً با آن‌ها ساخته شده است.</span></li>
+<li><span><b>موج تازه هم بی‌سابقه نیست.</b> اوج اپ‌های تازه‌ی App Store سال ۲۰۱۶ بود: حدود ۸۹۰ هزار در یک سال.</span></li></ul>
+  </div>
+</section>
+
+<section class="slide alt" id="s-good" data-nav="روی خوب ماجرا">
+  <div class="wrap">
+    <div class="kick">روی خوب ماجرا</div>
+    <h2>حالا می‌شود چیزی را ساخت که قبلاً صرف نمی‌کرد</h2>
+<div class="mapr"><div><b>ابزار خیلی خاص</b><small>فرمی که فقط روال واحد شما را می‌شناسد و هیچ شرکتی برایش محصول نمی‌سازد.</small></div>
+<div><b>نمونه‌ی دورریختنی</b><small>سه طرح بسازید، با هم مقایسه کنید و دو تا را دور بیندازید.</small></div>
+<div><b>پل بین دو ابزار</b><small>خروجی یک برنامه را به شکلی دربیاورید که برنامه‌ی دیگر می‌خواند.</small></div>
+<div><b>توضیح دادن با نمونه</b><small>به‌جای ده صفحه شرح، یک صفحه‌ی کارکننده به تیم فنی نشان بدهید.</small></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-bottle" data-nav="چه چیزی گران ماند؟">
+  <div class="wrap">
+    <div class="kick">گلوگاه جابه‌جا شد</div>
+    <h2>ساختن ارزان شد؛ بقیه‌ی کار نه</h2>
+<table class="cmp"><thead><tr><th>ارزان شد</th><th>همچنان گران است</th></tr></thead><tbody><tr><td>نوشتن کد نسخه‌ی اول</td><td>فهمیدن مسئله‌ی درست</td></tr>
+<tr><td>ساختن ظاهر مرتب</td><td>بازبینی واقعی (درس ۳۱)</td></tr>
+<tr><td>اضافه کردن یک امکان دیگر</td><td>نه گفتن به امکان اضافه</td></tr>
+<tr><td>ساختن ابزار</td><td>نگهداری، آموزش و پشتیبانی آن</td></tr></tbody></table>
+  </div>
+</section>
+
+<section class="slide alt" id="s-after">
+  <div class="wrap">
+    <div class="kick">بعد از ساختن</div>
+    <h2>ابزار یک‌ساعته، سال بعد هم کار دارد</h2>
+<div class="desk"><div><i>۱</i><div><b>هفته‌ی اول</b><small>همکارتان فایلی می‌دهد که قالبش کمی فرق دارد و برنامه خطا می‌دهد.</small></div></div>
+<div><i>۲</i><div><b>ماه سوم</b><small>قانون یا فرم عوض می‌شود. کسی باید برنامه را هم عوض کند و دوباره بیازماید.</small></div></div>
+<div><i>۳</i><div><b>ماه هشتم</b><small>سازنده مرخصی است یا از تیم رفته؛ هیچ‌کس نمی‌داند برنامه چطور کار می‌کند.</small></div></div>
+<div><i>۴</i><div><b>سال بعد</b><small>دیگر لازم نیست، ولی کسی جرئت خاموش کردنش را ندارد.</small></div></div></div><p class="small muted" style="margin-top:12px">مثال ساختگی. به این کارها «نگهداری» <span class="en">Maintenance</span> می‌گویند.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-sim" data-nav="حساب کنید: یک سال">
+  <div class="wrap">
+    <div class="kick">خودتان حساب کنید</div>
+    <h2>ابزار یک‌ساعته در یک سال چند ساعت می‌برد؟</h2>
+<div class="demo" id="dCost" aria-label="حساب هزینه‌ی ساختن و ابزار آماده"></div><p class="small muted" style="margin-top:12px">ساده‌شده است و عددهای اولیه را ما فرض کرده‌ایم؛ عدد خودتان را بگذارید. قیمت خرید یا اشتراک ابزار آماده در آن نیست.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-dup" data-nav="ابزارهای موازی">
+  <div class="wrap">
+    <div class="kick">ابزارهای موازی</div>
+    <h2>پنج همکار، پنج نسخه از یک ابزار</h2>
+<p class="lead">وقتی هر کس در یک ساعت ابزار خودش را می‌سازد، کسی خبر ندارد نفر کناری همان را ساخته است. بعد دو گزارش با دو عدد متفاوت به جلسه می‌رسد.</p><div class="desk"><div><i>۱</i><div><b>۶۰٪ سازنده‌ها بیرون از نظارت واحد فناوری چیزی ساخته‌اند</b><small>در یک سال گذشته‌ی منتهی به نظرسنجی.</small></div></div>
+<div><i>۲</i><div><b>۳۵٪ تیم‌ها کار دست‌کم یک نرم‌افزار اشتراکی را با ساخته‌ی خودشان جایگزین کرده‌اند</b><small>یعنی به‌جای خریدن، ساخته‌اند.</small></div></div></div><p class="small muted" style="margin-top:12px">منبع: نظرسنجی شرکت Retool از ۸۱۷ نفر، اواخر ۲۰۲۵. خود Retool ابزار ساختن می‌فروشد و بخشی از پاسخ‌دهندگان مشتری‌اش هستند؛ پس نماینده‌ی همه‌ی شرکت‌ها نیست.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-sec" data-nav="امنیت">
+  <div class="wrap">
+    <div class="kick">امنیت</div>
+    <h2>«کار می‌کند» یعنی «امن است»؟ نه</h2>
+<div class="desk"><div><i>۱</i><div><b>در ۴۴٪ آزمون‌ها، کد مدل حفره‌ی امنیتی داشت</b><small>آزمون Veracode در ۲۰۲۶، روی کارهایی که برای سنجش امنیت طراحی شده‌اند. این شرکت ابزار امنیت کد می‌فروشد.</small></div></div>
+<div><i>۲</i><div><b>مدل گاهی نام بسته‌ای را می‌گوید که وجود ندارد</b><small>«بسته» <span class="en">Package</span> کد آماده‌ای است که برنامه از اینترنت می‌گیرد. در پژوهشی روی ۱۶ مدل، دست‌کم ۵٫۲٪ بسته‌های پیشنهادی مدل‌های تجاری و ۲۱٫۷٪ مدل‌های باز ساختگی بود.</small></div></div>
+<div><i>۳</i><div><b>مهاجم می‌تواند همان نام را ثبت کند</b><small>آن‌وقت برنامه‌ی شما کد او را نصب می‌کند.</small></div></div></div><p class="small muted" style="margin-top:12px">پژوهش بسته‌ها با مدل‌های چند سال پیش انجام شده؛ عدد مدل‌های امروز ممکن است فرق کند.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-trust" data-nav="اعتماد به اپ دیگران">
+  <div class="wrap">
+    <div class="kick">اعتماد به اپ دیگران</div>
+    <h2>ظاهر حرفه‌ای دیگر نشانه‌ی کار دقیق نیست</h2>
+<p class="lead">حالا هر کسی در یک عصر صفحه‌ای زیبا می‌سازد. پیش از نصب یا دادن فایل، این‌ها را نگاه کنید:</p><ul class="goals"><li><span><b>سازنده کیست؟</b> نام، سایت و راه تماس دارد؟</span></li>
+<li><span><b>زنده است؟</b> آخرین به‌روزرسانی کی بوده و به خطاهای گزارش‌شده جواب می‌دهند؟</span></li>
+<li><span><b>چه دسترسی‌ای می‌خواهد؟</b> ادغام PDF به مخاطبان گوشی نیازی ندارد.</span></li>
+<li><span><b>فایل شما کجا می‌رود؟</b> روی دستگاه خودتان می‌ماند یا به سرور فرستاده می‌شود؟</span></li></ul><p class="small muted" style="margin-top:12px">تعداد ستاره و نظر کافی نیست؛ هر دو را می‌شود ساخت.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-order" data-nav="جستجو، آماده یا ساختن؟">
+  <div class="wrap">
+    <div class="kick">تصمیم اصلی</div>
+    <h2>بگردیم، آماده بگیریم یا بسازیم؟</h2>
+<p class="lead">به همین ترتیب جلو بروید و در اولین جواب «بله» بایستید:</p><ol class="todo"><li><div><b>همین حالا ابزارش را داریم؟</b><br><span class="muted">اکسل، نرم‌افزار سازمان، یا ساخته‌ی یک همکار.</span></div></li>
+<li><div><b>ابزار آماده و قابل اعتمادی هست؟</b><br><span class="muted">ده تا پانزده دقیقه بگردید؛ نه بیشتر.</span></div></li>
+<li><div><b>می‌شود ابزار آماده را کمی تغییر داد؟</b><br><span class="muted">تنظیم، قالب یا افزونه، به‌جای ساختن از صفر.</span></div></li>
+<li><div><b>هیچ‌کدام؟ کوچک بسازید</b><br><span class="muted">فقط همان بخشی که پیدا نشد.</span></div></li></ol>
+  </div>
+</section>
+
+<section class="slide alt" id="s-when">
+  <div class="wrap">
+    <div class="kick">معیارها</div>
+    <h2>نشانه‌ها به کدام طرف می‌روند؟</h2>
+<table class="cmp"><thead><tr><th>بسازید، اگر…</th><th>آماده بگیرید، اگر…</th></tr></thead><tbody><tr><td>روال کار مخصوص شماست</td><td>هزاران شرکت همین نیاز را دارند</td></tr>
+<tr><td>یک‌بارمصرف است یا فقط خودتان استفاده می‌کنید</td><td>همکاران هر روز به آن تکیه می‌کنند</td></tr>
+<tr><td>خطایش را زود می‌بینید</td><td>خطایش پول، حقوق یا داده‌ی مشتری را درگیر می‌کند</td></tr>
+<tr><td>کسی هست که نگهش دارد</td><td>بعد از شما صاحبی ندارد</td></tr></tbody></table><p style="margin-top:14px">اگر نشانه‌ها نصف‌نصف بود، آماده را امتحان کنید. کنار گذاشتن ابزار آماده معمولاً آسان‌تر از کنار گذاشتن ساخته‌ی خودمان است.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-ask">
+  <div class="wrap">
+    <div class="kick">به مدل چه بگوییم؟</div>
+    <h2>مسئله را بگویید، نه راه‌حل را</h2>
+<div class="ask bad">یک برنامه برای ادغام PDF بساز.</div><div class="ask good">هر هفته باید حدود ۲۰ فایل PDF را به ترتیب تاریخ یکی کنم. فایل‌ها محرمانه‌اند و نباید از کامپیوترم بیرون بروند. هنوز چیزی نساز. اول در وب بگرد و سه راه آماده با پیوند پیدا کن. برای هر کدام بگو چه چیزی از نیاز من را پوشش نمی‌دهد. بعد بگو ساختن می‌ارزد یا نه.</div><p class="small muted" style="margin-top:12px">همین متن در Claude، ChatGPT و Antigravity به کار می‌آید. پیوندها را باز کنید؛ اگر جواب پیوند نداشت، شاید مدل از حافظه گفته باشد. بخواهید واقعاً در وب جستجو کند.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-game" data-nav="بازی: کدام راه؟">
+  <div class="wrap">
+    <div class="kick">اول حدس بزنید</div>
+    <h2>بگردیم، آماده بگیریم یا بسازیم؟</h2>
+<div class="demo" id="g1" aria-label="بازی انتخاب بین ابزار موجود، آماده و ساختن"></div>
+  </div>
+</section>
+
+<section class="slide" id="s-share" data-nav="پیش از دادن به دیگران">
+  <div class="wrap">
+    <div class="kick">ساختید؛ حالا؟</div>
+    <h2>پیش از دادن به همکاران، پنج خط بنویسید</h2>
+<div class="raw">نام و کار: ادغام فایل‌های PDF هفتگی، به ترتیب تاریخ.
+صاحب: [نام]؛ جانشین: [نام].
+داده: فایل‌ها فقط روی همین کامپیوتر می‌مانند.
+کار نمی‌کند برای: فایل رمزدار.
+بازنگری: سه ماه دیگر؛ اگر کسی استفاده نکرد، حذف می‌شود.</div><p style="margin-top:14px">اگر برای «صاحب» نامی ندارید، ابزار هنوز شخصی است. اگر داده‌ی مشتری یا پرداخت دارد، پیش از پخش کردن یک فرد فنی باید ببیندش (درس ۳۲).</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-check">
+  <div class="wrap">
+    <div class="kick">نمونه‌ی درخواست</div>
+    <h2>از مدل بخواهید ضعف‌ها را بگوید</h2>
+<div class="ask good">این ابزار را قرار است پنج همکار هم استفاده کنند. چیزی را تغییر نده؛ فقط بررسی کن و گزارش بده: رمز یا کلیدی داخل کد هست؟ داده‌ای به بیرون فرستاده می‌شود؟ هر بسته‌ای که نصب می‌کند واقعاً وجود دارد، سازنده‌اش کیست و آخرین به‌روزرسانی‌اش کی بوده؟ با فایل خراب یا خالی چه می‌کند؟ برای هر مورد، جای دقیقش را نشان بده.</div><div class="note"><b>این بررسی کافی است؟</b>برای ابزار شخصی کم‌خطر، شروع خوبی است. برای ابزار پرخطر نه؛ مدل ممکن است حفره‌ای را نبیند و بازبینی انسان لازم است.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-team" data-nav="قاعده‌های تیم">
+  <div class="wrap">
+    <div class="kick">قاعده‌های تیم</div>
+    <h2>سه قاعده که جلوی شلوغی را می‌گیرد</h2>
+<ol class="todo"><li><div><b>یک فهرست مشترک از ابزارها</b><br><span class="muted">نام، کار، صاحب و پیوند. پیش از ساختن، اول همین را ببینید.</span></div></li>
+<li><div><b>هر ابزار یک صاحب دارد</b><br><span class="muted">بی‌صاحب شد؟ یا صاحب تازه، یا حذف.</span></div></li>
+<li><div><b>هر سه ماه یک پاک‌سازی</b><br><span class="muted">ابزارهای بی‌استفاده و تکراری حذف می‌شوند.</span></div></li></ol>
+  </div>
+</section>
+
+<section class="slide alt" id="s-tomorrow" data-nav="از فردا">
+  <div class="wrap">
+    <div class="kick">از فردا</div>
+    <h2>سه عادت</h2>
+<ol class="todo"><li><div><b>پیش از «بساز»، بنویسید «اول بگرد»</b><br><span class="muted">با همان درخواست آماده‌ی این درس.</span></div></li>
+<li><div><b>پیش از ساختن، صاحبش را مشخص کنید</b><br><span class="muted">حتی اگر خودتانید.</span></div></li>
+<li><div><b>یک ابزار بی‌استفاده را حذف کنید</b><br><span class="muted">ساختن ارزان است؛ پس دور انداختن هم باید آسان باشد.</span></div></li></ol>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz" data-nav="آزمونک">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۱ از ۳</div>
+<div class="quiz"><div class="q" data-a="1"><b>تعداد اپ‌های تازه دو برابر شده و دانلودها ۲٪ بیشتر. کدام برداشت درست‌تر است؟</b><div class="opts"><button class="o" type="button">کیفیت اپ‌ها دو برابر شده است</button><button class="o" type="button">ساختن آسان‌تر شده، ولی توجه کاربر به همان نسبت بیشتر نشده</button><button class="o" type="button">همه‌ی اپ‌های تازه بی‌ارزش‌اند</button></div><div class="fb">عدد اپ‌ها درباره‌ی کیفیت چیزی نمی‌گوید؛ نه خوب، نه بد.</div></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz2">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۲ از ۳</div>
+<div class="quiz"><div class="q" data-a="2"><b>برای صدور فاکتور رسمی مشتری‌ها ابزار لازم دارید. اولین قدم؟</b><div class="opts"><button class="o" type="button">از مدل می‌خواهم یکی بسازد</button><button class="o" type="button">از هر همکار می‌خواهم نسخه‌ی خودش را بسازد</button><button class="o" type="button">می‌بینم خودمان ابزارش را داریم یا نه، بعد دنبال نرم‌افزار آماده‌ی معتبر می‌گردم</button></div><div class="fb">نیاز رایج است، خطایش پول و قانون را درگیر می‌کند و هر روز به آن تکیه می‌کنند.</div></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz3">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۳ از ۳</div>
+<div class="quiz"><div class="q" data-a="0"><b>ابزاری که دیروز ساختید درست کار می‌کند و همکاران هم می‌خواهندش. چه چیزی هنوز معلوم نیست؟</b><div class="opts"><button class="o" type="button">اینکه امن است، چه کسی نگهش می‌دارد و با ورودی خراب چه می‌کند</button><button class="o" type="button">هیچ‌چیز؛ وقتی کار می‌کند تمام است</button><button class="o" type="button">فقط رنگ دکمه‌ها</button></div><div class="fb">کار کردن با نمونه‌ی خودتان، فقط همان نمونه را ثابت می‌کند.</div></div></div><p class="muted" style="margin-top:14px"><span class="score" id="score"></span></p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-words" data-nav="واژه‌نامه">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۱ از ۲</div>
+    <h2>واژه‌های تصمیم</h2>
+<div class="gl"><div><b>ساختن یا خریدن <i>Build Vs Buy</i></b><p>انتخاب بین ساختن ابزار و گرفتن نمونه‌ی آماده.</p><details name="s-words"><summary>بیشتر</summary><p>راه سوم هم هست: ابزار آماده را بگیرید و فقط بخش کوچک کم‌داشته را بسازید.</p></details></div><div><b>نگهداری <i>Maintenance</i></b><p>همه‌ی کاری که بعد از ساختن، برای سالم ماندن ابزار لازم است.</p><details name="s-words"><summary>بیشتر</summary><p>رفع خطا، به‌روزرسانی، پشتیبانی کاربر و در آخر کنار گذاشتن ابزار. مدل در انجامش کمک می‌کند، ولی کسی باید حواسش باشد.</p></details></div><div><b>کدنویسی حسی <i>Vibe Coding</i></b><p>ساختن برنامه با گفتگو، بدون خواندن کدی که مدل می‌نویسد.</p><details name="s-words"><summary>بیشتر</summary><p>برای نمونه‌ی شخصی مناسب است. با «کدنویسی به کمک هوش مصنوعی» یکی نیست؛ در آن، انسان کد را می‌خواند و مسئولش است.</p></details></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-words2">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۲ از ۲</div>
+    <h2>واژه‌های GitHub و امنیت</h2>
+<div class="gl"><div><b>کامیت <i>Commit</i></b><p>یک بار ثبت تغییر در کد، با توضیح کوتاه.</p><details name="s-words2"><summary>بیشتر</summary><p>تعداد کامیت اندازه‌ی کار یا کیفیت را نشان نمی‌دهد؛ یک کامیت ممکن است یک حرف باشد یا هزار خط.</p></details></div><div><b>درخواست ادغام <i>Pull Request</i></b><p>پیشنهاد اضافه شدن یک تغییر به کد اصلی، تا دیگران پیش از پذیرفتن آن را ببینند.</p><details name="s-words2"><summary>بیشتر</summary><p>همین‌جا جای بازبینی است؛ و همین‌جا «Looks Good To Me» سرسری خطر دارد (درس ۳۱).</p></details></div><div><b>سوءاستفاده از نام ساختگی <i>Slopsquatting</i></b><p>ثبت بسته‌ی مخرب با نامی که مدل‌ها از خودشان می‌سازند.</p><details name="s-words2"><summary>بیشتر</summary><p>پیش از نصب، نام بسته را در سایت رسمی همان زبان پیدا کنید و سازنده و سابقه‌اش را ببینید. وجود داشتن نام، به‌تنهایی کافی نیست.</p></details></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-more" data-nav="مطالعه‌ی بیشتر">
+  <div class="wrap">
+    <div class="kick">برای مطالعه‌ی بیشتر</div>
+    <h2>اگر خواستید عمیق‌تر شوید</h2>
+<ul class="more"><li><a href="https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/" target="_blank" rel="noopener"><b dir="auto">Octoverse 2026</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>آمار سالانه‌ی GitHub.</small></a></li>
+<li><a href="https://www.thestar.com.my/tech/tech-news/2026/07/21/vibecoded-apps-are-flooding-the-app-store-is-that-good-for-apple" target="_blank" rel="noopener"><b dir="auto">‘Vibecoded’ apps are flooding the App Store</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>آمار اپ‌های تازه و دانلودها.</small></a></li>
+<li><a href="https://retool.com/blog/ai-build-vs-buy-report-2026" target="_blank" rel="noopener"><b dir="auto">The build vs. buy shift</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>نظرسنجی Retool. نوشته‌ی فروشنده است.</small></a></li>
+<li><a href="https://www.veracode.com/wp-content/uploads/2026-GenAI-Report-Infographic.pdf" target="_blank" rel="noopener"><b dir="auto">2026 GenAI Code Security Report</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>خلاصه‌ی دوصفحه‌ای Veracode. نوشته‌ی فروشنده است.</small></a></li>
+<li><a href="https://arxiv.org/abs/2406.10279" target="_blank" rel="noopener"><b dir="auto">We Have a Package for You!</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>پژوهش بسته‌های ساختگی.</small></a></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-next" data-nav="پایان درس">
+  <div class="wrap">
+    <div class="kick">پایان درس ۳۳</div>
+    <h2>خلاصه در یک جمله</h2>
+<div class="key">ساختن ارزان شده، مالکیت نه. اول بگردید، اگر لازم بود کوچک بسازید، برایش صاحب بگذارید و چیزی را که به کار نمی‌آید دور بیندازید.</div>
+    <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn y" id="doneBtn" type="button">این درس را خواندم</button>
+      <a class="btn" href="../index.html#toc">بازگشت به فهرست</a>
+    </div>
+    <div class="pn" id="pn"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">درس ۳۳ از خودآموز کاربردی هوش مصنوعی. نام محصول‌ها و عددها مربوط به دی ۱۴۰۵ است و ممکن است تغییر کند.</div></footer>
+
+<div class="pbar" role="toolbar" aria-label="کنترل ارائه">
+  <button class="btn" id="pprev" type="button">قبلی</button>
+  <span class="cnt" id="pcnt"></span>
+  <div class="track"><i id="ptrack"></i></div>
+  <button class="btn" id="pfs" type="button">تمام‌صفحه</button>
+  <button class="btn" id="pexit" type="button">خروج</button>
+  <button class="btn main" id="pnext" type="button">بعدی</button>
+</div>
+
+<script src="../assets/site.js?v=20261228a"></script>
+<script>
+{
+  const fa = window.COURSE.fa;
+  const $ = id => document.getElementById(id);
+  // ---- guess-first card game: one case at a time, answer first, then the reason
+  const game = (id, items, opts, cls) => {
+    const el = $(id), ans = {}; let c = 0;
+    el.innerHTML = `<div class="dh"><b data-no></b><span class="small muted" data-sc></span></div><div class="ptask" data-t></div><div class="${cls}" data-o></div><div class="why" data-w aria-live="polite" hidden></div><div class="pnav"><button class="btn" type="button" data-pv>قبلی</button><button class="btn y" type="button" data-nx>مورد بعدی</button></div>`;
+    const q = s => el.querySelector(s);
+    const paint = () => {
+      const it = items[c], g = ans[c], n = Object.keys(ans).length, ok = Object.entries(ans).filter(([i, v]) => v === items[i].a).length;
+      q("[data-no]").textContent = `مورد ${fa(c + 1)} از ${fa(items.length)}`;
+      q("[data-sc]").textContent = n ? `درست: ${fa(ok)} از ${fa(n)}` : "اول خودتان انتخاب کنید.";
+      q("[data-t]").textContent = it.t;
+      q("[data-o]").innerHTML = opts.map(([k, t]) => `<button type="button" data-y="${k}" class="${g ? (k === it.a ? "best" : k === g ? "miss" : "") : ""}"${g ? " disabled" : ""}>${t}</button>`).join("");
+      const w = q("[data-w]"); w.hidden = !g; w.innerHTML = g ? `<b>${g === it.a ? "درست است." : "نه."}</b>${it.w}` : "";
+      q("[data-pv]").disabled = c === 0;
+      q("[data-nx]").textContent = c === items.length - 1 ? "از اول" : "مورد بعدی";
+    };
+    el.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.y && !ans[c]) ans[c] = b.dataset.y;
+      else if ("pv" in b.dataset) c = Math.max(0, c - 1);
+      else if ("nx" in b.dataset) c = (c + 1) % items.length;
+      paint();
+    });
+    paint();
+  };
+
+
+  // ---- one year of owning a tool, against setting up a ready-made one
+  {
+    const el = $("dCost");
+    const F = [["b", "ساختن نسخه‌ی اول", 1, 20, 1, "ساعت"], ["m", "نگهداری در هر ماه", 0, 8, 1, "ساعت"], ["n", "همکارانی که هر کدام نسخه‌ی خودشان را دارند", 1, 6, 1, "نفر"], ["r", "پیدا کردن و راه انداختن ابزار آماده", 1, 30, 5, "ساعت"]];
+    el.innerHTML = `<div class="cst">${F.map(([k, t, a, z, v]) => `<label><span>${t}</span><input type="range" data-k="${k}" min="${a}" max="${z}" value="${v}"><output data-o="${k}"></output></label>`).join("")}</div><div class="cbar y"><b><span>ساختن و یک سال نگهداری</span><span data-v="s"></span></b><i data-b="s"></i></div><div class="cbar"><b><span>یک ابزار آماده برای همه</span><span data-v="r"></span></b><i data-b="r"></i></div><div class="why" data-w aria-live="polite"></div>`;
+    const q = s => el.querySelector(s), val = k => +q(`[data-k=${k}]`).value;
+    const paint = () => {
+      F.forEach(([k, , , , , u]) => { q(`[data-o=${k}]`).textContent = `${fa(val(k))} ${u}`; });
+      const first = val("b") * val("n"), s = (val("b") + 12 * val("m")) * val("n"), r = val("r"), mx = Math.max(s, r);
+      q("[data-v=s]").textContent = `${fa(s)} ساعت`; q("[data-v=r]").textContent = `${fa(r)} ساعت`;
+      q("[data-b=s]").style.width = s / mx * 100 + "%"; q("[data-b=r]").style.width = r / mx * 100 + "%";
+      const tip = s > r ? "ابزار آماده وقت کمتری می‌برد؛ ساختن فقط وقتی می‌ارزد که آماده‌اش نیاز شما را پوشش ندهد." : s < r ? "ساختن وقت کمتری می‌برد؛ به شرطی که نگهداری را کم حساب نکرده باشید." : "هر دو برابرند؛ به خطر و صاحب ابزار نگاه کنید.";
+      q("[data-w]").innerHTML = `<b>از ${fa(s)} ساعت، ${fa(first)} ساعت صرف ساختن نسخه‌ی اول شد.</b>${tip}`;
+    };
+    el.addEventListener("input", paint); paint();
+  }
+
+  game("g1", [
+    { t: "تبدیل چند عکس به یک فایل PDF، یک بار در ماه.", a: "h", w: "ویندوز، مک و گوشی معمولاً خودشان این کار را می‌کنند (چاپ یا ذخیره به شکل PDF). اول ابزار موجود را ببینید." },
+    { t: "نرم‌افزار حقوق و دستمزد برای ۸۰ کارمند.", a: "r", w: "نیاز رایج است، قانونش هر سال عوض می‌شود و خطایش گران است. نرم‌افزار آماده‌ی معتبر بگیرید." },
+    { t: "فایل خروجی دستگاه حضور و غیاب شما ستون‌های عجیبی دارد و هر ماه دستی مرتبش می‌کنید.", a: "b", w: "کار مخصوص شماست، کوچک است و نتیجه را زود می‌سنجید. جمع ساعت‌ها را با فایل اصلی تطبیق دهید." },
+    { t: "نظرسنجی کوتاه از ۳۰ همکار درباره‌ی زمان جلسه.", a: "r", w: "ابزارهای فرم و نظرسنجی آماده و رایگان‌اند. اگر سازمانتان یکی دارد، همان بهتر است." },
+    { t: "مدیر می‌خواهد پیش از سفارش به تیم فنی، ببیند داشبورد فروش چه شکلی باشد.", a: "b", w: "نمونه‌ی دورریختنی است. با داده‌ی ساختگی دو سه طرح بسازید و بعد از تصمیم، دورشان بیندازید." },
+    { t: "همکار کناری ماه پیش ابزاری برای نام‌گذاری فایل‌ها ساخته و شما هم همان را لازم دارید.", a: "h", w: "همان را بگیرید و اگر چیزی کم دارد به صاحبش بگویید. نسخه‌ی دوم یعنی دو بار نگهداری." },
+    { t: "برنامه‌ی نگهداری رمزهای تیم.", a: "r", w: "حفره‌اش همه‌ی حساب‌ها را لو می‌دهد. مدیر رمز معتبر بگیرید؛ خودتان نسازید (درس ۲۹)." }
+  ], [["h", "داریم؛ همان را به کار ببریم"], ["r", "آماده بگیریم"], ["b", "بسازیم"]], "gopts g3");
+}
+</script>
+</body>
+</html>

@@ -6,8 +6,8 @@
 <title>درس ۳۱: مسئولیت و بازبینی: چالش «Looks Good To Me»</title>
 <meta name="claude:search" content="Lesson 31 of a Persian AI fundamentals course: human review and responsibility. The looks-good-to-me problem: people step in less and less, approve at a glance, and small gaps grow into drift from the goal. An interactive drift simulator, evidence on approval fatigue, a written goal as an anchor, real checkpoints, drift reports, review depth by risk, and team rules. Quiz and glossary.">
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261226d">
-<script src="../assets/look.js?v=20261226d"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261228a">
+<script src="../assets/look.js?v=20261228a"></script>
 <style>
 .ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
 .yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
@@ -56,7 +56,7 @@
 <section class="slide" id="s-intro" data-nav="شروع">
   <div class="wrap">
     <div>
-      <div class="crumb"><a href="../index.html#ch8">فصل ۸: داده، امنیت و مسئولیت</a><span>·</span><span>درس ۳۱ از ۳۳</span></div>
+      <div class="crumb"><a href="../index.html#ch8">فصل ۸: داده، امنیت و مسئولیت</a><span>·</span><span>درس ۳۱ از ۳۴</span></div>
       <h1 style="margin-top:12px">«خوب به نظر می‌رسد»؛ واقعاً نگاه کردید؟</h1>
       <p class="lead">مدل کار را نشان می‌دهد و نظر می‌خواهد. بار اول با دقت می‌خوانیم؛ بار دهم نگاهی می‌اندازیم و می‌نویسیم «خوبه، ادامه بده». در انگلیسی به این تأیید سرسری <span class="en np">Looks Good To Me</span> می‌گویند.</p>
       <div class="meta"><span class="pill">حدود ۱۵ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز: درس ۱ و ۱۰</span></div>
@@ -68,9 +68,10 @@
 <section class="slide alt" id="s-goals">
   <div class="wrap">
     <div class="kick">در این درس</div>
-    <h2>پنج چیزی که یاد می‌گیرید</h2>
+    <h2>شش چیزی که یاد می‌گیرید</h2>
 <ul class="goals"><li><span>چرا به‌تدریج کمتر دخالت می‌کنیم، حتی وقتی مدل نظر می‌خواهد</span></li>
 <li><span>فاصله‌های کوچک چطور جمع می‌شوند و کار را از هدف دور می‌کنند</span></li>
+<li><span>چرا سرعت مدل باعث می‌شود از طراحی بگذریم، و چطور پیش از ساختن فکر کنیم</span></li>
 <li><span>از چه نشانه‌هایی بفهمیم تأییدمان سرسری شده است</span></li>
 <li><span>چطور با یک هدف نوشته‌شده و چند ایستگاه بازبینی، مسیر را نگه داریم</span></li>
 <li><span>مسئولیت خروجی با کیست، و تیم به چه قاعده‌هایی نیاز دارد</span></li></ul>
@@ -140,6 +141,43 @@
     <div class="kick">روی دیگر آمار</div>
     <h2>کاربر باتجربه کمتر تأیید می‌کند، ولی بهتر دخالت می‌کند</h2>
 <p class="lead">در همان آمار، کاربران باتجربه کار را بیشتر قطع می‌کنند: در حدود <b>۹٪</b> نوبت‌ها، در برابر <b>۵٪</b> برای تازه‌کارها.</p><div class="note"><b>برداشت ما</b>الگوی سالم، تأیید تک‌تک قدم‌ها نیست. کار را رها می‌کنند تا جلو برود، ولی حواسشان هست و هر جا کج شد دخالت می‌کنند. کم پرسیدن خوب است؛ رها کردن نه.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-design" data-nav="طراحی جا می‌ماند">
+  <div class="wrap">
+    <div class="kick">پیش از اولین تأیید</div>
+    <h2>نسخه‌ی اول، بی‌سروصدا «طرح» ما می‌شود</h2>
+<div class="chat"><div class="bub u">یک فرم ثبت مرخصی بساز.</div><div class="bub a">ساختم: ورود با نام و رمز، نُه خانه برای پر کردن، و تأیید مدیر با ایمیل.</div><div class="bub u">خوبه. فقط رنگ دکمه را آبی کن.</div></div><p style="margin-top:14px">سه تصمیم مهم گرفته شد: ورود با رمز، نُه خانه، تأیید با ایمیل. هیچ‌کدام را ما نگرفتیم. چون چیزی آماده جلوی چشممان بود، به‌جای «چه باید باشد؟» فقط پرسیدیم «چه چیزش را عوض کنم؟».</p>
+  </div>
+</section>
+
+<section class="slide" id="s-design2">
+  <div class="wrap">
+    <div class="kick">چرا این‌طور می‌شود؟</div>
+    <h2>وقتی ساختن یک دقیقه است، فکر کردن کند به نظر می‌رسد</h2>
+<div class="mapr"><div><b>مرحله‌ی فکر حذف می‌شود</b><small>قبلاً ساختن گران بود و اول روی کاغذ طرح می‌زدیم.</small></div>
+<div><b>به اولین نمونه می‌چسبیم</b><span class="en">Design Fixation</span><small>«تثبیت در طراحی»: راه‌های دیگر به ذهنمان نمی‌رسد.</small></div>
+<div><b>طرح‌ها شبیه هم می‌شوند</b><small>وقتی چیزی مشخص نکنیم، مدل سراغ رایج‌ترین شکل می‌رود.</small></div></div><div class="note"><b>در یک آزمایش با ۶۰ نفر</b>کسانی که هنگام ایده‌پردازی از ابزار تصویرساز کمک گرفتند، بیشتر به نمونه‌ی اولیه چسبیدند. پژوهشگران ایده‌های کمتر و کم‌تنوع‌تر هم گزارش کردند. آزمایش کوچک و درباره‌ی طراحی تصویری بود.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-design3">
+  <div class="wrap">
+    <div class="kick">راه‌حل: طرح پیش از ساخت</div>
+    <h2>پنج دقیقه با کاغذ، پیش از اولین پیام</h2>
+<ol class="todo"><li><div><b>چه کسی، کجا و با چه عجله‌ای استفاده می‌کند؟</b><br><span class="muted">کارمند، با موبایل، بین دو جلسه.</span></div></li>
+<li><div><b>مهم‌ترین کار فقط یکی است؛ کدام؟</b><br><span class="muted">ثبت تاریخ مرخصی.</span></div></li>
+<li><div><b>طرح خام خودتان را بکشید</b><br><span class="muted">زشت و ناقص هم خوب است؛ مهم این است که پیش از دیدن نسخه‌ی مدل باشد.</span></div></li>
+<li><div><b>تصمیم‌های گران را جدا کنید</b><br><span class="muted">چیزی که بعداً سخت عوض می‌شود: نوع ورود، محل داده، ترتیب مرحله‌ها.</span></div></li></ol>
+  </div>
+</section>
+
+<section class="slide" id="s-design4">
+  <div class="wrap">
+    <div class="kick">نمونه‌ی درخواست</div>
+    <h2>سه طرح بخواهید، نه یک محصول</h2>
+<div class="ask bad">یک فرم ثبت مرخصی بساز.</div><div class="ask good">می‌خواهم کارمند با موبایل در کمتر از یک دقیقه مرخصی ثبت کند. هنوز چیزی نساز. سه طرح واقعاً متفاوت پیشنهاد بده که در روش کار فرق کنند، نه در رنگ. برای هر کدام بگو چه چیزی را فدا می‌کند و کدام تصمیمش بعداً سخت عوض می‌شود. آخر هم بپرس چه چیزی را نگفته‌ام.</div><p style="margin-top:14px">حالا سرعت مدل به کمک طراحی می‌آید: ساختن سه نمونه‌ی ساده ارزان است. مقایسه کنید، یکی را آگاهانه انتخاب کنید و بقیه را دور بیندازید.</p><p class="small muted" style="margin-top:12px">برای کار کوچک و برگشت‌پذیر، این مرحله لازم نیست؛ همان نسخه‌ی اول را اصلاح کنید.</p>
   </div>
 </section>
 
@@ -288,7 +326,7 @@
   <div class="wrap">
     <div class="kick">واژه‌نامه · ۱ از ۱</div>
     <h2>واژه‌های این درس</h2>
-<div class="gl"><div><b>تأیید سرسری <i>Looks Good To Me · LGTM</i></b><p>تأیید کردن خروجی با یک نگاه، بدون بررسی واقعی.</p><details name="s-words"><summary>بیشتر</summary><p>این عبارت در بازبینی کد، پیام عادیِ تأیید است و خودش بد نیست. مشکل وقتی است که جای بررسی را می‌گیرد.</p></details></div><div><b>انحراف تدریجی <i>Drift</i></b><p>دور شدن کم‌کم کار از هدف، با قدم‌هایی که هر کدام کوچک‌اند.</p><details name="s-words"><summary>بیشتر</summary><p>با خطای ناگهانی فرق دارد: هیچ لحظه‌ای نیست که همه‌چیز خراب شود؛ برای همین فقط با برگشتن به هدف اولیه دیده می‌شود.</p></details></div><div><b>خستگی از تأیید <i>Approval Fatigue</i></b><p>بی‌توجه شدن به درخواست‌های تأیید، چون زیاد تکرار می‌شوند.</p><details name="s-words"><summary>بیشتر</summary><p>راهش بیشتر پرسیدن نیست. کارهای کم‌خطر را بی‌پرسش مجاز کنید تا پرسش‌های مهم دیده شوند (درس ۱۰).</p></details></div><div><b>سوگیری به ماشین <i>Automation Bias</i></b><p>بیشتر از حد به پیشنهاد ماشین اعتماد کردن.</p><details name="s-words"><summary>بیشتر</summary><p>دو شکل دارد: پیشنهاد غلط را اجرا می‌کنیم، یا چون ماشین هشدار نداده، خطا را نمی‌بینیم.</p></details></div><div><b>ایستگاه بازبینی <i>Review Gate</i></b><p>جایی از پیش تعیین‌شده که کار تا بازبینی واقعی جلو نمی‌رود.</p><details name="s-words"><summary>بیشتر</summary><p>با پنجره‌ی اجازه فرق دارد: پنجره می‌پرسد «این عمل را انجام بدهم؟»، ایستگاه می‌پرسد «هنوز در مسیر هدفیم؟».</p></details></div></div>
+<div class="gl"><div><b>تأیید سرسری <i>Looks Good To Me · LGTM</i></b><p>تأیید کردن خروجی با یک نگاه، بدون بررسی واقعی.</p><details name="s-words"><summary>بیشتر</summary><p>این عبارت در بازبینی کد، پیام عادیِ تأیید است و خودش بد نیست. مشکل وقتی است که جای بررسی را می‌گیرد.</p></details></div><div><b>انحراف تدریجی <i>Drift</i></b><p>دور شدن کم‌کم کار از هدف، با قدم‌هایی که هر کدام کوچک‌اند.</p><details name="s-words"><summary>بیشتر</summary><p>با خطای ناگهانی فرق دارد: هیچ لحظه‌ای نیست که همه‌چیز خراب شود؛ برای همین فقط با برگشتن به هدف اولیه دیده می‌شود.</p></details></div><div><b>تثبیت در طراحی <i>Design Fixation</i></b><p>چسبیدن به اولین نمونه و ندیدن راه‌های دیگر.</p><details name="s-words"><summary>بیشتر</summary><p>فقط کار هوش مصنوعی نیست؛ هر نمونه‌ی آماده‌ای همین اثر را دارد. راهش این است که پیش از دیدن نمونه، طرح خام خودتان را بکشید.</p></details></div><div><b>خستگی از تأیید <i>Approval Fatigue</i></b><p>بی‌توجه شدن به درخواست‌های تأیید، چون زیاد تکرار می‌شوند.</p><details name="s-words"><summary>بیشتر</summary><p>راهش بیشتر پرسیدن نیست. کارهای کم‌خطر را بی‌پرسش مجاز کنید تا پرسش‌های مهم دیده شوند (درس ۱۰).</p></details></div><div><b>سوگیری به ماشین <i>Automation Bias</i></b><p>بیشتر از حد به پیشنهاد ماشین اعتماد کردن.</p><details name="s-words"><summary>بیشتر</summary><p>دو شکل دارد: پیشنهاد غلط را اجرا می‌کنیم، یا چون ماشین هشدار نداده، خطا را نمی‌بینیم.</p></details></div><div><b>ایستگاه بازبینی <i>Review Gate</i></b><p>جایی از پیش تعیین‌شده که کار تا بازبینی واقعی جلو نمی‌رود.</p><details name="s-words"><summary>بیشتر</summary><p>با پنجره‌ی اجازه فرق دارد: پنجره می‌پرسد «این عمل را انجام بدهم؟»، ایستگاه می‌پرسد «هنوز در مسیر هدفیم؟».</p></details></div></div>
   </div>
 </section>
 
@@ -298,7 +336,8 @@
     <h2>اگر خواستید عمیق‌تر شوید</h2>
 <ul class="more"><li><a href="https://www.anthropic.com/engineering/claude-code-auto-mode" target="_blank" rel="noopener"><b dir="auto">Claude Code auto mode</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>عدد ۹۳٪ و توضیح خستگی از تأیید.</small></a></li>
 <li><a href="https://www.anthropic.com/research/measuring-agent-autonomy" target="_blank" rel="noopener"><b dir="auto">Measuring AI agent autonomy in practice</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>رفتار کاربران تازه‌کار و باتجربه: تأیید خودکار و قطع کردن کار.</small></a></li>
-<li><a href="https://pubmed.ncbi.nlm.nih.gov/21077562/" target="_blank" rel="noopener"><b dir="auto">Complacency and Bias in Human Use of Automation</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مرور پژوهش‌ها، Parasuraman و Manzey، ۲۰۱۰.</small></a></li></ul>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/21077562/" target="_blank" rel="noopener"><b dir="auto">Complacency and Bias in Human Use of Automation</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مرور پژوهش‌ها، Parasuraman و Manzey، ۲۰۱۰.</small></a></li>
+<li><a href="https://arxiv.org/abs/2403.11164" target="_blank" rel="noopener"><b dir="auto">The Effects of Generative AI on Design Fixation and Divergent Thinking</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>آزمایش ۶۰نفره درباره‌ی چسبیدن به نمونه‌ی اول، ۲۰۲۴.</small></a></li></ul>
   </div>
 </section>
 
@@ -306,7 +345,7 @@
   <div class="wrap">
     <div class="kick">پایان درس ۳۱</div>
     <h2>خلاصه در یک جمله</h2>
-<div class="key">مدل نظر می‌خواهد، ولی فقط شما هدف را به یاد دارید. هدف را بنویسید، در چند ایستگاه واقعاً با آن مقایسه کنید، و هرگز چیزی را که نخوانده‌اید تأیید نکنید.</div>
+<div class="key">مدل نظر می‌خواهد، ولی فقط شما هدف را به یاد دارید. پیش از ساختن طرح بزنید، هدف را بنویسید، در چند ایستگاه واقعاً با آن مقایسه کنید، و هرگز چیزی را که نخوانده‌اید تأیید نکنید.</div>
     <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn y" id="doneBtn" type="button">این درس را خواندم</button>
       <a class="btn" href="../index.html#toc">بازگشت به فهرست</a>
@@ -327,7 +366,7 @@
   <button class="btn main" id="pnext" type="button">بعدی</button>
 </div>
 
-<script src="../assets/site.js?v=20261226d"></script>
+<script src="../assets/site.js?v=20261228a"></script>
 <script>
 {
   const fa = window.COURSE.fa;

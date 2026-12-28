@@ -46,16 +46,24 @@ window.COURSE = (function () {
       { id: "28", t: "پاک کردن و ردپا", d: "پاک کردن گفتگو چه چیزی را از کجا پاک می‌کند و چه چیزی را نه؛ و چرا رمز لو رفته را باید عوض کرد.", a: "همه" },
       { id: "29", t: "رمزها و اطلاعات محرمانه", d: "مدل از رمز استفاده کند، بی‌آنکه آن را ببیند.", a: "همه" },
       { id: "30", t: "هزینه و انتخاب هوشمند", d: "هزینه‌ی API، عوامل هزینه و هزینه به‌ازای کار انجام‌شده.", a: "همه" },
-      { id: "31", t: "مسئولیت و بازبینی: چالش «Looks Good To Me»", d: "چرا کم‌کم نخوانده تأیید می‌کنیم، انحراف‌های کوچک چطور بزرگ می‌شوند، و قاعده‌های تیم.", a: "همه", file: "lessons/31-responsibility.html", min: 15 }
+      { id: "31", t: "مسئولیت و بازبینی: چالش «Looks Good To Me»", d: "چرا کم‌کم نخوانده تأیید می‌کنیم و از طراحی می‌گذریم، انحراف‌های کوچک چطور بزرگ می‌شوند، و قاعده‌های تیم.", a: "همه", file: "lessons/31-responsibility.html", min: 15 }
     ]},
     { t: "کاربرد و آینده", d: "با هوش چه کارهایی می‌شود کرد، و برای آنچه در راه است چطور آماده شویم.", lessons: [
       { id: "32", t: "با هوش چه کارهایی می‌شود کرد؟", d: "نوشتن، کدنویسی و اپ، مالی و کار تکراری؛ با نمونه‌های واقعی و راه پیدا کردن کار مناسب.", a: "همه", file: "lessons/32-use-cases.html", min: 15 },
-      { id: "33", t: "آینده با هوش، و استراتژی ما", d: "چه چیزی اندازه‌گیری شده، چه چیزی نامعلوم است، و استراتژی شخصی، تیمی و ۹۰روزه.", a: "همه", file: "lessons/33-future.html", min: 15 }
+      { id: "33", t: "وقتی ساختن ارزان می‌شود", d: "موج اپ‌های تازه، چیزهایی که همچنان گران‌اند، و تصمیم بین گشتن، ابزار آماده و ساختن.", a: "همه", file: "lessons/33-cheap-building.html", min: 15 },
+      { id: "34", t: "آینده با هوش، و استراتژی ما", d: "چه چیزی اندازه‌گیری شده، چه چیزی نامعلوم است، و استراتژی شخصی، تیمی و ۹۰روزه.", a: "همه", file: "lessons/34-future.html", min: 15 }
     ]}
   ];
   const all = chapters.flatMap((c, ci) => c.lessons.map(l => ({ ...l, ci })));
   const fa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
   const KEY = "aib-progress-v1";
+  // Lesson 33 (future) became 34 on 2026-12-28: move each reader's mark and notes once.
+  if (!window.AIB.store.get("aib-renum-34")) {
+    const S = window.AIB.store, p = S.get(KEY), n = S.get("aib-notes-v1");
+    if (p && p["33"]) { p["34"] = p["33"]; delete p["33"]; S.set(KEY, p); }
+    if (Array.isArray(n)) { n.forEach(x => { if (x.l === "33") x.l = "34"; }); S.set("aib-notes-v1", n); }
+    S.set("aib-renum-34", 1);
+  }
   const load = () => window.AIB.store.get(KEY) || {};
   const save = p => window.AIB.store.set(KEY, p);
   const isDone = id => !!load()[id];
