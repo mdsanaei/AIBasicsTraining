@@ -6,8 +6,8 @@
 <title>درس ۱۳: درخواست مؤثر و مهندسی زمینه</title>
 <meta name="claude:search" content="Lesson 13 of a Persian AI fundamentals course: writing an effective prompt. Six parts of a good request with a live prompt builder, when to be general and when to be exact, whether prompting depends on the model, how line breaks, punctuation and bullets affect understanding with research evidence, context engineering, giving the model a way to check its work. Quiz and glossary.">
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261228b">
-<script src="../assets/look.js?v=20261228b"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261228c">
+<script src="../assets/look.js?v=20261228c"></script>
 <style>
 .ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
 .yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
@@ -144,7 +144,7 @@
   <div class="wrap">
     <div class="kick">به مدل بستگی دارد؟</div>
     <h2>اصل‌ها ثابت‌اند؛ مقدار راهنمایی فرق می‌کند</h2>
-<table class="cmp"><thead><tr><th></th><th>مدل قوی که پیش از جواب فکر می‌کند</th><th>مدل کوچک و سریع</th></tr></thead><tbody><tr><td><b>راهنمایی</b></td><td>هدف و معیار کافی است؛ مسیر را خودش می‌چیند</td><td>قدم‌های روشن و نمونه کمک بیشتری می‌کند</td></tr>
+<table class="cmp"><thead><tr><th></th><th>مدل قوی که پیش از جواب فکر می‌کند</th><th>مدل سبک و سریع</th></tr></thead><tbody><tr><td><b>راهنمایی</b></td><td>هدف و معیار کافی است؛ مسیر را خودش می‌چیند</td><td>قدم‌های روشن و نمونه کمک بیشتری می‌کند</td></tr>
 <tr><td><b>کار بزرگ</b></td><td>یک‌جا بسپارید و برنامه بخواهید</td><td>به چند درخواست کوچک بشکنید</td></tr>
 <tr><td><b>قالب متن</b></td><td>به شکل نوشتن کمتر حساس است</td><td>حساس‌تر است؛ ساختار روشن بدهید</td></tr></tbody></table><div class="note"><b>تشبیه OpenAI</b>راهنمای OpenAI مدل استدلالی را به همکار باتجربه تشبیه می‌کند که هدف را می‌گویید و می‌سپارید، و مدل عادی را به همکار تازه‌کاری که دستور دقیق می‌خواهد.</div><p class="small muted" style="margin-top:12px">هدف، زمینه و معیار موفقیت در هر سه ابزار Claude، ChatGPT و Antigravity لازم است.</p>
   </div>
@@ -280,7 +280,7 @@
 <section class="slide" id="s-quiz4">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۴ از ۴</div>
-<div class="quiz"><div class="q" data-a="1"><b>درخواستی که برای مدل کوچک خوب جواب می‌داد، پر از قدم‌های ریز است. با مدل قوی‌تر چه می‌کنید؟</b><div class="opts"><button class="o" type="button">همان را بی‌بررسی نگه می‌دارم</button><button class="o" type="button">نسخه‌ی سبک‌تر را هم روی چند نمونه‌ی واقعی امتحان می‌کنم و مقایسه می‌کنم</button><button class="o" type="button">قدم‌ها را دو برابر می‌کنم</button></div><div class="fb">مدل قوی معمولاً به هدف و معیار نیاز دارد، نه به همه‌ی قدم‌ها؛ ولی حکم نهایی با آزمایش است.</div></div></div><p class="muted" style="margin-top:14px"><span class="score" id="score"></span></p>
+<div class="quiz"><div class="q" data-a="1"><b>درخواستی که برای مدل سبک خوب جواب می‌داد، پر از قدم‌های ریز است. با مدل قوی‌تر چه می‌کنید؟</b><div class="opts"><button class="o" type="button">همان را بی‌بررسی نگه می‌دارم</button><button class="o" type="button">نسخه‌ی سبک‌تر را هم روی چند نمونه‌ی واقعی امتحان می‌کنم و مقایسه می‌کنم</button><button class="o" type="button">قدم‌ها را دو برابر می‌کنم</button></div><div class="fb">مدل قوی معمولاً به هدف و معیار نیاز دارد، نه به همه‌ی قدم‌ها؛ ولی حکم نهایی با آزمایش است.</div></div></div><p class="muted" style="margin-top:14px"><span class="score" id="score"></span></p>
   </div>
 </section>
 
@@ -328,7 +328,7 @@
   <button class="btn main" id="pnext" type="button">بعدی</button>
 </div>
 
-<script src="../assets/site.js?v=20261228b"></script>
+<script src="../assets/site.js?v=20261228c"></script>
 <script>
 {
   const fa = window.COURSE.fa;

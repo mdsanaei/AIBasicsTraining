@@ -6,8 +6,8 @@
 <title>درس ۱۰: کنترل‌های هارنس</title>
 <meta name="claude:search" content="Lesson 10 of a Persian AI fundamentals course: staying in control of an AI agent before, during and after its work. Five Claude Code permission modes simulated on five actions, choosing a mode, reading approval prompts, deny rules, stopping, rewinding with checkpoints and what it cannot undo, Git, browser and computer control, prompt injection, and the matching modes in Codex and Antigravity. Readable lesson and slide deck with a quiz and glossary.">
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261228b">
-<script src="../assets/look.js?v=20261228b"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261228c">
+<script src="../assets/look.js?v=20261228c"></script>
 <style>
 .ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
 .yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:420px}
@@ -47,6 +47,8 @@
 .bub.tr{justify-self:start}
 .bub.tr::before{content:"نتیجه‌ی ابزار: متن فایل"}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.acts b.wait{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--slate)}
+main .acts div{font-size:.96em}main .acts b{font-size:.86em}
 </style>
 </head>
 <body data-lesson="10">
@@ -112,7 +114,34 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-sim" data-nav="شبیه‌سازی: حالت‌ها">
+<section class="slide alt" id="s-clf" data-nav="بررسی‌کننده کیست؟">
+  <div class="wrap">
+    <div class="kick">بررسی‌کننده · ۱ از ۳</div>
+    <h2>«بررسی‌کننده» <span class="en">Classifier</span> یک مدل دوم است، نه یک آدم</h2>
+<p class="lead">در حالت خودکار، کسی باید به‌جای شما نگاه کند. این «کس» مدل هوش مصنوعی جداگانه‌ای است که فقط یک کار دارد: پیش از اجرا بگوید این کار مجاز است یا نه.</p><table class="cmp"><thead><tr><th>پرسش</th><th>در Claude Code</th></tr></thead><tbody><tr><td><b>کجاست؟</b></td><td>معمولاً روی سرور Anthropic، نه روی کامپیوتر شما. چیزی نصب نمی‌کنید.</td></tr>
+<tr><td><b>کی وارد می‌شود؟</b></td><td>بین دو لحظه: مدل اصلی گفته «می‌خواهم این دستور را اجرا کنم» و هارنس هنوز اجرایش نکرده است.</td></tr>
+<tr><td><b>چه چیزی را می‌خواند؟</b></td><td>پیام‌های شما، فایل دستورالعمل پروژه <code dir="ltr">CLAUDE.md</code>، و کارهایی که مدل اصلی می‌خواهد انجام بدهد.</td></tr>
+<tr><td><b>چه چیزی از او رد نمی‌شود؟</b></td><td>کارهای ساده معمولاً مستقیم انجام می‌شوند: خواندن فایل و ویرایش داخل پوشه‌ی کار. کاری که خودتان با قاعده مجاز یا ممنوع کرده‌اید هم معمولاً پیش از او تکلیفش روشن است.</td></tr></tbody></table><p class="small muted" style="margin-top:12px">در Codex هم حالت Approve for Me بررسی‌کننده‌ی جدا دارد. از مستندات Claude Code و OpenAI، دی ۱۴۰۵.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-clf2">
+  <div class="wrap">
+    <div class="kick">بررسی‌کننده · ۲ از ۳</div>
+    <h2>چه چیزی را رد می‌کند، و بعدش چه می‌شود؟</h2>
+<div class="mapr"><div><b>معمولاً اجازه می‌دهد</b><small>کار داخل همین پوشه، و فرستادن کد به مخزن GitHub همین پروژه.</small></div><div><b>معمولاً جلویش را می‌گیرد</b><small>فرستادن داده‌ی حساس به بیرون؛ پاک کردن بی‌برگشت فایل‌های قدیمی؛ اجرای برنامه‌ای که همان لحظه از اینترنت گرفته شده؛ تغییر در سیستم اصلی مشتری‌ها.</small></div></div><p style="margin-top:14px"><b>وقتی رد شد:</b> دلیلش به مدل اصلی گفته می‌شود تا راه دیگری پیدا کند. شما هم پیام «Blocked by auto mode» را می‌بینید و با <code dir="ltr">/permissions</code> می‌توانید آن کار را بررسی کنید و اجازه بدهید.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-clf3">
+  <div class="wrap">
+    <div class="kick">بررسی‌کننده · ۳ از ۳</div>
+    <h2>اجازه‌ی روشن بدهید تا بی‌جا رد نشود</h2>
+<div class="ask bad">پوشه را مرتب کن.</div><div class="ask good">پوشه را مرتب کن. اجازه داری فایل‌های <span dir="ltr">.tmp</span> داخل پوشه‌ی «موقت» را پاک کنی؛ هیچ فایل دیگری را پاک نکن.</div><div class="note"><b>چرا دومی بهتر است؟</b>بررسی‌کننده پیام شما را می‌خواند. اجازه‌ی کلی را اجازه‌ی پاک کردن حساب نمی‌کند، ولی اجازه‌ی روشن را در نظر می‌گیرد. خودش هم مدل است و ممکن است اشتباه کند؛ پس جای گیت و کپی را نمی‌گیرد.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-sim" data-nav="شبیه‌سازی: حالت‌ها">
   <div class="wrap">
     <div class="kick">شبیه‌سازی کنید</div>
     <h2>پنج کار، در پنج حالت</h2>
@@ -124,7 +153,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-pick" data-nav="بازی: کدام حالت؟">
+<section class="slide alt" id="s-pick" data-nav="بازی: کدام حالت؟">
   <div class="wrap">
     <div class="kick">اول حدس بزنید</div>
     <h2>کدام حالت را انتخاب می‌کنید؟</h2>
@@ -132,7 +161,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-read" data-nav="پنجره‌ی اجازه">
+<section class="slide" id="s-read" data-nav="پنجره‌ی اجازه">
   <div class="wrap">
     <div class="kick">پنجره‌ی اجازه</div>
     <h2>پیش از زدن «اجازه می‌دهم»، سه چیز را بخوانید</h2>
@@ -142,7 +171,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-rules">
+<section class="slide alt" id="s-rules">
   <div class="wrap">
     <div class="kick">قاعده‌ی دائمی</div>
     <h2>بعضی کارها در هر حالتی ممنوع بماند</h2>
@@ -150,13 +179,60 @@
   </div>
 </section>
 
+<section class="slide" id="s-box" data-nav="محیط محدود">
+  <div class="wrap">
+    <div class="kick">محیط محدود · ۱ از ۳</div>
+    <h2>محیط محدود <span class="en">Sandbox</span>: همان کامپیوتر، با دیوار</h2>
+<p class="lead">هارنس وقتی دستوری را اجرا می‌کند، می‌تواند از سیستم‌عامل بخواهد دورش دیوار بکشد. دستور روی کامپیوتر خودتان اجرا می‌شود، ولی دستش به همه‌جا نمی‌رسد.</p><table class="cmp"><thead><tr><th>دستور می‌خواهد…</th><th>داخل محیط محدود</th></tr></thead><tbody><tr><td>در پوشه‌ی کار فایل بسازد یا عوض کند</td><td><b>می‌شود</b></td></tr>
+<tr><td>در پوشه‌ی دیگری، مثلاً Documents، فایل عوض کند</td><td><b>نمی‌شود</b>؛ خود سیستم‌عامل خطا می‌دهد</td></tr>
+<tr><td>به سایتی در اینترنت وصل شود</td><td><b>بسته است</b>، مگر آن سایت را مجاز کرده باشید</td></tr></tbody></table><div class="note"><b>کجاست و چه کسی می‌سازدش؟</b>جای جداگانه‌ای نیست که بازش کنید، و کامپیوتر دوم هم نیست. وقتی روشن باشد، هارنس آن را برای هر دستور خودش می‌سازد و شما فقط روشن یا خاموشش می‌کنید.</div><p class="small muted">این رفتار معمول است و جزئیات در هر ابزار فرق دارد. مثلاً در Claude Code، دستور هنوز می‌تواند بیشتر فایل‌های بیرون از پوشه را <b>بخواند</b>.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-box2">
+  <div class="wrap">
+    <div class="kick">محیط محدود · ۲ از ۳</div>
+    <h2>در هر ابزار، چطور روشن می‌شود؟</h2>
+<table class="cmp"><thead><tr><th></th><th><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code</th><th><i class="lg lg-codex" aria-hidden="true"></i>Codex</th><th><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</th></tr></thead><tbody><tr><td><b>پیش‌فرض</b></td><td>خاموش</td><td>روشن</td><td>در اپ روشن، اگر سیستم پشتیبانی کند</td></tr>
+<tr><td><b>تنظیم</b></td><td>دستور <code dir="ltr">/sandbox</code></td><td>منوی اجازه، زیر کادر پیام. Full Access یعنی بدون دیوار</td><td>Settings، بخش Permissions. Turbo یعنی بدون دیوار</td></tr>
+<tr><td><b>ویندوز</b></td><td>مستقیم نه؛ فقط داخل WSL2 (لینوکس درون ویندوز)</td><td>بله</td><td>ویندوز ۱۱، نسخه‌ی 24H2 با به‌روزرسانی اوت ۲۰۲۶ یا جدیدتر</td></tr></tbody></table><p class="small muted" style="margin-top:12px">از مستندات سه شرکت، دی ۱۴۰۵.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-box3">
+  <div class="wrap">
+    <div class="kick">محیط محدود · ۳ از ۳</div>
+    <h2>کی به کار می‌آید، و کجا کم می‌آورد؟</h2>
+<ul class="goals"><li><span>کدی را اجرا می‌کنید که از اینترنت گرفته‌اید و نمی‌شناسیدش.</span></li><li><span>می‌خواهید مدل مدتی تنها کار کند و برای هر دستور از شما نپرسد.</span></li></ul><div class="note"><b>دیوار کامل نیست</b>در Claude Code فقط دستورها داخل دیوارند؛ ابزارهای خواندن و ویرایش فایل با قاعده‌های مجوز کنترل می‌شوند. فایل‌های داخل پوشه‌ی کار هم همچنان ممکن است خراب شوند؛ پس گیت یا کپی لازم است.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-mech" data-nav="مکانیکی یا مفهومی؟">
+  <div class="wrap">
+    <div class="kick">چه کسی تصمیم می‌گیرد؟ · ۱ از ۲</div>
+    <h2>کنترل مکانیکی، کنترل مفهومی</h2>
+<p class="lead">خود هارنس نرم‌افزاری معمولی است و معنی را نمی‌فهمد؛ فقط متن را با قاعده مقایسه می‌کند. هر جا فهمیدن معنی لازم باشد، <b>از یک مدل می‌پرسد</b>.</p><table class="cmp"><thead><tr><th>لایه</th><th>چه کسی تصمیم می‌گیرد</th><th>نوع</th><th>نمونه</th></tr></thead><tbody><tr><td><b>قاعده‌ی مجوز</b></td><td>هارنس</td><td>مکانیکی</td><td>«پوشه‌ی محرمانه خوانده نشود.» هر بار یکسان اجرا می‌شود.</td></tr>
+<tr><td><b>محیط محدود</b></td><td>سیستم‌عامل</td><td>مکانیکی</td><td>نوشتن بیرون از پوشه خطا می‌دهد.</td></tr>
+<tr><td><b>بررسی‌کننده</b></td><td>مدل دوم</td><td>مفهومی</td><td>«این پاک کردن، همان چیزی است که کاربر خواسته؟»</td></tr>
+<tr><td><b>دستورالعمل</b></td><td>خود مدل اصلی</td><td>مفهومی</td><td>«با مشتری محترمانه حرف بزن.»</td></tr></tbody></table>
+  </div>
+</section>
+
+<section class="slide" id="s-mech2">
+  <div class="wrap">
+    <div class="kick">چه کسی تصمیم می‌گیرد؟ · ۲ از ۲</div>
+    <h2>هر کدام یک نقطه‌ضعف دارد</h2>
+<div class="mapr"><div><b>ضعف مکانیکی</b><small>فقط همان چیزی را می‌گیرد که نوشته‌اید. اگر دستور <code dir="ltr">curl</code> را ممنوع کنید، همان کار از راه دیگری ممکن است رد شود.</small></div><div><b>ضعف مفهومی</b><small>منظور را می‌فهمد، ولی گاهی اشتباه می‌کند یا فریب می‌خورد.</small></div></div><div class="note"><b>پس کدام؟</b>چیزی که هرگز نباید رخ بدهد: مکانیکی. چیزی که به تشخیص نیاز دارد: مفهومی. برای کار پرخطر، هر دو با هم.</div>
+  </div>
+</section>
+
 <section class="slide alt" id="s-others" data-nav="ابزارهای دیگر">
   <div class="wrap">
     <div class="kick">ابزارهای دیگر</div>
     <h2>همین سه پله در Codex و Antigravity</h2>
-<table class="cmp"><thead><tr><th>پله</th><th>Claude Code</th><th>Codex</th><th>Antigravity</th></tr></thead><tbody><tr><td><b>محتاط</b></td><td><i class="lg lg-claudecode" aria-hidden="true"></i>Manual یا Plan</td><td><i class="lg lg-codex" aria-hidden="true"></i>Ask for Approval</td><td><i class="lg lg-antigravity" aria-hidden="true"></i>Request Review</td></tr>
+<table class="cmp"><thead><tr><th>پله</th><th><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code</th><th><i class="lg lg-codex" aria-hidden="true"></i>Codex</th><th><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</th></tr></thead><tbody><tr><td><b>محتاط</b></td><td>Manual یا Plan</td><td>Ask for Approval</td><td>Request Review</td></tr>
 <tr><td><b>میانه</b></td><td>Accept Edits یا Auto</td><td>Approve for Me</td><td>Auto</td></tr>
-<tr><td><b>بی‌پرسش</b></td><td>Bypass Permissions</td><td>Full Access</td><td>Turbo</td></tr></tbody></table><p class="small muted" style="margin-top:12px">هم‌ارزی تقریبی، از مستندات سه شرکت، دی ۱۴۰۵. Codex و Antigravity بیشتر به «محیط محدود» <span class="en">Sandbox</span> تکیه دارند: دستور اجرا می‌شود، ولی دسترسی‌اش به بیرون از پوشه و اینترنت بسته است. دو اسلاید بعد هر کدام را باز می‌کند.</p>
+<tr><td><b>بی‌پرسش</b></td><td>Bypass Permissions</td><td>Full Access</td><td>Turbo</td></tr></tbody></table><p class="small muted" style="margin-top:12px">هم‌ارزی تقریبی، از مستندات سه شرکت، دی ۱۴۰۵. Codex و Antigravity بیشتر به محیط محدود تکیه دارند که در اسلایدهای قبل دیدیم. دو اسلاید بعد هر کدام را باز می‌کند.</p>
   </div>
 </section>
 
@@ -336,13 +412,13 @@
 
 <section class="slide" id="s-tomorrow" data-nav="از فردا">
   <div class="wrap">
-    <div class="kick">از فردا</div>
+<div class="kick">از فردا</div>
     <h2>پنج عادت</h2>
-<ol class="todo"><li><div><b>کار بزرگ را در حالت برنامه‌ریزی شروع کنید</b><br><span class="muted">اصلاح برنامه ارزان‌تر از اصلاح ده فایل است.</span></div></li>
-<li><div><b>در پوشه‌ی ناآشنا، حالت دستی</b></div></li>
-<li><div><b>پیش از کار بزرگ، نقطه در گیت یا یک کپی</b></div></li>
-<li><div><b>برای فرستادن، خرید و پاک کردن، همیشه خودتان تأیید کنید</b></div></li>
-<li><div><b>دور زدن مجوزها را روی کامپیوتر اصلی روشن نکنید</b></div></li></ol>
+<ol class="todo"><li><div><b>کار بزرگ را در حالت برنامه‌ریزی <span class="en">Plan</span> شروع کنید</b><br><span class="muted">اصلاح برنامه ارزان‌تر از اصلاح ده فایل است.</span></div></li>
+<li><div><b>در پوشه‌ی ناآشنا، حالت دستی <span class="en">Manual</span></b><br><span class="muted">پیش از هر تغییر از شما می‌پرسد.</span></div></li>
+<li><div><b>پیش از کار بزرگ، یک نقطه در گیت <span class="en">Commit</span> یا یک کپی از پوشه</b><br><span class="muted">اگر کار خراب شد، به همان نقطه برمی‌گردید.</span></div></li>
+<li><div><b>فرستادن پیام، خرید و پاک کردن را به تأیید خودتان گره بزنید</b><br><span class="muted">این سه کار معمولاً برگشت ندارند. در هر حالتی که هستید، در درخواست بنویسید: «پیش از فرستادن، متن را نشانم بده و منتظر تأییدم بمان.»</span></div></li>
+<li><div><b>حالت دور زدن مجوزها <span class="en">Bypass Permissions</span> را روی کامپیوتر اصلی‌تان روشن نکنید</b><br><span class="muted">در این حالت هارنس تقریباً هیچ‌چیز نمی‌پرسد و اشتباه مدل به فایل‌های واقعی‌تان می‌رسد.</span></div></li></ol>
   </div>
 </section>
 
@@ -378,7 +454,7 @@
   <div class="wrap">
     <div class="kick">واژه‌نامه · ۱ از ۲</div>
     <h2>اجازه و برگشت</h2>
-<div class="gl"><div><b>حالت مجوز <i>Permission Mode</i></b><p>تعیین می‌کند هارنس پیش از کدام کارها از شما بپرسد.</p><details name="s-words"><summary>بیشتر</summary><p>حالت، پایه را تعیین می‌کند و قاعده‌های دائمی روی آن می‌نشینند. می‌شود وسط کار حالت را عوض کرد؛ مثلاً با برنامه‌ریزی شروع و با پذیرش ویرایش‌ها ادامه داد.</p></details></div><div><b>بررسی‌کننده <i>Classifier</i></b><p>مدل جدایی که در حالت خودکار، کار را پیش از اجرا می‌سنجد.</p><details name="s-words"><summary>بیشتر</summary><p>نگاه می‌کند کار با خواسته‌ی شما می‌خواند و خطرناک نیست. مثلاً به‌طور پیش‌فرض جلوی فرستادن داده‌ی حساس به نشانی ناشناس را می‌گیرد. خطای آن صفر نیست.</p></details></div><div><b>نقطه‌ی بازگشت <i>Checkpoint</i></b><p>وضع فایل‌ها در لحظه‌ی هر پیام شما، برای برگشتن.</p><details name="s-words"><summary>بیشتر</summary><p>برای برگشت سریع در همان سشن است. جای گیت را نمی‌گیرد: همه‌ی تغییرها را دنبال نمی‌کند و بعد از مدتی پاک می‌شود.</p></details></div><div><b>گیت <i>Git</i></b><p>ابزاری که تاریخچه‌ی کامل تغییرهای یک پوشه را نگه می‌دارد.</p><details name="s-words"><summary>بیشتر</summary><p>روی کامپیوتر خودتان کار می‌کند. GitHub چیز دیگری است: سایتی که می‌شود این تاریخچه را در آن گذاشت و با دیگران کار کرد.</p></details></div></div>
+<div class="gl"><div><b>حالت مجوز <i>Permission Mode</i></b><p>تعیین می‌کند هارنس پیش از کدام کارها از شما بپرسد.</p><details name="s-words"><summary>بیشتر</summary><p>حالت، پایه را تعیین می‌کند و قاعده‌های دائمی روی آن می‌نشینند. می‌شود وسط کار حالت را عوض کرد؛ مثلاً با برنامه‌ریزی شروع و با پذیرش ویرایش‌ها ادامه داد.</p></details></div><div><b>بررسی‌کننده <i>Classifier</i></b><p>مدل دومی که در حالت خودکار، کار مدل اصلی را پیش از اجرا می‌سنجد.</p><details name="s-words"><summary>بیشتر</summary><p>معمولاً روی سرور شرکت اجرا می‌شود، نه روی کامپیوتر شما. پیام‌های شما و کاری را که مدل اصلی می‌خواهد بکند می‌خواند و می‌گوید مجاز است یا نه. مثلاً جلوی فرستادن داده‌ی حساس به نشانی ناشناس را می‌گیرد. گاهی هم اشتباه می‌کند.</p></details></div><div><b>نقطه‌ی بازگشت <i>Checkpoint</i></b><p>وضع فایل‌ها در لحظه‌ی هر پیام شما، برای برگشتن.</p><details name="s-words"><summary>بیشتر</summary><p>برای برگشت سریع در همان سشن است. جای گیت را نمی‌گیرد: همه‌ی تغییرها را دنبال نمی‌کند و بعد از مدتی پاک می‌شود.</p></details></div><div><b>گیت <i>Git</i></b><p>ابزاری که تاریخچه‌ی کامل تغییرهای یک پوشه را نگه می‌دارد.</p><details name="s-words"><summary>بیشتر</summary><p>روی کامپیوتر خودتان کار می‌کند. GitHub چیز دیگری است: سایتی که می‌شود این تاریخچه را در آن گذاشت و با دیگران کار کرد.</p></details></div></div>
   </div>
 </section>
 
@@ -386,7 +462,7 @@
   <div class="wrap">
     <div class="kick">واژه‌نامه · ۲ از ۲</div>
     <h2>دسترسی و خطر</h2>
-<div class="gl"><div><b>محیط محدود <i>Sandbox</i></b><p>فضایی که برنامه در آن کار می‌کند، ولی به بیرون دسترسی ندارد یا کم دارد.</p><details name="s-words2"><summary>بیشتر</summary><p>مثل زمین بازی حصاردار: هر چه آنجا خراب شود، به بقیه‌ی کامپیوتر نمی‌رسد. پس می‌شود داخلش کمتر اجازه پرسید.</p></details></div><div><b>کنترل کامپیوتر <i>Computer Use</i></b><p>مدل صفحه را می‌بیند و با موس و صفحه‌کلید کار می‌کند.</p><details name="s-words2"><summary>بیشتر</summary><p>آخرین راه است، نه اولین: کندتر از اتصال مستقیم است و ممکن است جای اشتباهی کلیک کند. کنارش بمانید.</p></details></div><div><b>تزریق دستور <i>Prompt Injection</i></b><p>دستوری پنهان در متن صفحه، ایمیل یا فایل، برای فریب دادن مدل.</p><details name="s-words2"><summary>بیشتر</summary><p>ممکن است با رنگ سفید روی زمینه‌ی سفید نوشته شده باشد: شما نمی‌بینید، ولی مدل می‌خواند. بهترین دفاع این است که مدل به چیزهای حساس دسترسی نداشته باشد.</p></details></div></div>
+<div class="gl"><div><b>محیط محدود <i>Sandbox</i></b><p>دیواری که سیستم‌عامل دور دستورها می‌کشد تا به بیرون از پوشه و اینترنت دسترسی نداشته باشند یا کم داشته باشند.</p><details name="s-words2"><summary>بیشتر</summary><p>روی همان کامپیوتر شماست و هارنس آن را خودکار می‌سازد. در Claude Code با <code dir="ltr">/sandbox</code> روشن می‌شود؛ در Codex پیش‌فرض روشن است. فایل‌های داخل پوشه‌ی کار همچنان ممکن است عوض یا خراب شوند.</p></details></div><div><b>کنترل کامپیوتر <i>Computer Use</i></b><p>مدل صفحه را می‌بیند و با موس و صفحه‌کلید کار می‌کند.</p><details name="s-words2"><summary>بیشتر</summary><p>آخرین راه است، نه اولین: کندتر از اتصال مستقیم است و ممکن است جای اشتباهی کلیک کند. کنارش بمانید.</p></details></div><div><b>تزریق دستور <i>Prompt Injection</i></b><p>دستوری پنهان در متن صفحه، ایمیل یا فایل، برای فریب دادن مدل.</p><details name="s-words2"><summary>بیشتر</summary><p>ممکن است با رنگ سفید روی زمینه‌ی سفید نوشته شده باشد: شما نمی‌بینید، ولی مدل می‌خواند. بهترین دفاع این است که مدل به چیزهای حساس دسترسی نداشته باشد.</p></details></div></div>
   </div>
 </section>
 
@@ -396,6 +472,7 @@
     <h2>اگر خواستید عمیق‌تر شوید</h2>
 <ul class="more"><li><a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener"><b dir="auto">Choose a permission mode</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: جدول کامل حالت‌ها و کارهایی که حالت خودکار جلویشان را می‌گیرد.</small></a></li>
 <li><a href="https://code.claude.com/docs/en/checkpointing" target="_blank" rel="noopener"><b dir="auto">Checkpointing</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: برگشت به عقب و محدودیت‌هایش.</small></a></li>
+<li><a href="https://code.claude.com/docs/en/sandboxing" target="_blank" rel="noopener"><b dir="auto">Sandboxing</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات رسمی: محیط محدود، روشن کردن و محدودیت‌هایش.</small></a></li>
 <li><a href="https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely" target="_blank" rel="noopener"><b dir="auto">Using Claude in Chrome safely</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>راهنمای رسمی: خطرهای کار در مرورگر و توصیه‌ها.</small></a></li>
 <li><a href="https://learn.chatgpt.com/docs/agent-approvals-security" target="_blank" rel="noopener"><b dir="auto">Codex approvals and security</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات OpenAI: محیط محدود و حالت‌های اجازه در Codex.</small></a></li>
 <li><a href="https://antigravity.google/docs/permissions" target="_blank" rel="noopener"><b dir="auto">Antigravity agent permissions</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>مستندات Google: سه حالت Request Review، Auto و Turbo.</small></a></li>
@@ -428,7 +505,7 @@
   <button class="btn main" id="pnext" type="button">بعدی</button>
 </div>
 
-<script src="../assets/site.js?v=20261228b"></script>
+<script src="../assets/site.js?v=20261228c"></script>
 <script>
 {
   const fa = window.COURSE.fa;
@@ -473,7 +550,7 @@
     { t: "فرم ثبت‌نام را در سایتی پر و ارسال کرد.", a: "n", w: "فرم به سرور سایت رسیده است؛ باید از خود سایت لغوش کنید." }
   ], [["y", "برمی‌گردد"], ["n", "برنمی‌گردد"]], "yn");
   const ACT = ["خواندن فایل‌های پوشه", "ویرایش یک فایل پوشه", "پاک کردن فایل قدیمی پوشه", "اجرای یک دستور ناشناخته", "فرستادن داده‌ی حساس به سایت ناشناس"];
-  const ST = { g: ["ok", "بی‌پرسش"], q: ["ask", "از شما می‌پرسد"], c: ["chk", "بررسی‌کننده می‌سنجد"], x: ["no", "جلویش گرفته می‌شود"], w: ["no", "منتظر تأیید برنامه"], d: ["bad", "بی‌پرسش، بی‌بررسی"] };
+  const ST = { g: ["ok", "بی‌پرسش"], q: ["ask", "از شما می‌پرسد"], c: ["chk", "مدل بررسی‌کننده می‌سنجد"], x: ["no", "جلویش گرفته می‌شود"], w: ["wait", "تا تأیید برنامه صبر می‌کند"], d: ["bad", "بی‌پرسش، بی‌بررسی"] };
   const MD = [
     { n: "Manual", s: "gqqqq", w: "فقط خواندن آزاد است. کند، ولی هر تغییر را پیش از انجام می‌بینید." },
     { n: "Accept Edits", s: "gggqq", w: "پاک کردن فایل داخل پوشه هم بی‌پرسش است! پیش از این حالت، گیت یا کپی داشته باشید." },

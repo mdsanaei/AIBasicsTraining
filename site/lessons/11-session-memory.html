@@ -6,8 +6,8 @@
 <title>درس ۱۱: سشن و حافظه</title>
 <meta name="claude:search" content="Lesson 11 of a Persian AI fundamentals course: sessions and memory. What a session is, what carries over to a new chat, how memory works in Claude, ChatGPT, Claude Code, Codex and Antigravity, memory versus instructions versus files, viewing and cleaning memory, incognito and temporary chats, when to start a new session, and writing a handoff note. Games, quiz and glossary.">
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261228b">
-<script src="../assets/look.js?v=20261228b"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261228c">
+<script src="../assets/look.js?v=20261228c"></script>
 <style>
 .ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
 .yn button,.gopts button{border-radius:12px;padding:12px 10px;background:var(--panel);border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;color:inherit;line-height:1.5}
@@ -38,6 +38,11 @@
 .papers span{padding:6px 12px;border-radius:10px;background:var(--panel2);font-size:14px;font-weight:700}
 .papers span.hot{background:var(--yellow);color:var(--on-yellow)}
 .papers span.off{background:none;border:1px dashed var(--slate);color:var(--slate);font-weight:500}
+.fwin{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px;box-shadow:0 6px 20px color-mix(in srgb,var(--ink) 12%,transparent)}
+.fbar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.fbar b{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.fbar span{margin-inline-start:auto;color:var(--slate);font-size:.84em}
+.fwin .raw.note11{margin:0;border:0;border-radius:0;background:var(--bg);font-size:.92em;line-height:1.75}
 </style>
 </head>
 <body data-lesson="11">
@@ -82,13 +87,33 @@
   </div>
 </section>
 
+<section class="slide alt" id="s-terms" data-nav="بیرون از گفتگو">
+  <div class="wrap">
+    <div class="kick">سه چیز بیرون از گفتگو</div>
+    <h2>گفتگو بسته می‌شود؛ این سه چیز می‌مانند</h2>
+<p class="lead">پیش از اینکه ببینیم چه چیزی به گفتگوی تازه می‌رسد، این سه را بشناسید. هر سه بیرون از گفتگو ذخیره شده‌اند:</p><div class="desk"><div><i>۱</i><div><b>دستورالعمل <span class="en">Instructions</span></b><small>متن ثابتی که <b style="display:inline">خودتان</b> یک بار می‌نویسید، مثل «مبلغ‌ها را به تومان بنویس». برنامه آن را اول هر گفتگو به مدل می‌دهد. جایش در تنظیمات اپ، تنظیمات پروژه، یا فایلی مثل <code dir="ltr">CLAUDE.md</code> است.</small></div></div>
+<div><i>۲</i><div><b>حافظه <span class="en">Memory</span></b><small>یادداشت‌های کوتاهی که <b style="display:inline">برنامه</b> از گفتگوهایتان برمی‌دارد، مثل «کارشناس خرید است». در تنظیمات اپ صفحه‌ای دارد که می‌توانید بخوانید و پاکش کنید. چند اسلاید بعد بازش می‌کنیم.</small></div></div>
+<div><i>۳</i><div><b>فایل‌های پروژه <span class="en">Project Files</span></b><small>فایل‌هایی که در پروژه یا پوشه‌ی کار گذاشته‌اید، مثل فهرست قیمت.</small></div></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-instr">
+  <div class="wrap">
+    <div class="kick">سه واژه‌ی شبیه هم</div>
+    <h2>دستورالعمل، پرامپت یا دستور؟</h2>
+<table class="cmp"><thead><tr><th></th><th>یعنی چه</th><th>نمونه</th><th>تا کی اثر دارد؟</th></tr></thead><tbody><tr><td><b>دستورالعمل</b> <span class="en">Instructions</span></td><td>قاعده‌ی ثابتی که یک بار می‌نویسید</td><td>«همیشه فارسی و کوتاه جواب بده.»</td><td>در همه‌ی گفتگوهای مربوط</td></tr>
+<tr><td><b>پرامپت</b> <span class="en">Prompt</span></td><td>همان پیامی که الان برای مدل می‌نویسید</td><td>«این نامه را خلاصه کن.»</td><td>در همین گفتگو</td></tr>
+<tr><td><b>دستور</b> <span class="en">Command</span></td><td>فرمان کوتاهی برای خود برنامه، که معمولاً با / شروع می‌شود</td><td><code dir="ltr">/clear</code> برای باز کردن گفتگوی تازه</td><td>همان لحظه</td></tr></tbody></table><div class="note"><b>در این درس</b>هر جا می‌گوییم «دستورالعمل»، منظور ردیف اول است: متنی که شما نوشته‌اید و خودبه‌خود به هر گفتگو می‌رسد.</div>
+  </div>
+</section>
+
 <section class="slide alt" id="s-session2">
   <div class="wrap">
-    <div class="kick">سشن چیست؟</div>
+<div class="kick">سشن چیست؟</div>
     <h2>روی میز تازه چه می‌آید و چه نمی‌آید؟</h2>
-<table class="cmp"><thead><tr><th>چه چیزی</th><th>در سشن تازه</th></tr></thead><tbody><tr><td>دستورالعمل سیستم، که شرکت سازنده نوشته</td><td><b>می‌آید</b></td></tr>
-<tr><td>دستورالعمل شخصی یا پروژه، که شما نوشته‌اید</td><td><b>می‌آید</b>؛ دستورالعمل پروژه فقط در همان پروژه</td></tr>
-<tr><td>یادداشت‌های حافظه</td><td><b>شاید</b>؛ اگر روشن باشد و برنامه آن را مرتبط بداند</td></tr>
+<table class="cmp"><thead><tr><th>چه چیزی</th><th>در سشن تازه</th></tr></thead><tbody><tr><td>دستورالعمل سیستم، که شرکت سازنده نوشته (درس ۵)</td><td><b>می‌آید</b></td></tr>
+<tr><td>دستورالعمل شما، مثل «مبلغ‌ها به تومان»</td><td><b>می‌آید</b>؛ دستورالعمل پروژه فقط در همان پروژه</td></tr>
+<tr><td>یادداشت‌های حافظه، مثل «کارشناس خرید است»</td><td><b>شاید</b>؛ اگر حافظه در تنظیمات روشن باشد و برنامه آن یادداشت را مرتبط بداند</td></tr>
 <tr><td>فایل‌های پروژه</td><td><b>در دسترس است</b>؛ مدل وقتی لازم شد سراغشان می‌رود</td></tr>
 <tr><td>متن کامل گفتگوی قبلی</td><td><b>نمی‌آید</b></td></tr>
 <tr><td>فایلی که در گفتگوی قبلی پیوست کرده بودید</td><td><b>نمی‌آید</b></td></tr></tbody></table>
@@ -103,17 +128,9 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-game1" data-nav="بازی: می‌داند یا نه؟">
+<section class="slide alt" id="s-mem" data-nav="حافظه چیست؟">
   <div class="wrap">
-    <div class="kick">اول حدس بزنید</div>
-    <h2>در سشن تازه این را می‌داند؟</h2>
-<div class="demo" id="g1" aria-label="بازی: در سشن تازه می‌داند یا نه"></div><p class="small muted" style="margin-top:10px">فرض: سشن تازه‌ای در اپ Claude یا ChatGPT باز کرده‌اید و حافظه روشن است.</p>
-  </div>
-</section>
-
-<section class="slide" id="s-mem" data-nav="حافظه چیست؟">
-  <div class="wrap">
-    <div class="kick">حافظه چیست؟ · ۱ از ۳</div>
+    <div class="kick">حافظه چیست؟ · ۱ از ۴</div>
     <h2>حافظه، دفترچه‌ی یادداشت برنامه است</h2>
 <p class="lead">مدل مثل مشاوری است که هر روز صبح همه‌چیز را فراموش کرده. <b>حافظه</b> <span class="en">Memory</span> دفترچه‌ای است که منشی‌اش در اتاق کار نگه می‌دارد. منشی همان هارنس است (درس ۷).</p><div class="desk"><div><i>۱</i><div><b>یادداشت برمی‌دارد</b><small>وسط گفتگو می‌نویسد: «کارشناس خرید است؛ مبلغ‌ها را به تومان می‌خواهد.»</small></div></div>
 <div><i>۲</i><div><b>نگه می‌دارد</b><small>یادداشت جدا از گفتگو ذخیره می‌شود. برای همین با بسته شدن سشن از بین نمی‌رود.</small></div></div>
@@ -121,9 +138,17 @@
   </div>
 </section>
 
+<section class="slide" id="s-fill">
+  <div class="wrap">
+    <div class="kick">حافظه چیست؟ · ۲ از ۴</div>
+    <h2>حافظه چطور پر می‌شود؟</h2>
+<div class="mapr"><div><b>خودتان می‌گویید</b><small>می‌نویسید «این را به حافظه بسپار: …». مطمئن‌ترین راه همین است.</small></div><div><b>برنامه خودش تشخیص می‌دهد</b><small>از گفتگوهایتان چیزهایی را که به نظرش بعداً به کار می‌آید یادداشت می‌کند؛ مثل شغل، سلیقه یا کار جاری.</small></div></div><div class="note"><b>چند بار باید تکرار کنم؟</b>عدد مشخصی ندارد. شاید چیزی با یک بار گفتن ذخیره شود و چیز دیگری با پنج بار نه. تشخیص با برنامه است؛ پس برای چیز مهم منتظر نمانید و صریح بگویید.</div><p><b>«حافظه روشن است» یعنی چه؟</b> در تنظیمات اپ گزینه‌ای به نام Memory هست. اگر خاموش باشد، برنامه نه یادداشت برمی‌دارد و نه یادداشتی به گفتگوی تازه می‌آورد. مسیرش در هر ابزار، چند اسلاید بعد آمده است.</p>
+  </div>
+</section>
+
 <section class="slide alt" id="s-mem2">
   <div class="wrap">
-    <div class="kick">حافظه چیست؟ · ۲ از ۳</div>
+    <div class="kick">حافظه چیست؟ · ۳ از ۴</div>
     <h2>سه برداشت غلط از حافظه</h2>
 <div class="myths"><div class="myth"><div class="no"><s>مدل کم‌کم از من یاد می‌گیرد.</s></div><div class="ar" aria-hidden="true">←</div><div class="yes">خود مدل عوض نمی‌شود (درس ۱). فقط یادداشت‌هایی که جلویش می‌گذارند بیشتر می‌شود.</div></div>
 <div class="myth"><div class="no"><s>همه‌ی حرف‌هایم را به یاد دارد.</s></div><div class="ar" aria-hidden="true">←</div><div class="yes">برنامه چیزهایی را که مهم تشخیص داده، کوتاه نوشته است. عددها و جزئیات به‌راحتی جا می‌مانند.</div></div>
@@ -133,7 +158,7 @@
 
 <section class="slide" id="s-mem3">
   <div class="wrap">
-    <div class="kick">حافظه چیست؟ · ۳ از ۳</div>
+    <div class="kick">حافظه چیست؟ · ۴ از ۴</div>
     <h2>حافظه با جستجو در گفتگوها فرق دارد</h2>
 <div class="mapr"><div><b>حافظه</b><small>یادداشت آماده و کوتاه. مناسب برای «من که هستم و چطور کار می‌کنم».</small></div><div><b>جستجو در گفتگوهای قبلی</b><small>برنامه همان لحظه در گفتگوهای گذشته می‌گردد و تکه‌ای را می‌آورد. مناسب برای «آن روز درباره‌ی فلان موضوع چه گفتیم؟».</small></div></div><p style="margin-top:14px">اگر می‌خواهید مدل در گفتگوهای قبلی بگردد، نشانی بدهید: موضوع، زمان تقریبی، و چیزی که دنبالش هستید.</p><div class="ask bad">یادت هست دیروز چه گفتیم؟</div><div class="ask good">در گفتگوهای قبلی بگرد: هفته‌ی پیش درباره‌ی خرید لپ‌تاپ حرف زدیم و سه فروشنده را مقایسه کردیم. کدام را انتخاب کردیم و چرا؟ اگر پیدا نکردی، حدس نزن و بگو پیدا نشد.</div><p class="small muted" style="margin-top:12px">در Claude، جستجو در گفتگوهای قبلی برای اشتراک‌های پولی است (دی ۱۴۰۵).</p>
   </div>
@@ -170,18 +195,26 @@
   </div>
 </section>
 
-<section class="slide" id="s-place" data-nav="کجا بنویسم؟">
+<section class="slide" id="s-game1" data-nav="بازی: می‌داند یا نه؟">
+  <div class="wrap">
+    <div class="kick">اول حدس بزنید</div>
+    <h2>در سشن تازه این را می‌داند؟</h2>
+<div class="demo" id="g1" aria-label="بازی: در سشن تازه می‌داند یا نه"></div><p class="small muted" style="margin-top:10px">فرض: در اپ Claude یا ChatGPT گفتگوی تازه‌ای باز کرده‌اید. در تنظیمات هم گزینه‌ی حافظه روشن است؛ یعنی برنامه اجازه دارد از گفتگوهایتان یادداشت بردارد.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-place" data-nav="کجا بنویسم؟">
   <div class="wrap">
     <div class="kick">کجا بنویسم؟</div>
     <h2>چهار جا برای چهار جور اطلاعات</h2>
-<div class="desk"><div><i>۱</i><div><b>دستورالعمل: قاعده‌ای که همیشه لازم است</b><small>«مبلغ‌ها به تومان»، «جواب‌ها فارسی و کوتاه».<br>جایش: دستورالعمل شخصی، پروژه، یا فایل دستورالعمل.</small></div></div>
+<div class="desk"><div><i>۱</i><div><b>دستورالعمل <span class="en">Instructions</span>: قاعده‌ای که همیشه لازم است</b><small>«مبلغ‌ها به تومان»، «جواب‌ها فارسی و کوتاه».<br>جایش: تنظیمات اپ، تنظیمات پروژه، یا فایلی مثل <code dir="ltr">CLAUDE.md</code>. با پیام معمولی (پرامپت) فرق دارد: یک بار می‌نویسید و همیشه هست.</small></div></div>
 <div><i>۲</i><div><b>حافظه: شناخت کلی از شما</b><small>«کارشناس خریدم»، «نتیجه را اول می‌خواهم، دلیل را بعد».</small></div></div>
 <div><i>۳</i><div><b>فایل: واقعیت‌ها و تصمیم‌های یک کار</b><small>«بودجه ۴۸۰ میلیون بسته شد»، فهرست قیمت، صورت‌جلسه. هر جا عدد دقیق مهم است، فایل (درس ۱۶).</small></div></div>
 <div><i>۴</i><div><b>همین گفتگو: چیزی که فردا لازم نیست</b><small>«این پاراگراف را کوتاه‌تر کن.»</small></div></div></div>
   </div>
 </section>
 
-<section class="slide alt" id="s-game2" data-nav="بازی: کجا بنویسم؟">
+<section class="slide" id="s-game2" data-nav="بازی: کجا بنویسم؟">
   <div class="wrap">
     <div class="kick">اول حدس بزنید</div>
     <h2>این را کجا بنویسم؟</h2>
@@ -189,7 +222,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-ask" data-nav="کار با حافظه">
+<section class="slide alt" id="s-ask" data-nav="کار با حافظه">
   <div class="wrap">
     <div class="kick">کار با حافظه</div>
     <h2>صریح بگویید چه چیزی را نگه دارد</h2>
@@ -197,7 +230,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-bad">
+<section class="slide" id="s-bad">
   <div class="wrap">
     <div class="kick">کار با حافظه</div>
     <h2>حافظه‌ی کهنه جواب را کج می‌کند</h2>
@@ -205,7 +238,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-clean">
+<section class="slide alt" id="s-clean">
   <div class="wrap">
     <div class="kick">کار با حافظه</div>
     <h2>حافظه را ببینید، اصلاح کنید، پاک کنید</h2>
@@ -215,7 +248,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-temp">
+<section class="slide" id="s-temp">
   <div class="wrap">
     <div class="kick">کار با حافظه</div>
     <h2>وقتی نمی‌خواهید چیزی به یاد بماند</h2>
@@ -224,9 +257,9 @@
   </div>
 </section>
 
-<section class="slide" id="s-new" data-nav="سشن تازه یا ادامه؟">
+<section class="slide alt" id="s-new" data-nav="سشن تازه یا ادامه؟">
   <div class="wrap">
-    <div class="kick">سشن تازه یا ادامه؟ · ۱ از ۲</div>
+    <div class="kick">سشن تازه یا ادامه؟ · ۱ از ۴</div>
     <h2>چهار وقتی که سشن تازه بهتر است</h2>
 <div class="desk"><div><i>۱</i><div><b>موضوع عوض شده</b><small>قرارداد تمام شد و حالا می‌خواهید آگهی استخدام بنویسید. متن قرارداد فقط جای میز را می‌گیرد.</small></div></div>
 <div><i>۲</i><div><b>گفتگو به بیراهه رفته</b><small>یک اشتباه را دو بار تذکر داده‌اید و باز تکرار شده است. حرف‌های غلط قبلی هنوز روی میزند و مدل با هر پیام دوباره می‌خواندشان.</small></div></div>
@@ -235,15 +268,38 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-stay">
+<section class="slide" id="s-stay">
   <div class="wrap">
-    <div class="kick">سشن تازه یا ادامه؟ · ۲ از ۲</div>
+<div class="kick">سشن تازه یا ادامه؟ · ۲ از ۴</div>
     <h2>کی در همین سشن بمانیم؟</h2>
-<p class="lead">سشن تازه همیشه بهتر نیست. اگر مدل برای قدم بعدی به <b>جزئیات</b> همین گفتگو نیاز دارد و هنوز خوب جواب می‌دهد، بمانید.</p><ul class="goals"><li><span>دارید همان متن را پاراگراف‌به‌پاراگراف اصلاح می‌کنید.</span></li><li><span>پرسش بعدی درباره‌ی همان جوابی است که الان گرفته‌اید.</span></li><li><span>توضیح دوباره‌ی وضعیت، از خود کار بیشتر طول می‌کشد.</span></li></ul><div class="note"><b>یک آزمون ساده</b>اگر همکار تازه‌ای این کار را تحویل بگیرد، یک صفحه توضیح برایش بس است؟ اگر بله، سشن تازه با همان یک صفحه. اگر نه، بمانید.</div><p class="small muted" style="margin-top:12px">راه سومی هم هست: فشرده کردن همین گفتگو (درس ۱۲). اندازه‌ی مناسب یک سشن هم موضوع درس ۱۸ است.</p>
+<p class="lead">سشن تازه همیشه بهتر نیست. اگر قدم بعدی به <b>جزئیات</b> همین گفتگو نیاز دارد و مدل هنوز خوب جواب می‌دهد، بمانید. سه نشانه:</p>
+<div class="desk"><div><i>۱</i><div><b>هنوز روی همان متن کار می‌کنید</b><small>نامه‌ای را با هم نوشته‌اید و حالا می‌گویید «پاراگراف دوم را نرم‌تر کن». مدل باید همان نامه و اصلاح‌های قبلی را ببیند.</small></div></div>
+<div><i>۲</i><div><b>پرسش بعدی درباره‌ی همان جواب است</b><small>«چرا گزینه‌ی دوم را رد کردی؟» در گفتگوی تازه، مدل اصلاً نمی‌داند گزینه‌ی دوم چه بود.</small></div></div>
+<div><i>۳</i><div><b>تعریف کردن ماجرا از انجام کار بیشتر وقت می‌برد</b><small>بیست پیام درباره‌ی چیدمان یک جدول حرف زده‌اید و فقط مانده عنوانش عوض شود. این کار ده ثانیه است، ولی توضیح دوباره‌ی جدول برای گفتگوی تازه پنج دقیقه.</small></div></div></div>
   </div>
 </section>
 
-<section class="slide" id="s-game3" data-nav="بازی: تازه یا ادامه؟">
+<section class="slide alt" id="s-stay2">
+  <div class="wrap">
+    <div class="kick">سشن تازه یا ادامه؟ · ۳ از ۴</div>
+    <h2>یک کار، از شروع تا پایان</h2>
+<p class="lead">خرید لپ‌تاپ برای تیم فروش را دنبال کنید. در هر قدم، بمانیم یا سشن تازه؟</p><table class="cmp"><thead><tr><th>قدم بعدی</th><th>تصمیم</th><th>چرا</th></tr></thead><tbody><tr><td>سه پیشنهاد را مقایسه کرده و می‌پرسید «اگر ۸۰ دستگاه بخریم چه؟»</td><td><b>بمانید</b></td><td>پیشنهادها و حساب‌ها همین‌جا روی میزند.</td></tr>
+<tr><td>فروشنده انتخاب شد و نوبت نوشتن قرارداد است</td><td><b>سشن تازه، با یادداشت</b></td><td>مرحله عوض شده. نتیجه لازم است، نه بحث‌ها.</td></tr>
+<tr><td>وسط قرارداد، می‌خواهید بند ۴ با بند ۲ هماهنگ شود</td><td><b>بمانید</b></td><td>مدل باید هر دو بند را ببیند.</td></tr>
+<tr><td>وسط قرارداد، یادتان می‌افتد متن تبریک تولد همکارتان را بنویسید</td><td><b>سشن تازه</b></td><td>ربطی به قرارداد ندارد. بعد به همین سشن برگردید.</td></tr>
+<tr><td>مدل برای بار سوم نام فروشنده را اشتباه می‌نویسد</td><td><b>سشن تازه، با یادداشت</b></td><td>گفتگو پر از نمونه‌ی غلط شده است.</td></tr></tbody></table><p class="small muted" style="margin-top:12px">«یادداشت» همان یادداشت تحویل است که کمی جلوتر می‌سازیم.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-stay3">
+  <div class="wrap">
+    <div class="kick">سشن تازه یا ادامه؟ · ۴ از ۴</div>
+    <h2>اگر مردد بودید: آزمون همکار تازه</h2>
+<p class="lead">فرض کنید ادامه‌ی این کار را به همکاری می‌سپارید که گفتگو را ندیده است. از خودتان بپرسید: <b>با یک صفحه توضیح، می‌تواند کار را ادامه بدهد؟</b></p><div class="mapr"><div><b>بله، یک صفحه بس است</b><small>«فروشنده‌ی الف انتخاب شد، سقف بودجه ۴۸۰ میلیون است، قرارداد را بنویس.» همین چند خط را به سشن تازه بدهید. میز خلوت‌تر است و چیزی کم ندارید.</small></div><div><b>نه، باید همه‌چیز را ببیند</b><small>«متن را تا اینجا با هم جمله‌به‌جمله تغییر داده‌ایم و دلیل هر تغییر مهم است.» در همین سشن بمانید.</small></div></div><div class="note"><b>چرا این آزمون جواب می‌دهد؟</b>سشن تازه دقیقاً مثل همان همکار است: باهوش، ولی بی‌خبر از گفتگوی قبلی.</div><p class="small muted">راه سومی هم هست: فشرده کردن همین گفتگو (درس ۱۲). اندازه‌ی مناسب یک سشن هم موضوع درس ۱۸ است.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-game3" data-nav="بازی: تازه یا ادامه؟">
   <div class="wrap">
     <div class="kick">اول حدس بزنید</div>
     <h2>سشن تازه یا ادامه؟</h2>
@@ -251,19 +307,20 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-hand" data-nav="تحویل کار">
+<section class="slide" id="s-hand" data-nav="تحویل کار">
   <div class="wrap">
     <div class="kick">تحویل کار · ۱ از ۳</div>
     <h2>پیش از رفتن، یادداشت تحویل بگیرید</h2>
-<p class="lead">پرستارها آخر شیفت، وضعیت بیمار را برای نفر بعد می‌نویسند. شما هم از مدل بخواهید برای سشن بعدی <b>یادداشت تحویل</b> <span class="en">Handoff Note</span> بنویسد.</p><div class="ask good">می‌خواهم این کار را در یک گفتگوی تازه ادامه بدهم که از این گفتگو هیچ خبری ندارد. یک یادداشت تحویل بنویس، حداکثر یک صفحه:<br>۱. هدف کار<br>۲. تصمیم‌های قطعی، با دلیل هر کدام<br>۳. راه‌هایی که رد کردیم، و چرا<br>۴. وضعیت الان و قدم بعدی<br>۵. پرسش‌های باز<br>عددها، تاریخ‌ها و نام فایل‌ها را دقیق بیاور. اگر از چیزی مطمئن نیستی، بنویس «نامطمئن».</div>
+<p class="lead">پرستارها آخر شیفت، وضعیت بیمار را برای نفر بعد می‌نویسند. شما هم از مدل بخواهید برای سشن بعدی <b>یادداشت تحویل</b> <span class="en">Handoff Note</span> بنویسد.</p><div class="ask good">می‌خواهم این کار را در یک گفتگوی تازه ادامه بدهم که از این گفتگو هیچ خبری ندارد. یک یادداشت تحویل بنویس، حداکثر یک صفحه:<br>۱. هدف کار<br>۲. تصمیم‌های قطعی، با دلیل هر کدام<br>۳. راه‌هایی که رد کردیم، و چرا<br>۴. وضعیت الان و قدم بعدی<br>۵. پرسش‌های باز<br>عددها، تاریخ‌ها و نام فایل‌ها را دقیق بیاور. اگر از چیزی مطمئن نیستی، بنویس «نامطمئن».<br>نتیجه را در فایلی به نام <span dir="ltr">handoff-laptops.md</span> بده.</div>
   </div>
 </section>
 
-<section class="slide" id="s-hand2">
+<section class="slide alt" id="s-hand2">
   <div class="wrap">
     <div class="kick">تحویل کار · ۲ از ۳</div>
     <h2>یادداشت خوب چه شکلی است؟</h2>
-<div class="raw note11">هدف: خرید ۱۲ لپ‌تاپ برای تیم فروش، تحویل تا ۲۰ بهمن.
+<p class="lead">مدل با پرامپت اسلاید قبل، چنین فایلی می‌سازد:</p>
+<div class="fwin"><div class="fbar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 2h8l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5M9 12h7M9 16h7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><b dir="ltr">handoff-laptops.md</b><span>فایل متنی، Markdown</span></div><div class="raw note11">هدف: خرید ۱۲ لپ‌تاپ برای تیم فروش، تحویل تا ۲۰ بهمن.
 
 تصمیم‌های قطعی:
 - سقف بودجه ۴۸۰ میلیون تومان (مصوبه‌ی مدیر مالی).
@@ -271,24 +328,24 @@
 
 رد شد: فروشنده‌ی ب؛ گارانتی فقط شش ماه بود.
 
-وضعیت: دو پیش‌فاکتور رسیده؛ فایل quotes.xlsx.
+وضعیت: دو پیش‌فاکتور رسیده؛ فایل <bdi>quotes.xlsx</bdi>.
 قدم بعدی: مقایسه‌ی قیمت نهایی با هزینه‌ی ارسال.
 
-باز: پرداخت دو مرحله‌ای ممکن است؟ (نامطمئن)</div><div class="note"><b>چرا «راه‌های ردشده» مهم است؟</b>اگر نباشد، سشن تازه با اطمینان همان فروشنده‌ی ب را پیشنهاد می‌دهد و باید بحث را از اول تکرار کنید.</div>
+باز: پرداخت دو مرحله‌ای ممکن است؟ (نامطمئن)</div></div><div class="note"><b>چرا «راه‌های ردشده» مهم است؟</b>اگر نباشد، سشن تازه با اطمینان همان فروشنده‌ی ب را پیشنهاد می‌دهد و باید بحث را از اول تکرار کنید.</div>
   </div>
 </section>
 
-<section class="slide alt" id="s-hand3">
+<section class="slide" id="s-hand3">
   <div class="wrap">
     <div class="kick">تحویل کار · ۳ از ۳</div>
     <h2>یادداشت را بخوانید، بعد ببرید</h2>
 <ol class="todo"><li><div><b>خودتان بخوانید و غلط‌ها را درست کنید</b><br><span class="muted">اشتباهی که در یادداشت بماند، در سشن تازه «واقعیت» حساب می‌شود.</span></div></li>
-<li><div><b>در یک فایل ذخیره کنید</b><br><span class="muted">فردا هم لازمتان می‌شود، و همکارتان هم می‌تواند از آن استفاده کند.</span></div></li>
-<li><div><b>سشن تازه را با همان یادداشت شروع کنید</b><br><span class="muted">فایل‌های لازم را هم دوباره پیوست کنید.</span></div></li></ol><div class="ask good">این یادداشت تحویل کار قبلی است. اول در سه جمله بگو وضعیت را چه فهمیدی و چه چیزی کم است. هنوز کاری شروع نکن.<br><br>[متن یادداشت]</div>
+<li><div><b>فایل را کنار بقیه‌ی فایل‌های کار نگه دارید</b><br><span class="muted">اگر برنامه فایل نساخت، متن را در یک فایل ساده ذخیره کنید. فردا هم لازمتان می‌شود، و همکارتان هم می‌تواند از آن استفاده کند.</span></div></li>
+<li><div><b>سشن تازه را با همان یادداشت شروع کنید</b><br><span class="muted">فایل‌های لازم را هم دوباره پیوست کنید.</span></div></li></ol><div class="ask good">این یادداشت تحویل کار قبلی است. اول در سه جمله بگو وضعیت را چه فهمیدی و چه چیزی کم است. هنوز کاری شروع نکن.<br><br>[پیوست: <span dir="ltr">handoff-laptops.md</span>]</div>
   </div>
 </section>
 
-<section class="slide" id="s-cmds" data-nav="دستورها">
+<section class="slide alt" id="s-cmds" data-nav="دستورها">
   <div class="wrap">
     <div class="kick">در هر ابزار</div>
     <h2>سشن تازه باز کنیم، یا قبلی را ادامه بدهیم</h2>
@@ -299,7 +356,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-do" data-nav="از فردا">
+<section class="slide" id="s-do" data-nav="از فردا">
   <div class="wrap">
     <div class="kick">از فردا</div>
     <h2>چهار عادت</h2>
@@ -310,35 +367,35 @@
   </div>
 </section>
 
-<section class="slide" id="s-quiz" data-nav="آزمونک">
+<section class="slide alt" id="s-quiz" data-nav="آزمونک">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۱ از ۴</div>
 <div class="quiz"><div class="q" data-a="2"><b>مدل در گفتگوی تازه شغل شما را می‌داند. چه اتفاقی افتاده؟</b><div class="opts"><button class="o" type="button">مدل در گفتگوهای قبلی از شما یاد گرفته و عوض شده است</button><button class="o" type="button">مدل همه‌ی گفتگوهای قبلی را دوباره خوانده است</button><button class="o" type="button">برنامه یادداشتی را که قبلاً نوشته بود، روی میز گذاشته است</button></div><div class="fb">مدل ثابت می‌ماند. حافظه یادداشتی است که هارنس نگه می‌دارد و در گفتگوی تازه به مدل می‌دهد.</div></div></div>
   </div>
 </section>
 
-<section class="slide alt" id="s-quiz2">
+<section class="slide" id="s-quiz2">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۲ از ۴</div>
 <div class="quiz"><div class="q" data-a="1"><b>سقف بودجه‌ی یک خرید را قطعی کرده‌اید و سه هفته با آن کار دارید. کجا بنویسیدش؟</b><div class="opts"><button class="o" type="button">در گفتگو بگویید؛ حافظه خودش نگه می‌دارد</button><button class="o" type="button">در فایل همان کار، و فایل را به هر سشن بدهید</button><button class="o" type="button">در دستورالعمل شخصی، تا همه‌جا بیاید</button></div><div class="fb">حافظه ممکن است عدد را جا بیندازد یا کهنه‌اش را بیاورد. دستورالعمل شخصی هم در گفتگوهای نامربوط می‌آید.</div></div></div>
   </div>
 </section>
 
-<section class="slide" id="s-quiz3">
+<section class="slide alt" id="s-quiz3">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۳ از ۴</div>
 <div class="quiz"><div class="q" data-a="0"><b>مدل برای بار سوم همان اشتباه را تکرار می‌کند. بهترین قدم بعدی؟</b><div class="opts"><button class="o" type="button">یادداشت تحویل بگیرید، اصلاحش کنید و در سشن تازه ادامه بدهید</button><button class="o" type="button">همان تذکر را با لحن محکم‌تر تکرار کنید</button><button class="o" type="button">حافظه را کامل پاک کنید</button></div><div class="fb">تلاش‌های غلط هنوز روی میزند. سشن تازه با یادداشت اصلاح‌شده، کار را بدون آن‌ها ادامه می‌دهد.</div></div></div>
   </div>
 </section>
 
-<section class="slide alt" id="s-quiz4">
+<section class="slide" id="s-quiz4">
   <div class="wrap">
     <div class="kick">آزمونک · پرسش ۴ از ۴</div>
 <div class="quiz"><div class="q" data-a="1"><b>گفتگویی را پاک کرده‌اید، ولی مدل هنوز چیزی از آن می‌داند. چرا؟</b><div class="opts"><button class="o" type="button">مدل با آن گفتگو آموزش دیده است</button><button class="o" type="button">یادداشت حافظه جدا ذخیره شده و باید جدا پاک شود</button><button class="o" type="button">پاک کردن گفتگو یک روز طول می‌کشد</button></div><div class="fb">حافظه از گفتگو جداست. صفحه‌ی حافظه در تنظیمات را باز کنید و همان یادداشت را حذف کنید.</div></div></div><p class="muted" style="margin-top:14px"><span class="score" id="score"></span></p>
   </div>
 </section>
 
-<section class="slide" id="s-words" data-nav="واژه‌نامه">
+<section class="slide alt" id="s-words" data-nav="واژه‌نامه">
   <div class="wrap">
     <div class="kick">واژه‌نامه · ۱ از ۲</div>
     <h2>واژه‌های این درس</h2>
@@ -346,7 +403,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-words2">
+<section class="slide" id="s-words2">
   <div class="wrap">
     <div class="kick">واژه‌نامه · ۲ از ۲</div>
     <h2>واژه‌های این درس</h2>
@@ -354,7 +411,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-more" data-nav="مطالعه‌ی بیشتر">
+<section class="slide alt" id="s-more" data-nav="مطالعه‌ی بیشتر">
   <div class="wrap">
     <div class="kick">برای مطالعه‌ی بیشتر</div>
     <h2>اگر خواستید عمیق‌تر شوید</h2>
@@ -365,7 +422,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-next" data-nav="پایان درس">
+<section class="slide" id="s-next" data-nav="پایان درس">
   <div class="wrap">
     <div class="kick">پایان درس ۱۱</div>
     <h2>خلاصه در یک جمله</h2>
@@ -390,7 +447,7 @@
   <button class="btn main" id="pnext" type="button">بعدی</button>
 </div>
 
-<script src="../assets/site.js?v=20261228b"></script>
+<script src="../assets/site.js?v=20261228c"></script>
 <script>
 {
   const fa = window.COURSE.fa;
@@ -424,7 +481,7 @@
   game("g1", [
     { t: "دستورالعمل شخصی‌تان: «مبلغ‌ها را به تومان بنویس».", a: "y", w: "دستورالعمل شخصی در هر گفتگوی تازه به مدل داده می‌شود." },
     { t: "عدد ردیف ۴۲ در فایل اکسلی که دیروز در گفتگوی دیگری پیوست کردید.", a: "n", w: "پیوست روی میز همان گفتگو بود. فایل را دوباره بدهید." },
-    { t: "اینکه کارشناس خرید هستید؛ بارها در گفتگوها گفته‌اید.", a: "m", w: "از همان چیزهایی است که حافظه معمولاً نگه می‌دارد، ولی تضمینی نیست. صفحه‌ی حافظه را ببینید." },
+    { t: "شغل شما. در سه گفتگوی قبلی نوشته بودید «من کارشناس خرید هستم».", a: "m", w: "برنامه معمولاً چنین چیزی را یادداشت می‌کند، ولی قاعده‌ی ثابتی ندارد که بعد از چند بار گفتن حتماً ذخیره شود. برای اطمینان، در Settings صفحه‌ی حافظه را باز کنید (دو اسلاید قبل)، یا صریح بگویید «این را به حافظه بسپار»." },
     { t: "دلیل دقیق رد کردن فروشنده‌ی ب در گفتگوی هفته‌ی پیش.", a: "m", w: "شاید یادداشت یا جستجوی گفتگوها تکه‌ای از آن را بیاورد. برای تصمیم مهم به این «شاید» تکیه نکنید؛ در فایل بنویسید." },
     { t: "گفتگویی که دیروز در حالت ناشناس یا موقت داشتید.", a: "n", w: "این حالت برای همین ساخته شده: چیزی به حافظه اضافه نمی‌کند و در فهرست هم نمی‌ماند." }
   ], [["y", "می‌داند"], ["m", "شاید"], ["n", "نمی‌داند"]], "gopts g3");

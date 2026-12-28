@@ -461,6 +461,17 @@ main .demo .why b.tg{font-size:13.5px}
 .lg-antigravity{--l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M21.751 22.607c1.34 1.005 3.35.335 1.508-1.508C17.73 15.74 18.904 1 12.037 1 5.17 1 6.342 15.74.815 21.1c-2.01 2.009.167 2.511 1.507 1.506 5.192-3.517 4.857-9.714 9.715-9.714 4.857 0 4.522 6.197 9.714 9.715z'/%3E%3C/svg%3E")}
 main .demo .ptask{min-height:3.4em}
 main h1,main h2{text-wrap:balance}
+/* text inside tables, boxes and the glossary: close to the body size, and it grows with it in presentation mode */
+main table.cmp{font-size:.96em}
+main table.cmp th{font-size:.88em}
+main .desk small,main .mapr small,main .lvls small,main .lvls .ex,main .sus small,main .grid2 small,main .offers button small,main .path small,main .waits small,main .br small,main .nums small,main .hub .p small{font-size:.92em}
+main .more small,main .gl summary{font-size:.86em}
+main .gl p,main .gl details{font-size:.94em}
+main .gl details p{font-size:1em}
+main .gl i{font-size:.95em;font-weight:600}
+main .ask,main .composer .ctext{font-size:.94em}
+main .ask .composer .ctext{font-size:1em}
+main .slide .wrap .small{font-size:.86em}
 @media(max-width:480px){main table.cmp{font-size:13.5px}main table.cmp th,main table.cmp td{padding:8px 5px}}
 
 /* A prompt, shown the way it looks in an app's message box. site.js adds the buttons. */
