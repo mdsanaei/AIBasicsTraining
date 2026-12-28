@@ -326,6 +326,10 @@ body.present .pbar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:3
 .pbar .track i{display:block;height:100%;background:var(--yellow);transition:width .2s}
 .pbar .btn{min-height:40px;padding:0 14px;font-size:14px}
 .pbar #pexit{gap:.3em}
+.pbar .tolesson{gap:.6em;max-width:min(46vw,460px);white-space:nowrap}
+.pbar .tolesson span{flex:none}
+.pbar .tolesson .lt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+@media(max-width:800px){.pbar .tolesson .lt{display:none}}
 
 /* Persian body text is justified */
 main p,main li,.lead{text-align:justify;text-justify:inter-word}

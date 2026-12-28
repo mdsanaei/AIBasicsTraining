@@ -96,12 +96,16 @@ window.COURSE = (function () {
 
   // Prev / next lessons
   const i = C.all.findIndex(l => l.id === id);
+  // the nearest lesson in that direction that is already built; the ones still to come are skipped
+  const built = d => { for (let k = i + d; C.all[k]; k += d) if (C.all[k].file) return C.all[k]; return null; };
   const pn = document.getElementById("pn");
   if (pn && i >= 0) {
     const cell = (l, cls, label) => !l ? "<span></span>" : l.file
       ? `<a class="${cls}" href="../${l.file}"><small>${label}</small><b>درس ${fa(+l.id)}: ${l.t}</b></a>`
       : `<div class="${cls}"><small>${label} · به‌زودی</small><b>درس ${fa(+l.id)}: ${l.t}</b></div>`;
-    pn.innerHTML = cell(C.all[i - 1], "pv", "درس قبلی") + cell(C.all[i + 1], "nx", "درس بعدی");
+    pn.innerHTML = cell(built(-1), "pv", "درس قبلی") + cell(built(1), "nx", "درس بعدی");
+    const skip = C.all.slice(i + 1).findIndex(l => l.file);
+    if (skip > 0) pn.insertAdjacentHTML("afterend", `<p class="small muted">${skip === 1 ? `درس ${fa(+C.all[i + 1].id)} هنوز آماده نیست` : `درس‌های ${fa(+C.all[i + 1].id)} تا ${fa(+C.all[i + skip].id)} هنوز آماده نیستند`}؛ «بعدی» شما را به درس ${fa(+C.all[i + 1 + skip].id)} می‌برد.</p>`);
   }
 
   // Done marker
@@ -134,7 +138,7 @@ window.COURSE = (function () {
 
   // Side menu: the lesson's sections, beside the text and beside the slides
   const S = window.AIB.store, SIDE = "aib-side-v1", GO = "aib-go-v1", MODE = "aib-mode-v1";
-  const L = C.all[i], prevL = C.all[i - 1], nextL = C.all[i + 1];
+  const L = C.all[i], prevL = built(-1), nextL = built(1);
   const pbar = document.querySelector(".pbar");
   // sections = slides with data-nav; the slides after one belong to it
   const secs = [];
@@ -190,17 +194,22 @@ window.COURSE = (function () {
   let cur = 0;
   const cnt = document.getElementById("pcnt"), bar = document.getElementById("ptrack");
   const nextB = document.getElementById("pnext"), prevB = document.getElementById("pprev");
+  // On the last slide the button names the lesson it opens, so the change of lesson is no surprise.
+  const paintNext = () => {
+    if (!nextB) return;
+    const out = cur === slides.length - 1;
+    nextB.classList.toggle("tolesson", out && !!nextL);
+    nextB.title = !out ? "" : nextL ? `رفتن به درس ${fa(+nextL.id)}: ${nextL.t}` : "این آخرین درس است";
+    if (out && nextL) nextB.innerHTML = `<span>درس بعدی: ${fa(+nextL.id)}</span><span class="lt">${nextL.t}</span>`;
+    else nextB.textContent = out ? "پایان؛ فهرست درس‌ها" : "بعدی";
+  };
   const show = n => {
     cur = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach((s, k) => s.classList.toggle("on", k === cur));
     if (cnt) cnt.textContent = `${fa(cur + 1)} از ${fa(slides.length)}`;
     if (bar) bar.style.width = ((cur + 1) / slides.length * 100) + "%";
-    const last = cur === slides.length - 1, nx = nextL && nextL.file, pv = prevL && prevL.file;
-    if (nextB) {
-      nextB.textContent = !last ? "بعدی" : nx ? `درس ${fa(+nextL.id)}` : "فهرست درس‌ها";
-      nextB.title = !last ? "" : nx ? `رفتن به درس ${fa(+nextL.id)}: ${nextL.t}` : "درس بعدی هنوز آماده نیست";
-    }
-    if (prevB) { prevB.textContent = cur || !pv ? "قبلی" : `درس ${fa(+prevL.id)}`; prevB.disabled = !cur && !pv; }
+    paintNext();
+    if (prevB) { prevB.textContent = cur || !prevL ? "قبلی" : `درس ${fa(+prevL.id)}`; prevB.disabled = !cur && !prevL; }
     mark(cur);
     pin(); label();
     window.scrollTo(0, 0);
@@ -235,8 +244,8 @@ window.COURSE = (function () {
   const rewind = d => { for (let k = 0, b; k < 60 && (b = inner(d)); k++) press(b); };
   const label = () => {
     if (!nextB || !slides[cur].querySelector(NX + ",.ptabs")) return;
-    if (inner(1)) { nextB.textContent = slides[cur].querySelector(NX) ? "مورد بعدی" : "بعدی"; nextB.title = ""; }
-    else if (cur < slides.length - 1) nextB.textContent = "بعدی";
+    if (inner(1)) { nextB.classList.remove("tolesson"); nextB.textContent = slides[cur].querySelector(NX) ? "مورد بعدی" : "بعدی"; nextB.title = ""; }
+    else paintNext();
     if (prevB) prevB.textContent = inner(-1) && slides[cur].querySelector(PV) ? "مورد قبلی" : "قبلی";
   };
   document.addEventListener("click", () => { if (body.classList.contains("present")) label(); });
@@ -248,8 +257,8 @@ window.COURSE = (function () {
   const step = d => {
     const b = inner(d);
     if (b) { press(b); label(); return; }
-    if (d > 0 && cur === slides.length - 1) { if (nextL && nextL.file) goLesson(nextL, "first"); else location.href = "../index.html#toc"; }
-    else if (d < 0 && cur === 0) { if (prevL && prevL.file) goLesson(prevL, "last"); }
+    if (d > 0 && cur === slides.length - 1) { if (nextL) goLesson(nextL, "first"); else location.href = "../index.html#toc"; }
+    else if (d < 0 && cur === 0) { if (prevL) goLesson(prevL, "last"); }
     else {
       show(cur + d);
       if (slides[cur].querySelector(NX + ",.ptabs")) { rewind(-d); pin(); label(); }
