@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درس ۱۲: مدیریت زمینه و Compact</title>
+<meta name="claude:search" content="Lesson 12 of a Persian AI fundamentals course: managing the context window. What compaction is, what survives a summary and what gets lost, steering /compact, saving facts to a file first, automatic compaction, editing an earlier message, partial summaries with /rewind, branching, side questions with /btw, and choosing between continuing, editing, compacting and starting fresh in Claude, ChatGPT, Codex and Antigravity. Simulation, games, quiz and glossary.">
+<link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=20261228d">
+<script src="../assets/look.js?v=20261228d"></script>
+<style>
+.ptask{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 4px}
+.yn button,.gopts button{border-radius:12px;padding:12px 10px;background:var(--panel);border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;color:inherit;line-height:1.5}
+.yn button:disabled,.gopts button:disabled{cursor:default}
+.yn .best,.gopts .best{background:color-mix(in srgb,var(--ok) 16%,var(--bg));border-color:var(--ok)}
+.yn .miss,.gopts .miss{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border-color:var(--bad)}
+.gopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:600px){.gopts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.why{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel);font-size:15px;line-height:1.8}
+.why b{display:block}
+.pnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ptabs{display:flex;flex-wrap:wrap;gap:6px}
+.ptabs button{min-height:40px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:14px;font-weight:700}
+.ptabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.desk{display:grid;gap:6px;margin-top:16px}
+.desk > div{display:grid;grid-template-columns:minmax(0,34px) minmax(0,1fr);gap:12px;align-items:start;padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.desk > div > i{font-style:normal;font-weight:700;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--panel2)}
+.desk > div.y > i{background:var(--yellow);color:var(--on-yellow)}
+.desk b{display:block}
+.desk small{display:block;color:var(--slate);font-size:14px;text-align:justify}
+.cmp{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.cmp th{font-size:13px;color:var(--slate)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.raw{white-space:pre-wrap;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:15.5px;line-height:1.9;margin-top:12px}
+.raw.note11{background:var(--panel);font-size:15px}
+.papers{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.papers span{padding:6px 12px;border-radius:10px;background:var(--panel2);font-size:14px;font-weight:700}
+.papers span.hot{background:var(--yellow);color:var(--on-yellow)}
+.papers span.off{background:none;border:1px dashed var(--slate);color:var(--slate);font-weight:500}
+.fwin{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px;box-shadow:0 6px 20px color-mix(in srgb,var(--ink) 12%,transparent)}
+.fbar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.fbar b{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.fbar span{margin-inline-start:auto;color:var(--slate);font-size:.84em}
+.fwin .raw.note11{margin:0;border:0;border-radius:0;background:var(--bg);font-size:.92em;line-height:1.75}
+.br{margin-top:16px;display:grid;gap:10px}
+.br .two{gap:12px}
+.br .c,.br .old,.br .new{border-radius:14px;padding:12px 16px;background:var(--bg);border:1px solid var(--line)}
+.br .c{text-align:center;font-weight:700}
+.br small{display:block;color:var(--slate)}
+.br .old{border-style:dashed}
+.br .new{border:2px solid var(--ink)}
+.tl{display:grid;gap:6px;margin-top:16px}
+.tl div{border-radius:10px;padding:9px 14px;background:var(--bg);border:1px solid var(--line)}
+.tl .cut{background:var(--yellow);color:var(--on-yellow);border-color:transparent;font-weight:700}
+.tl .gone{border-style:dashed;color:var(--slate)}
+</style>
+</head>
+<body data-lesson="12">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i>ه</i>خودآموز کاربردی هوش مصنوعی</a>
+    <span class="sp"></span>
+    <button class="btn" data-present type="button">حالت ارائه</button>
+  </div>
+</header>
+
+<main>
+<section class="slide" id="s-intro" data-nav="شروع">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="../index.html#ch4">فصل ۴: کار روزمره</a><span>·</span><span>درس ۱۲ از ۳۴</span></div>
+      <h1 style="margin-top:12px">گفتگو طولانی شده؛ ادامه بدهم، خلاصه‌اش کنم یا از نو شروع کنم؟</h1>
+      <p class="lead">از صبح با مدل روی یک قرارداد کار کرده‌اید و کم‌کم جواب‌ها کندتر و پرت‌تر می‌شود. این درس راه‌های خلوت کردن میز مدل را نشان می‌دهد و می‌گوید هر کدام چه چیزی را نگه می‌دارد و چه چیزی را از بین می‌برد.</p>
+      <div class="meta"><span class="pill">حدود ۱۵ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز: درس ۵ و ۱۱</span></div>
+    </div>
+    <div class="key" style="margin-top:24px">پاسخ کوتاه این درس: اگر فقط جواب آخر بد بود، پیام خودتان را ویرایش کنید. اگر کار ادامه دارد ولی گفتگو سنگین شده، فشرده‌اش کنید. اگر کار عوض شده، گفتگوی تازه باز کنید. و پیش از هر خلاصه‌ای، عددها و تصمیم‌ها را در فایل بنویسید.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-goals">
+  <div class="wrap">
+    <div class="kick">در این درس</div>
+    <h2>پنج چیزی که یاد می‌گیرید</h2>
+<ul class="goals"><li><span>فشرده‌سازی یا Compact چیست و بعد از آن چه چیزی از یاد مدل می‌رود</span></li>
+<li><span>چطور بگویید چه چیزی حتماً در خلاصه بماند</span></li>
+<li><span>کی به‌جای فشرده کردن، پیام قبلی را ویرایش کنید</span></li>
+<li><span>چطور راه دومی را امتحان کنید، بی‌آنکه راه اول خراب شود</span></li>
+<li><span>چهار پرسش برای انتخاب راه درست</span></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-ways" data-nav="پنج راه">
+  <div class="wrap">
+    <div class="kick">پنج راه</div>
+    <h2>وقتی میز شلوغ شد، چه کارهایی می‌شود کرد؟</h2>
+<p class="lead">یادآوری درس ۵: مدل با هر پیام، همه‌ی گفتگو را از نو می‌خواند. هرچه گفتگو بلندتر شود، جواب کندتر و گران‌تر می‌شود و چیز مهم میان بقیه گم می‌شود. پنج راه دارید:</p><div class="desk"><div><i>۱</i><div><b>ادامه بدهید</b><small>اگر گفتگو هنوز کوتاه است و جواب‌ها خوب‌اند، کاری لازم نیست.</small></div></div>
+<div><i>۲</i><div><b>پیام قبلی را ویرایش کنید</b><small>جواب بد و همه‌ی پیام‌های بعدش از روی میز کنار می‌رود.</small></div></div>
+<div><i>۳</i><div><b>شاخه بسازید</b><small>از گفتگو یک کپی می‌گیرید و راه دیگری را در کپی امتحان می‌کنید.</small></div></div>
+<div><i>۴</i><div><b>فشرده کنید</b><small>گفتگو خلاصه می‌شود و خلاصه جای آن را می‌گیرد.</small></div></div>
+<div><i>۵</i><div><b>سشن تازه باز کنید</b><small>میز خالی می‌شود و فقط یادداشت تحویل را می‌برید (درس ۱۱).</small></div></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-compact" data-nav="فشرده‌سازی">
+  <div class="wrap">
+    <div class="kick">فشرده‌سازی · ۱ از ۴</div>
+    <h2>فشرده‌سازی یعنی خلاصه، به‌جای اصل گفتگو</h2>
+<p class="lead"><b>فشرده‌سازی</b> <span class="en">Compaction</span> یعنی برنامه از مدل می‌خواهد گفتگو را خلاصه کند، و از آن به بعد فقط همان خلاصه را روی میز می‌گذارد. در ابزارهای کار روی پوشه، با دستور <code dir="ltr">/compact</code> خودتان هم می‌توانید این کار را بکنید.</p><div class="mapr"><div><b>پیش از فشرده‌سازی</b><small>۶۰ پیام، سه پیوست، دو پیش‌نویس کنارگذاشته و همه‌ی «نه، منظورم این نبود»ها.</small></div>
+<div><b>بعد از فشرده‌سازی</b><small>یک یا دو صفحه خلاصه، و پیام‌های تازه‌ای که از اینجا به بعد می‌نویسید.</small></div></div><div class="note"><b>با فایل فشرده (Zip) اشتباه نشود</b>فایل Zip را که باز کنید، همه‌چیز عین اولش برمی‌گردد. اینجا چیزی که در خلاصه نیامده، دیگر جلوی مدل نیست.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-lost">
+  <div class="wrap">
+    <div class="kick">فشرده‌سازی · ۲ از ۴</div>
+    <h2>چه چیزی در خلاصه می‌ماند و چه چیزی جا می‌ماند؟</h2>
+<table class="cmp"><thead><tr><th>معمولاً می‌ماند</th><th>به‌راحتی جا می‌ماند</th></tr></thead><tbody><tr><td>هدف کار: «قرارداد اجاره‌ی انبار»</td><td>عدد دقیق: ودیعه ۶۰۰ میلیون بود یا ۶۵۰؟</td></tr>
+<tr><td>تصمیم‌های بزرگ: «انبار شورآباد انتخاب شد»</td><td>دلیل رد کردن گزینه‌های دیگر</td></tr>
+<tr><td>وضعیت الان: «بند ۷ مانده است»</td><td>شرط کوچکی که اول کار یک بار گفتید</td></tr>
+<tr><td></td><td>جمله‌بندی دقیق متنی که با هم نوشتید</td></tr></tbody></table><div class="note"><b>چه چیزی اصلاً آسیب نمی‌بیند؟</b>فایل‌های روی کامپیوتر و دستورالعمل شما. در Claude Code، فایل <code dir="ltr">CLAUDE.md</code> در پوشه‌ی اصلی پروژه بعد از فشرده‌سازی دوباره از روی دیسک خوانده می‌شود. قاعده‌ای که فقط در گفتگو گفته‌اید، این تضمین را ندارد.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-sim" data-nav="شبیه‌سازی: بعد از خلاصه">
+  <div class="wrap">
+    <div class="kick">شبیه‌سازی کنید</div>
+    <h2>یک پرسش، پیش و پس از فشرده‌سازی</h2>
+<div class="demo" aria-label="شبیه‌سازی یک پرسش پیش و پس از فشرده‌سازی"><div class="dh"><b>از صبح با مدل قرارداد اجاره‌ی انبار را می‌نویسید. در پیام ۱۲ ودیعه را ۶۰۰ میلیون بستید و در پیام ۲۰ انبار کهریزک را رد کردید. حالا در پیام ۶۰ می‌پرسید:</b><span class="small muted">نمایشی</span></div><div class="composer"><div class="ctext">ودیعه چقدر شد؟ و چرا کهریزک را رد کردیم؟</div></div><div class="ptabs" id="sT" role="group" aria-label="وضعیت گفتگو" style="margin-top:14px"></div><p class="cap">روی میز مدل:</p><div class="papers" id="sP" style="margin-top:0"></div><div class="chat"><div class="bub a" id="sA" aria-live="polite"></div></div><div class="why" id="sW"></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-focus" data-nav="محور خلاصه">
+  <div class="wrap">
+    <div class="kick">فشرده‌سازی · ۳ از ۴</div>
+    <h2>بگویید چه چیزی حتماً در خلاصه بماند</h2>
+<p class="lead">مدل نمی‌داند فردا کدام جزئیات به کارتان می‌آید؛ شما می‌دانید. در Claude Code و Antigravity می‌توانید جلوی دستور، توضیح بنویسید:</p><div class="ask bad"><bdi dir="ltr">/compact</bdi></div><div class="ask good"><bdi dir="ltr">/compact</bdi> این‌ها را دقیق نگه دار: مبلغ ودیعه و اجاره، دلیل رد شدن هر انبار، و متن نهایی بند ۷. بحث‌های مربوط به لحن را کنار بگذار.</div><div class="note"><b>در Codex چه؟</b>دستور <code dir="ltr">/compact</code> هست، ولی در راهنمایی که دیدیم حرفی از نوشتن توضیح جلوی آن نبود. راه اسلاید بعد در هر سه ابزار جواب می‌دهد.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-file">
+  <div class="wrap">
+    <div class="kick">فشرده‌سازی · ۴ از ۴</div>
+    <h2>راه مطمئن‌تر: اول فایل، بعد فشرده‌سازی</h2>
+<p class="lead">خلاصه را مدل می‌نویسد و ممکن است چیزی را جا بیندازد. فایل را می‌توانید بخوانید و اصلاح کنید، و با فشرده‌سازی هم عوض نمی‌شود. پس دو پیام بفرستید:</p><div class="ask" data-n="پیام اول">پیش از فشرده‌سازی، همه‌ی عددهای قطعی، تصمیم‌ها با دلیلشان، و کارهای مانده را در فایل <bdi dir="ltr">contract-notes.md</bdi> بنویس. چیزی را که مطمئن نیستی، با «نامطمئن» علامت بزن.</div><p style="margin-top:14px">فایل را باز کنید و نگاهی بیندازید. بعد:</p><div class="ask"><bdi dir="ltr">/compact</bdi></div><div class="note"><b>بعد از فشرده‌سازی</b>هر وقت به جزئیات نیاز شد، بنویسید «از <bdi dir="ltr">contract-notes.md</bdi> بخوان».</div>
+  </div>
+</section>
+
+<section class="slide" id="s-game1" data-nav="بازی: یادش می‌ماند؟">
+  <div class="wrap">
+    <div class="kick">اول حدس بزنید</div>
+    <h2>بعد از یک فشرده‌سازی ساده، می‌داند یا نه؟</h2>
+<div class="demo" id="g1" aria-label="بازی: بعد از فشرده‌سازی می‌داند یا نه"></div><p class="small muted" style="margin-top:12px">فرض: در Claude Code هستید و فقط <code dir="ltr">/compact</code> زده‌اید، بدون توضیح اضافه.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-auto" data-nav="خودکار یا دستی؟">
+  <div class="wrap">
+    <div class="kick">خودکار یا دستی؟</div>
+    <h2>اگر شما فشرده نکنید، برنامه می‌کند</h2>
+<p class="lead">ابزارهای کار روی پوشه وقتی میز نزدیک پر شدن است، خودشان گفتگو را فشرده می‌کنند. ایرادش زمان آن است: شاید درست وسط کار باشد و شما نگفته باشید چه چیزی مهم است.</p><div class="mapr"><div><b>زمان خوب برای فشرده کردن</b><small>پایان یک مرحله: انتخاب انبار تمام شد و نوبت نوشتن قرارداد است.</small></div>
+<div><b>زمان بد</b><small>وسط اصلاح یک بند، یا وقتی دنبال علت یک خطا می‌گردید و جزئیات هنوز لازم است.</small></div></div><div class="note"><b>زیاد هم فشرده نکنید</b>فشرده‌سازی رایگان نیست: مدل باید یک بار همه‌ی گفتگو را بخواند تا خلاصه‌اش کند. هر بار هم کمی از جزئیات کم می‌شود. گفتگوی کوتاهی را که خوب پیش می‌رود، دست نزنید.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-meter">
+  <div class="wrap">
+    <div class="kick">چقدر پر است؟</div>
+    <h2>میزان پر بودن میز را ببینید</h2>
+<table class="cmp"><thead><tr><th>ابزار</th><th>کجا ببینید</th></tr></thead><tbody><tr><td><b><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code</b></td><td>دستور <code dir="ltr">/context</code>؛ نشان می‌دهد هر چیز چقدر جا گرفته: گفتگو، ابزارها، فایل‌های دستورالعمل.</td></tr>
+<tr><td><b><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</b></td><td>دستور <code dir="ltr">/context</code> در خط فرمان.</td></tr>
+<tr><td><b><i class="lg lg-codex" aria-hidden="true"></i>Codex</b></td><td>دستور <code dir="ltr">/status</code>؛ مصرف توکن را کنار تنظیم‌های سشن می‌آورد.</td></tr>
+<tr><td><b><i class="lg lg-claude" aria-hidden="true"></i>Claude</b> و <b><i class="lg lg-openai" aria-hidden="true"></i>ChatGPT</b>، در گفتگو</td><td>عددی پیدا نکردیم. از نشانه‌ها بفهمید: دستور اول را فراموش می‌کند، نسخه‌ها را قاطی می‌کند، کند شده است (درس ۵).</td></tr></tbody></table><div class="note"><b>عدد جادویی وجود ندارد</b>هیچ درصدی نیست که بعد از آن حتماً باید فشرده کنید. اگر دو نشانه از نشانه‌های بالا را دیدید، یا یک مرحله تمام شد، وقتش است.</div><p class="small muted" style="margin-top:12px">از مستندات سه شرکت، دی ۱۴۰۵.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-chat" data-nav="در اپ گفتگو">
+  <div class="wrap">
+    <div class="kick">در اپ گفتگو</div>
+    <h2>در Claude و ChatGPT چه می‌شود؟</h2>
+<div class="mapr"><div><b><i class="lg lg-claude" aria-hidden="true"></i>Claude</b><small>در اشتراک پولی، اگر اجرای کد <span class="en np">Code Execution</span> روشن باشد، نزدیک سقف خودش پیام‌های قدیمی را خلاصه می‌کند. متن کامل برای شما می‌ماند.</small></div>
+<div><b><i class="lg lg-openai" aria-hidden="true"></i>ChatGPT</b><small>در راهنماهایی که دیدیم، دستور فشرده‌سازی نبود. اگر پنجره پر شود، باید گفتگوی تازه باز کنید (درس ۵).</small></div></div><p style="margin-top:14px">در هر دو، راهی که دست خودتان است یادداشت تحویل است: خلاصه را بگیرید، بخوانید، و در گفتگوی تازه بچسبانید. در عمل همان فشرده‌سازی است، با این فرق که خلاصه را خودتان دیده‌اید.</p><div class="ask good">می‌خواهم این کار را در گفتگوی تازه‌ای ادامه بدهم. هدف، تصمیم‌ها با دلیل، عددهای دقیق، گزینه‌های ردشده و قدم بعدی را در یک صفحه بنویس.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-edit" data-nav="ویرایش پیام">
+  <div class="wrap">
+    <div class="kick">ویرایش پیام قبلی</div>
+    <h2>خرابی تازه را خلاصه نکنید؛ برگردید</h2>
+<p class="lead">اگر جواب آخر به بیراهه رفت چون درخواستتان مبهم بود، فشرده‌سازی کمکی نمی‌کند: اشتباه هم وارد خلاصه می‌شود. پیام خودتان را ویرایش کنید تا جواب غلط از روی میز برود (درس ۶).</p><div class="ask bad" data-n="پیام سوم، زیر دو جواب غلط">باز هم نشد! گفتم بند فسخ را برای مستأجر بنویس، نه موجر.</div><div class="ask good" data-n="ویرایش همان پیام اول">بند فسخ را از نگاه مستأجر بنویس: مستأجر بتواند با دو ماه اعلام قبلی قرارداد را تمام کند و ودیعه را کامل پس بگیرد.</div><div class="note"><b>قاعده‌ی دو بار</b>اگر دو بار اصلاح کردید و نشد، بار سوم تذکر ندهید. راهنمای Claude Code هم همین را می‌گوید: چیزی را که یاد گرفتید در یک درخواست بهتر بنویسید و از گفتگوی پاک شروع کنید.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-partial">
+  <div class="wrap">
+    <div class="kick">فقط در Claude Code</div>
+    <h2>فقط بخشی از گفتگو را خلاصه کنید</h2>
+<p class="lead">گاهی اول گفتگو مهم است و فقط یک تکه‌اش شلوغ شده. دستور <code dir="ltr">/rewind</code> (درس ۱۰) جز برگشتن، دو گزینه‌ی دیگر هم دارد. یک پیام را انتخاب می‌کنید و بعد:</p><div class="mapr"><div><b>Summarize From Here</b><small>از آن پیام <b style="display:inline">به بعد</b> خلاصه می‌شود. مثال: قرارداد خوب پیش رفته و بیست پیام آخر صرف یک بحث فرعی شده است.</small></div>
+<div><b>Summarize Up To Here</b><small>تا آن پیام خلاصه می‌شود و <b style="display:inline">پیام‌های تازه‌تر</b> کامل می‌ماند. مثال: انتخاب انبار تمام شده و جزئیات قرارداد هنوز لازم است.</small></div></div><p style="margin-top:14px">خلاصه کردن، فایل‌های پوشه را عوض نمی‌کند.</p><p class="small muted" style="margin-top:12px">از راهنمای Claude Code، دی ۱۴۰۵. در Codex و Antigravity گزینه‌ی مشابهی پیدا نکردیم.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-branch" data-nav="شاخه">
+  <div class="wrap">
+    <div class="kick">شاخه <span class="en">Branch</span></div>
+    <h2>راه دوم را در یک کپی امتحان کنید</h2>
+<p class="lead">پیش‌نویس قرارداد خوب است، ولی می‌خواهید ببینید اگر اجاره دوساله باشد چه می‌شود. اگر همین‌جا بپرسید، دو نسخه قاطی می‌شود. از گفتگو شاخه بگیرید:</p><div class="br"><div class="c">گفتگو تا اینجا: انبار انتخاب شده و پیش‌نویس آماده است</div><div class="two"><div class="old"><b>گفتگوی اصلی</b><small>قرارداد یک‌ساله، دست‌نخورده می‌ماند.</small></div><div class="new"><b>شاخه</b><small>همه‌ی گفتگو را دارد و قرارداد دوساله را امتحان می‌کند.</small></div></div></div><div class="note"><b>شاخه میز را خلوت نمی‌کند</b>کپی به همان اندازه پر است. شاخه برای مقایسه‌ی دو راه است، نه برای سبک کردن گفتگو.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-branch2">
+  <div class="wrap">
+    <div class="kick">همین در هر ابزار</div>
+    <h2>شاخه را چطور بسازیم؟</h2>
+<table class="cmp"><thead><tr><th>ابزار</th><th>چطور</th></tr></thead><tbody><tr><td><b><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code</b></td><td>دستور <code dir="ltr">/branch</code>؛ به شاخه می‌روید و گفتگوی اصلی با <code dir="ltr">/resume</code> باز می‌شود.</td></tr>
+<tr><td><b><i class="lg lg-codex" aria-hidden="true"></i>Codex</b></td><td>دستور <code dir="ltr">/fork</code></td></tr>
+<tr><td><b><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</b></td><td>دستور <code dir="ltr">/fork</code> در خط فرمان؛ <code dir="ltr">/branch</code> هم همان کار را می‌کند.</td></tr>
+<tr><td><b><i class="lg lg-openai" aria-hidden="true"></i>ChatGPT</b></td><td>در نسخه‌ی وب، از منوی زیر جواب: Branch In New Chat</td></tr>
+<tr><td><b><i class="lg lg-claude" aria-hidden="true"></i>Claude</b></td><td>ویرایش پیام قبلی؛ با پیکان‌های زیر پیام به نسخه‌ی قبلی برمی‌گردید (درس ۶).</td></tr></tbody></table><div class="note"><b>فایل‌ها کپی نمی‌شوند</b>شاخه فقط از گفتگو کپی می‌گیرد. اگر هر دو گفتگو روی یک فایل کار کنند، روی کار هم می‌نویسند. در شاخه بگویید نسخه‌ی دوم را در فایل جدا بسازد.</div><p class="small muted" style="margin-top:12px">از مستندات سه شرکت، دی ۱۴۰۵.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-btw">
+  <div class="wrap">
+    <div class="kick">پیشگیری</div>
+    <h2>سؤال کناری را وارد گفتگو نکنید</h2>
+<p class="lead">وسط قرارداد می‌خواهید بدانید «اجاره‌بها» با «مال‌الاجاره» چه فرقی دارد. اگر عادی بپرسید، پرسش و جوابش تا آخر روی میز می‌ماند. دستور <code dir="ltr">/btw</code> جواب را می‌دهد، بی‌آنکه چیزی به گفتگوی اصلی اضافه کند.</p><div class="ask good"><bdi dir="ltr">/btw</bdi> فرق اجاره‌بها و مال‌الاجاره چیست؟</div><p style="margin-top:14px">این دستور در هر سه ابزار Claude Code، Codex و Antigravity هست؛ در Codex نام دیگرش <code dir="ltr">/side</code> است. حروف btw کوتاه‌شده‌ی By The Way است، یعنی «راستی».</p><div class="note"><b>در اپ گفتگو</b>برای سؤال نامربوط، یک گفتگوی جدا باز کنید و بعد به همین گفتگو برگردید.</div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-cmp" data-nav="مقایسه">
+  <div class="wrap">
+    <div class="kick">همه کنار هم</div>
+    <h2>هر راه چه چیزی را روی میز می‌گذارد؟</h2>
+<table class="cmp"><thead><tr><th>راه</th><th>روی میز چه می‌ماند</th><th>مناسب برای</th></tr></thead><tbody><tr><td><b>ویرایش</b></td><td>گفتگو تا پیش از آن پیام</td><td>درخواست مبهم و جواب بد تازه</td></tr>
+<tr><td><b>شاخه</b></td><td>همه‌ی گفتگو، در یک کپی</td><td>امتحان کردن راه دوم</td></tr>
+<tr><td><b>فشرده‌سازی</b></td><td>خلاصه‌ی گفتگو</td><td>ادامه‌ی همان کار، وقتی گفتگو سنگین شده</td></tr>
+<tr><td><b>سشن تازه</b></td><td>فقط یادداشتی که می‌برید</td><td>کار تازه، یا گفتگوی پر از اشتباه</td></tr></tbody></table><div class="key" style="margin-top:18px">فرق فشرده‌سازی و سشن تازه با یادداشت: در اولی خلاصه را مدل می‌نویسد و معمولاً آن را نمی‌خوانید؛ در دومی یادداشت را می‌خوانید و اصلاح می‌کنید.</div>
+  </div>
+</section>
+
+<section class="slide" id="s-decide" data-nav="چهار پرسش">
+  <div class="wrap">
+    <div class="kick">انتخاب کنید</div>
+    <h2>چهار پرسش، به همین ترتیب</h2>
+<ol class="todo"><li><div><b>کار بعدی به این گفتگو ربط دارد؟</b><br><span class="muted">نه: سشن تازه.</span></div></li>
+<li><div><b>فقط جواب آخر خراب شد؟</b><br><span class="muted">بله: پیام خودتان را ویرایش کنید.</span></div></li>
+<li><div><b>گفتگو پر از اشتباه تکراری است؟</b><br><span class="muted">بله: یادداشت تحویل بگیرید، اصلاحش کنید و سشن تازه باز کنید. فشرده‌سازی ممکن است اشتباه را هم با خودش ببرد.</span></div></li>
+<li><div><b>جواب‌ها کند شده یا یک مرحله تمام شده؟</b><br><span class="muted">بله: عددها را در فایل بنویسید و فشرده کنید.</span></div></li></ol><p style="margin-top:14px"><b>اگر جواب هیچ‌کدام شما را به کاری نرساند،</b> همین‌طور ادامه بدهید.</p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-game2" data-nav="بازی: کدام راه؟">
+  <div class="wrap">
+    <div class="kick">اول حدس بزنید</div>
+    <h2>اینجا کدام راه بهتر است؟</h2>
+<div class="demo" id="g2" aria-label="بازی: کدام راه بهتر است"></div>
+  </div>
+</section>
+
+<section class="slide" id="s-myth" data-nav="سه تصور غلط">
+  <div class="wrap">
+    <div class="kick">سه تصور غلط</div>
+    <h2>درباره‌ی فشرده‌سازی</h2>
+<div class="myths"><div class="myth"><div class="no"><s>متن گفتگو پاک می‌شود.</s></div><div class="ar" aria-hidden="true">←</div><div class="yes">فقط از روی میز مدل کنار می‌رود. در Claude Code متن اصلی در فایل سشن می‌ماند و در اپ Claude هم گفتگوی کامل را می‌بینید.</div></div>
+<div class="myth"><div class="no"><s>پس برای پاک کردن رمز هم خوب است.</s></div><div class="ar" aria-hidden="true">←</div><div class="yes">نه. رمزی که در گفتگو نوشته‌اید همچنان ذخیره شده است (درس ۲۸).</div></div>
+<div class="myth"><div class="no"><s>هرچه بیشتر فشرده کنم، بهتر.</s></div><div class="ar" aria-hidden="true">←</div><div class="yes">هر بار خلاصه‌ای از خلاصه‌ی قبلی ساخته می‌شود و جزئیات کمتر می‌شود. اگر کار به بار سوم رسید، احتمالاً باید به چند سشن تقسیم شود (درس ۱۸).</div></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-cmds" data-nav="دستورها">
+  <div class="wrap">
+    <div class="kick">در هر ابزار</div>
+    <h2>دستورها در یک نگاه</h2>
+<table class="cmp"><thead><tr><th>کار</th><th><i class="lg lg-claudecode" aria-hidden="true"></i>Claude Code</th><th><i class="lg lg-codex" aria-hidden="true"></i>Codex</th><th><i class="lg lg-antigravity" aria-hidden="true"></i>Antigravity</th></tr></thead><tbody><tr><td><b>فشرده‌سازی</b></td><td><code dir="ltr">/compact</code></td><td><code dir="ltr">/compact</code></td><td><code dir="ltr">/compact</code></td></tr>
+<tr><td><b>میزان پر بودن</b></td><td><code dir="ltr">/context</code></td><td><code dir="ltr">/status</code></td><td><code dir="ltr">/context</code></td></tr>
+<tr><td><b>سشن تازه</b></td><td><code dir="ltr">/clear</code></td><td><code dir="ltr">/new</code> یا <code dir="ltr">/clear</code></td><td><code dir="ltr">/clear</code> یا <code dir="ltr">/new</code></td></tr>
+<tr><td><b>سشن قبلی</b></td><td><code dir="ltr">/resume</code></td><td><code dir="ltr">/resume</code></td><td><code dir="ltr">/resume</code></td></tr>
+<tr><td><b>شاخه</b></td><td><code dir="ltr">/branch</code></td><td><code dir="ltr">/fork</code></td><td><code dir="ltr">/fork</code></td></tr>
+<tr><td><b>سؤال کناری</b></td><td><code dir="ltr">/btw</code></td><td><code dir="ltr">/side</code> یا <code dir="ltr">/btw</code></td><td><code dir="ltr">/btw</code></td></tr>
+<tr><td><b>برگشت</b></td><td><code dir="ltr">/rewind</code></td><td>دو بار Esc در کادر خالی</td><td><code dir="ltr">/rewind</code></td></tr></tbody></table><p class="small muted" style="margin-top:12px">دستور را در کادر پیام بنویسید. در Antigravity بعضی از این‌ها فقط در خط فرمان‌اند؛ <code dir="ltr">/compact</code> و <code dir="ltr">/btw</code> در اپ هم هستند. از مستندات سه شرکت، دی ۱۴۰۵.</p>
+  </div>
+</section>
+
+<section class="slide" id="s-do" data-nav="از فردا">
+  <div class="wrap">
+    <div class="kick">از فردا</div>
+    <h2>چهار عادت</h2>
+<ol class="todo"><li><div><b>آخر هر مرحله، عددها و تصمیم‌ها در فایل</b><br><span class="muted">اگر گفتگو خلاصه شد یا بسته شد، چیزی را از دست نمی‌دهید.</span></div></li>
+<li><div><b>بعد از دو اصلاح ناموفق، برگردید</b><br><span class="muted">پیام اول را بهتر بنویسید؛ تذکر سوم را نفرستید.</span></div></li>
+<li><div><b>فشرده‌سازی را خودتان، سر مرحله انجام بدهید</b><br><span class="muted">و بنویسید چه چیزی حتماً بماند.</span></div></li>
+<li><div><b>بعد از هر خلاصه، یک پرسش آزمایشی</b><br><span class="muted">«سه عدد اصلی این کار را بگو.» اگر غلط گفت، همان‌جا درستش کنید.</span></div></li></ol>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz" data-nav="آزمونک">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۱ از ۴</div>
+<div class="quiz"><div class="q" data-a="1"><b>کدام چیز بعد از فشرده‌سازی بیشتر در خطر جا ماندن است؟</b><div class="opts"><button class="o" type="button">هدف کلی کار</button><button class="o" type="button">مبلغ دقیقی که یک بار، وسط گفتگو گفتید</button><button class="o" type="button">فایلی که در پوشه ذخیره شده</button></div><div class="fb">خلاصه کلیات را بهتر نگه می‌دارد. فایل هم روی دیسک است و با خلاصه شدن گفتگو عوض نمی‌شود.</div></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz2">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۲ از ۴</div>
+<div class="quiz"><div class="q" data-a="1"><b>درخواستتان مبهم بود و همین حالا یک جواب بی‌ربط گرفتید. بهترین کار؟</b><div class="opts"><button class="o" type="button">گفتگو را فشرده کنید</button><button class="o" type="button">همان پیام را ویرایش و روشن کنید</button><button class="o" type="button">سه تذکر پشت سر هم بفرستید</button></div><div class="fb">با ویرایش، جواب بی‌ربط از روی میز می‌رود. فشرده‌سازی آن را در خلاصه نگه می‌دارد.</div></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-quiz3">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۳ از ۴</div>
+<div class="quiz"><div class="q" data-a="0"><b>می‌خواهید نسخه‌ی دوم یک طرح را امتحان کنید و نسخه‌ی اول هم بماند. کدام؟</b><div class="opts"><button class="o" type="button">شاخه</button><button class="o" type="button">فشرده‌سازی</button><button class="o" type="button">پاک کردن گفتگو</button></div><div class="fb">شاخه از گفتگو کپی می‌گیرد و گفتگوی اصلی دست‌نخورده می‌ماند. اگر پای فایل در میان است، نسخه‌ی دوم را در فایل جدا بسازید.</div></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-quiz4">
+  <div class="wrap">
+    <div class="kick">آزمونک · پرسش ۴ از ۴</div>
+<div class="quiz"><div class="q" data-a="1"><b>انتخاب فروشنده بعد از ۵۰ پیام تمام شد و می‌خواهید در همین گفتگو قرارداد را بنویسید. پیش از فشرده‌سازی چه می‌کنید؟</b><div class="opts"><button class="o" type="button">هیچ؛ مدل خودش همه‌چیز را نگه می‌دارد</button><button class="o" type="button">عددها و تصمیم‌ها را در فایل می‌نویسم و می‌خوانمش</button><button class="o" type="button">مدل را عوض می‌کنم</button></div><div class="fb">فایل از خلاصه مطمئن‌تر است، چون خودتان آن را خوانده‌اید و با فشرده‌سازی عوض نمی‌شود.</div></div></div><p class="muted" style="margin-top:14px"><span class="score" id="score"></span></p>
+  </div>
+</section>
+
+<section class="slide alt" id="s-words" data-nav="واژه‌نامه">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۱ از ۲</div>
+    <h2>خلوت کردن میز</h2>
+<div class="gl"><div><b>مدیریت زمینه <i>Context Management</i></b><p>تصمیم درباره‌ی اینکه در طول کار چه چیزی روی میز مدل بماند.</p><details name="s-words"><summary>بیشتر</summary><p>مهندسی زمینه (درس ۱۳) بیشتر درباره‌ی چیدن میز پیش از کار است؛ مدیریت زمینه درباره‌ی مرتب نگه داشتنش وسط کار.</p></details></div><div><b>فشرده‌سازی <i>Compaction</i></b><p>گذاشتن خلاصه‌ی گفتگو به‌جای خود گفتگو، تا جا باز شود.</p><details name="s-words"><summary>بیشتر</summary><p>نام دستورش Compact است. با فایل Zip فرق دارد: جزئیاتی که در خلاصه نیامده، روی میز مدل برنمی‌گردد. برنامه نزدیک سقف خودکار هم انجامش می‌دهد.</p></details></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-words2">
+  <div class="wrap">
+    <div class="kick">واژه‌نامه · ۲ از ۲</div>
+    <h2>راه‌های دیگر</h2>
+<div class="gl"><div><b>شاخه <i>Branch, Fork</i></b><p>کپی گفتگو از یک نقطه، برای امتحان کردن راهی دیگر.</p><details name="s-words2"><summary>بیشتر</summary><p>شاخه‌ی گفتگو با شاخه‌ی گیت فرق دارد. شاخه‌ی گفتگو فایل‌ها را کپی نمی‌کند.</p></details></div><div><b>سؤال کناری <i>Side Question</i></b><p>پرسشی که جوابش وارد گفتگوی اصلی نمی‌شود.</p><details name="s-words2"><summary>بیشتر</summary><p>با دستور /btw پرسیده می‌شود. مدل گفتگو را می‌بیند و جواب می‌دهد، ولی پرسش و جواب به تاریخچه‌ی کار اضافه نمی‌شود.</p></details></div></div>
+  </div>
+</section>
+
+<section class="slide alt" id="s-more" data-nav="مطالعه‌ی بیشتر">
+  <div class="wrap">
+    <div class="kick">برای مطالعه‌ی بیشتر</div>
+    <h2>اگر خواستید عمیق‌تر شوید</h2>
+<ul class="more"><li><a href="https://code.claude.com/docs/en/context-window" target="_blank" rel="noopener"><b dir="auto">Claude Code: context window</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>نمایش قدم‌به‌قدم پر شدن پنجره، و اینکه بعد از فشرده‌سازی چه چیزی دوباره خوانده می‌شود.</small></a></li>
+<li><a href="https://code.claude.com/docs/en/checkpointing" target="_blank" rel="noopener"><b dir="auto">Claude Code: checkpointing</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>گزینه‌های /rewind، از جمله خلاصه کردن بخشی از گفتگو.</small></a></li>
+<li><a href="https://support.claude.com/en/articles/8606394" target="_blank" rel="noopener"><b dir="auto">How large is the context window on paid Claude plans?</b><span class="tags"><span class="pill">همه</span><span class="pill">انگلیسی</span></span><small>اندازه‌ی پنجره و خلاصه‌سازی خودکار در اپ Claude.</small></a></li>
+<li><a href="https://learn.chatgpt.com/docs/developer-commands" target="_blank" rel="noopener"><b dir="auto">Codex: developer commands</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>فهرست دستورهای Codex.</small></a></li>
+<li><a href="https://antigravity.google/docs/cli/conversations/" target="_blank" rel="noopener"><b dir="auto">Antigravity: managing conversations</b><span class="tags"><span class="pill">فنی</span><span class="pill">انگلیسی</span></span><small>شاخه، برگشت و ادامه‌ی گفتگو در Antigravity.</small></a></li></ul>
+  </div>
+</section>
+
+<section class="slide" id="s-next" data-nav="پایان درس">
+  <div class="wrap">
+    <div class="kick">پایان درس ۱۲</div>
+    <h2>خلاصه در یک جمله</h2>
+<div class="key">جواب بد تازه را با ویرایش کنار بگذارید، کار سنگین‌شده را سر مرحله فشرده کنید، کار تازه را در سشن تازه ببرید؛ و همیشه پیش از خلاصه، عددها و تصمیم‌ها را در فایل بنویسید.</div>
+    <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn y" id="doneBtn" type="button">این درس را خواندم</button>
+      <a class="btn" href="../index.html#toc">بازگشت به فهرست</a>
+    </div>
+    <div class="pn" id="pn"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">درس ۱۲ از خودآموز کاربردی هوش مصنوعی. نام محصول‌ها و عددها مربوط به دی ۱۴۰۵ است و ممکن است تغییر کند.</div></footer>
+
+<div class="pbar" role="toolbar" aria-label="کنترل ارائه">
+  <button class="btn" id="pprev" type="button">قبلی</button>
+  <span class="cnt" id="pcnt"></span>
+  <div class="track"><i id="ptrack"></i></div>
+  <button class="btn" id="pfs" type="button">تمام‌صفحه</button>
+  <button class="btn" id="pexit" type="button">خروج</button>
+  <button class="btn main" id="pnext" type="button">بعدی</button>
+</div>
+
+<script src="../assets/site.js?v=20261228d"></script>
+<script>
+{
+  const fa = window.COURSE.fa;
+  const $ = id => document.getElementById(id);
+  // ---- guess-first card game: one case at a time, answer first, then the reason
+  const game = (id, items, opts, cls) => {
+    const el = $(id), ans = {}; let c = 0;
+    el.innerHTML = `<div class="dh"><b data-no></b><span class="small muted" data-sc></span></div><div class="ptask" data-t></div><div class="${cls}" data-o></div><div class="why" data-w aria-live="polite" hidden></div><div class="pnav"><button class="btn" type="button" data-pv>قبلی</button><button class="btn y" type="button" data-nx>مورد بعدی</button></div>`;
+    const q = s => el.querySelector(s);
+    const paint = () => {
+      const it = items[c], g = ans[c], n = Object.keys(ans).length, ok = Object.entries(ans).filter(([i, v]) => v === items[i].a).length;
+      q("[data-no]").textContent = `مورد ${fa(c + 1)} از ${fa(items.length)}`;
+      q("[data-sc]").textContent = n ? `درست: ${fa(ok)} از ${fa(n)}` : "اول خودتان انتخاب کنید.";
+      q("[data-t]").textContent = it.t;
+      q("[data-o]").innerHTML = opts.map(([k, t]) => `<button type="button" data-y="${k}" class="${g ? (k === it.a ? "best" : k === g ? "miss" : "") : ""}"${g ? " disabled" : ""}>${t}</button>`).join("");
+      const w = q("[data-w]"); w.hidden = !g; w.innerHTML = g ? `<b>${g === it.a ? "درست است." : "نه."}</b>${it.w}` : "";
+      q("[data-pv]").disabled = c === 0;
+      q("[data-nx]").textContent = c === items.length - 1 ? "از اول" : "مورد بعدی";
+    };
+    el.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.y && !ans[c]) ans[c] = b.dataset.y;
+      else if ("pv" in b.dataset) c = Math.max(0, c - 1);
+      else if ("nx" in b.dataset) c = (c + 1) % items.length;
+      paint();
+    });
+    paint();
+  };
+
+
+  game("g1", [
+    { t: "کار اصلی چیست: نوشتن قرارداد اجاره‌ی انبار شورآباد.", a: "y", w: "هدف و تصمیم اصلی تقریباً همیشه در خلاصه می‌آید." },
+    { t: "متراژ دقیق انباری که در پیام ۱۸ رد کردید.", a: "m", w: "جزئیات گزینه‌ی ردشده از اولین چیزهایی است که کنار گذاشته می‌شود. اگر شاید دوباره لازم شود، در فایل بنویسید." },
+    { t: "قاعده‌ی «مبلغ‌ها به تومان» که در فایل CLAUDE.md پوشه‌ی اصلی پروژه نوشته‌اید.", a: "y", w: "این فایل بعد از فشرده‌سازی دوباره از روی دیسک خوانده می‌شود." },
+    { t: "قاعده‌ی «تاریخ‌ها شمسی باشد» که فقط یک بار، در پیام ۳ گفتید.", a: "m", w: "شاید در خلاصه بیاید و شاید نه. قاعده‌ی همیشگی را در فایل دستورالعمل بنویسید، نه در گفتگو." },
+    { t: "متن بند ۷ که در فایل قرارداد ذخیره شده است.", a: "f", w: "فایل سر جایش است، ولی متنش شاید دیگر روی میز نباشد. بگویید فایل را دوباره بخواند تا از روی خلاصه حدس نزند." }
+  ], [["y", "می‌داند"], ["m", "شاید"], ["f", "باید فایل را بخواند"]], "gopts g3");
+
+  game("g2", [
+    { t: "نوشتید «خلاصه کن» و جواب به انگلیسی و سه‌صفحه‌ای آمد.", a: "e", w: "درخواست مبهم بود و جواب به کار نمی‌آید. زبان و اندازه را به همان پیام اضافه کنید." },
+    { t: "بعد از ۵۰ پیام، تحلیل داده تمام شده و می‌خواهید از روی همان نتیجه‌ها گزارش بنویسید. جواب‌ها کند شده‌اند.", a: "c", w: "همان کار ادامه دارد و یک مرحله تمام شده است. نتیجه‌ها را در فایل بنویسید و فشرده کنید. سشن تازه با یادداشت هم انتخاب خوبی است." },
+    { t: "قرارداد تمام شد و حالا می‌خواهید برنامه‌ی سفر کاری بچینید.", a: "n", w: "ربطی به قرارداد ندارد؛ حتی خلاصه‌ی قرارداد هم به کار سفر نمی‌آید." },
+    { t: "طرح جلسه خوب شده و می‌خواهید ببینید نسخه‌ی یک‌ساعته‌اش چه شکلی می‌شود، بی‌آنکه نسخه‌ی اول قاطی شود.", a: "b", w: "شاخه بگیرید. هر دو نسخه جدا می‌مانند و می‌توانید مقایسه کنید." },
+    { t: "مدل در ۳۰ پیام، چهار بار نام شرکت را اشتباه نوشته و هر بار تذکر داده‌اید.", a: "n", w: "گفتگو پر از نمونه‌ی غلط است و خلاصه هم ممکن است غلط را ببرد. یادداشت تحویل بگیرید، نام را در آن درست کنید و از نو شروع کنید." },
+    { t: "شش پیام رد و بدل کرده‌اید، جواب‌ها خوب است و کار نیمه‌تمام است.", a: "s", w: "میز خلوت است و همه‌چیز خوب پیش می‌رود. کاری نکنید." }
+  ], [["s", "ادامه"], ["e", "ویرایش پیام"], ["b", "شاخه"], ["c", "فشرده‌سازی"], ["n", "سشن تازه"]], "gopts g3");
+
+  const D = [
+    ["پیش از فشرده‌سازی", ["پیام شما", "*همه‌ی ۶۰ پیام"], "ودیعه ۶۰۰ میلیون تومان شد. کهریزک را رد کردیم چون سقفش کوتاه بود و لیفتراک داخل نمی‌رفت.", "جواب کامل است، چون پیام ۱۲ و ۲۰ هنوز روی میزند. در عوض، مدل برای همین پرسش کوتاه هر ۶۰ پیام را خوانده است."],
+    ["فشرده‌سازی ساده", ["پیام شما", "*خلاصه: «انبار شورآباد انتخاب شد؛ ودیعه توافق شد؛ بند ۷ مانده»", "-پیام‌های ۱ تا ۵۹"], "ودیعه توافق شده، ولی مبلغش را در خلاصه ندارم. درباره‌ی کهریزک هم فقط می‌دانم انتخاب نشد.", "کلیات ماند و جزئیات نه. اینجا مدل صادقانه گفت نمی‌داند؛ گاهی به‌جایش عددی حدس می‌زند."],
+    ["فشرده‌سازی با توضیح", ["پیام شما", "*خلاصه: «ودیعه ۶۰۰ میلیون؛ کهریزک رد شد، سقف کوتاه؛ بند ۷ مانده»", "-پیام‌های ۱ تا ۵۹"], "ودیعه ۶۰۰ میلیون تومان شد. کهریزک به‌خاطر سقف کوتاه رد شد.", "جلوی دستور نوشته بودید «مبلغ‌ها و دلیل رد هر انبار را نگه دار». میز خلوت است و جواب درست، ولی فقط درباره‌ی چیزهایی که نام برده بودید."],
+    ["اول فایل، بعد فشرده‌سازی", ["پیام شما", "*خلاصه‌ی گفتگو", "*فایل contract-notes.md", "-پیام‌های ۱ تا ۵۹"], "طبق فایل یادداشت: ودیعه ۶۰۰ میلیون تومان. کهریزک رد شد، چون ارتفاع سقفش ۴ متر بود و لیفتراک ما ۵ متر لازم دارد.", "مدل فایل را باز کرد و خواند. جزئیات دقیق مانده، خودتان فایل را دیده‌اید، و فردا در سشن تازه هم به کار می‌آید."]
+  ];
+  let di = 0;
+  const dp = () => {
+    const x = D[di];
+    $("sT").innerHTML = D.map((v, i) => `<button type="button" data-d="${i}" aria-pressed="${i === di}">${v[0]}</button>`).join("");
+    $("sP").innerHTML = x[1].map(p => p[0] === "*" ? `<span class="hot">${p.slice(1)}</span>` : p[0] === "-" ? `<span class="off">${p.slice(1)}</span>` : `<span>${p}</span>`).join("");
+    $("sA").textContent = x[2];
+    $("sW").innerHTML = `<b class="tg">تحلیل: چرا این جواب؟</b>${x[3]}`;
+  };
+  $("sT").addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (b) { di = +b.dataset.d; dp(); $("sT").children[di].focus({ preventScroll: true }); } });
+  dp();
+}
+</script>
+</body>
+</html>
