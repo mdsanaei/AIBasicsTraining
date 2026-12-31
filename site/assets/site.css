@@ -489,3 +489,15 @@ main .slide .wrap .small{font-size:.86em}
 .ask[data-n].bad::before{content:"✗ به‌جای این · " attr(data-n)}
 .ask[data-n].good::before{content:"✓ این‌طور بنویسید · " attr(data-n)}
 @media(max-width:600px){.composer{gap:6px;padding:8px 10px}.composer .ci.mic{display:none}}
+
+/* ===== short and full version of a lesson (site.js, data-core) ===== */
+main .slide.folded{display:none!important}
+.runbox{display:none}
+body.brief .runbox{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:22px}
+.runbox .btn{min-height:40px;font-size:14px;flex:none}
+.runbox .muted{flex:1 1 14em;line-height:1.6}
+body:not(.brief) .brief-only,body.brief .full-only{display:none!important}
+.lenp{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--panel2);margin-top:14px;max-width:100%}
+.lenp button{min-height:36px;padding:2px 12px;border:0;border-radius:9px;background:transparent;color:var(--slate);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.lenp button small,.side .sh .lenp button small{display:inline;font-size:12.5px;font-weight:500;color:inherit}
+.lenp button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}

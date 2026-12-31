@@ -6,8 +6,8 @@
 <title>درس ۵: پنجره‌ی زمینه</title>
 <meta name="claude:search" content="Lesson 5 of a Persian AI fundamentals course: the context window, called the model's desk. A viewer opens the full text sent with one message, layer by layer. Covers which text the word instructions means, how past chats reach the model, window sizes in Claude, ChatGPT and Gemini, a growing-conversation simulator, context rot and whether more thinking effort makes up for it, and retrieval (RAG). Readable lesson and slide deck, with games, a quiz and a glossary.">
 <link rel="preload" href="../assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20261228e">
-<script src="../assets/look.js?v=20261228e"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261231b">
+<script src="../assets/look.js?v=20261231b"></script>
 <style>
 .desk{display:grid;gap:6px;margin-top:16px}
 .desk > div{display:grid;grid-template-columns:minmax(0,34px) minmax(0,1fr);gap:12px;align-items:start;padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
@@ -64,13 +64,13 @@
 </header>
 
 <main>
-<section class="slide" id="s-intro" data-nav="شروع">
+<section class="slide" id="s-intro" data-core data-nav="شروع">
   <div class="wrap two wide">
     <div>
       <div class="crumb"><a href="../index.html#ch2">فصل ۲: توکن و زمینه</a><span>·</span><span>درس ۵ از ۳۴</span></div>
       <h1 style="margin-top:12px">میز کار مدل چقدر جا دارد، و چه چیزی رویش است؟</h1>
       <p class="lead">مدل فقط چیزی را می‌بیند که در همان لحظه جلویش باشد. نام فنی این فضا «پنجره‌ی زمینه» <span class="en">Context Window</span> است. ما در این دوره به آن «میز کار» می‌گوییم؛ این تشبیه خود دوره است، نه ترجمه‌ی یک اصطلاح انگلیسی. این درس می‌گوید روی این میز چیست، چقدر جا دارد و چرا میز شلوغ کیفیت کار را پایین می‌آورد.</p>
-      <div class="meta"><span class="pill">حدود ۱۵ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز: درس ۱ و ۴</span></div>
+      <div class="meta"><span class="pill full-only">حدود ۱۵ دقیقه</span><span class="pill brief-only">حدود ۵ دقیقه</span><span class="pill">برای همه</span><span class="pill">پیش‌نیاز: درس ۱ و ۴</span></div>
     </div>
     <div class="key">پاسخ کوتاه این درس: مدل حافظه ندارد؛ در هر پیام، کل گفتگو و هرچه به آن پیوست شده از نو خوانده می‌شود. میز بزرگ است، ولی هرچه پرتر شود، کار کندتر، گران‌تر و کم‌دقت‌تر می‌شود. پس فقط چیزی را روی میز بگذارید که برای همین کار لازم است.</div>
   </div>
@@ -90,7 +90,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-def" data-nav="میز کار">
+<section class="slide" id="s-def" data-core data-nav="میز کار">
   <div class="wrap">
     <div class="kick">تعریف</div>
     <h2>پنجره‌ی زمینه یعنی هرچه مدل در یک نوبت می‌بیند</h2>
@@ -112,7 +112,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-onit" data-nav="روی میز چیست؟">
+<section class="slide" id="s-onit" data-core data-nav="روی میز چیست؟">
   <div class="wrap">
     <div class="kick">لایه‌های میز</div>
     <h2>روی میز چه چیزهایی هست؟</h2>
@@ -178,7 +178,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-game" data-nav="بازی: روی میز هست؟">
+<section class="slide alt" id="s-game" data-core data-nav="بازی: روی میز هست؟">
   <div class="wrap">
     <div class="kick">اول حدس بزنید</div>
     <h2>این روی میز مدل هست یا نیست؟</h2>
@@ -264,7 +264,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-state" data-nav="هر بار از نو">
+<section class="slide alt" id="s-state" data-core data-nav="هر بار از نو">
   <div class="wrap">
     <div class="kick">بی‌حافظگی</div>
     <h2>در هر پیام، کل گفتگو دوباره خوانده می‌شود</h2>
@@ -296,7 +296,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-silent" data-nav="چه چیزی میز را پر می‌کند؟">
+<section class="slide alt" id="s-silent" data-core data-nav="چه چیزی میز را پر می‌کند؟">
   <div class="wrap">
     <div class="kick">پرکننده‌های بی‌صدا</div>
     <h2>چیزهایی که میز را پر می‌کنند و نمی‌بینیدشان</h2>
@@ -318,7 +318,7 @@
   </div>
 </section>
 
-<section class="slide alt" id="s-rot" data-nav="میز پر، دقت کمتر">
+<section class="slide alt" id="s-rot" data-core data-nav="میز پر، دقت کمتر">
   <div class="wrap">
     <div class="kick">بزرگ بودن کافی نیست</div>
     <h2>هرچه میز پرتر، دقت کمتر</h2>
@@ -350,7 +350,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-signs" data-nav="نشانه‌ها">
+<section class="slide" id="s-signs" data-core data-nav="نشانه‌ها">
   <div class="wrap">
     <div class="kick">کی میز زیادی پر است؟</div>
     <h2>پنج نشانه‌ی میز شلوغ</h2>
@@ -403,7 +403,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-tomorrow" data-nav="از فردا">
+<section class="slide" id="s-tomorrow" data-core data-nav="از فردا">
   <div class="wrap">
     <div class="kick">از فردا</div>
     <h2>چهار عادت برای میز تمیز</h2>
@@ -547,7 +547,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-next" data-nav="پایان درس">
+<section class="slide" id="s-next" data-core data-nav="پایان درس">
   <div class="wrap">
     <div class="kick">پایان درس ۵</div>
     <h2>خلاصه در یک جمله</h2>
@@ -572,7 +572,7 @@
   <button class="btn main" id="pnext" type="button">بعدی</button>
 </div>
 
-<script src="../assets/site.js?v=20261228e"></script>
+<script src="../assets/site.js?v=20261231b"></script>
 <script>
 {
   const fa = window.COURSE.fa;
@@ -582,7 +582,7 @@
   // ---- on the desk or not?
   const ITEMS = [
     { t: "پیامی که سه روز پیش در همین گفتگو فرستادید.", a: "y", w: "تاریخچه‌ی همین گفتگو، از اول، روی میز است؛ مگر اینکه برنامه بخش قدیمی را خلاصه کرده باشد." },
-    { t: "متن کامل گفتگوی دیگری که هفته‌ی پیش درباره‌ی همین موضوع داشتید.", a: "n", w: "متن آن گفتگو روی این میز نیست. ولی اگر حافظه یا جستجوی گفتگوها روشن باشد، برنامه ممکن است خلاصه یا تکه‌ای از آن را بیاورد؛ دو اسلاید بعدی همین را توضیح می‌دهند." },
+    { t: "متن کامل گفتگوی دیگری که هفته‌ی پیش درباره‌ی همین موضوع داشتید.", a: "n", w: "متن آن گفتگو روی این میز نیست. ولی اگر حافظه یا جستجوی گفتگوها روشن باشد، برنامه ممکن است خلاصه یا تکه‌ای از آن را بیاورد؛ بخش «گفتگوهای قبلی» همین را توضیح می‌دهد." },
     { t: "جوابی که مدل همین حالا دارد می‌نویسد.", a: "y", w: "جواب روی همان میز نوشته می‌شود و جا می‌گیرد؛ هر توکن تازه، با دیدن توکن‌های قبلی ساخته می‌شود." },
     { t: "متن صفحه‌ی وبی که مدل در جواب قبلی جستجو کرد و خواند.", a: "y", w: "نتیجه‌ی ابزارها روی میز می‌ماند و در پیام‌های بعدی هم دوباره خوانده می‌شود." },
     { t: "فایلی که روی کامپیوترتان دارید ولی نفرستاده‌اید.", a: "n", w: "claude.ai به فایل‌های کامپیوتر شما دسترسی ندارد؛ فقط چیزی که آپلود کنید روی میز می‌آید (درس ۸)." },

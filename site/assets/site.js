@@ -91,7 +91,8 @@ window.COURSE = (function () {
   const C = window.COURSE, fa = C.fa;
   const body = document.body;
   const id = body.dataset.lesson;
-  const slides = [...document.querySelectorAll(".slide")];
+  const pages = [...document.querySelectorAll(".slide")];
+  let slides = pages; // the slides in play: all of them, or in the short version only some
   if (id) {
 
   // Prev / next lessons
@@ -140,15 +141,36 @@ window.COURSE = (function () {
   const S = window.AIB.store, SIDE = "aib-side-v1", GO = "aib-go-v1", MODE = "aib-mode-v1";
   const L = C.all[i], prevL = built(-1), nextL = built(1);
   const pbar = document.querySelector(".pbar");
+  // Short version: a lesson that marks slides with data-core opens with only those. The slides folded after a
+  // core slide form its "run"; a button on the core slide opens them in place.
+  const LEN = "aib-length-v1", hasCore = pages.some(s => s.hasAttribute("data-core"));
+  const isCore = s => s.hasAttribute("data-core") || s === pages[0];
+  const opened = new Set(); // core slides whose run is open
+  let brief = hasCore && S.get(LEN) !== "full";
+  const headOf = s => { let k = pages.indexOf(s); while (!isCore(pages[k])) k--; return pages[k]; };
+  const runOf = c => { const r = []; for (let k = pages.indexOf(c) + 1; pages[k] && !isCore(pages[k]); k++) r.push(pages[k]); return r; };
   // sections = slides with data-nav; the slides after one belong to it
-  const secs = [];
-  slides.forEach((s, k) => { if (s.dataset.nav || !secs.length) secs.push({ t: s.dataset.nav || "", id: s.id, from: k, n: 0 }); secs[secs.length - 1].n++; });
+  const navOf = s => { let k = pages.indexOf(s); while (k > 0 && !pages[k].dataset.nav) k--; return pages[k]; };
+  let secs = [];
+  const fold = () => {
+    slides = brief ? pages.filter(s => isCore(s) || opened.has(headOf(s))) : pages;
+    if (hasCore) {
+      body.classList.toggle("brief", brief);
+      pages.forEach(s => s.classList.toggle("folded", !slides.includes(s)));
+      slides.forEach((s, k) => s.classList.toggle("alt", k % 2 === 1));
+    }
+    secs = []; let last = null;
+    slides.forEach((s, k) => { const h = navOf(s); if (h !== last) { secs.push({ t: h.dataset.nav || "", id: s.id, from: k, n: 0 }); last = h; } secs[secs.length - 1].n++; });
+  };
+  fold();
   const secOf = k => { let r = 0; secs.forEach((x, m) => { if (x.from <= k) r = m; }); return r; };
   const side = document.createElement("aside");
   side.className = "side"; side.id = "side"; side.setAttribute("aria-label", "بخش‌های درس");
   side.innerHTML = `<div class="sh"><small>فصل ${fa(L.ci + 1)}: ${C.chapters[L.ci].t}</small><b>درس ${fa(+id)}: ${L.t}</b></div>
-    <ol>${secs.map((x, m) => `<li><a href="#${x.id}" data-sec="${m}">${x.t}<em></em></a></li>`).join("")}</ol>
+    <ol></ol>
     <a class="all" href="../index.html#toc">همه‌ی درس‌ها</a>`;
+  const listSecs = () => { side.querySelector("ol").innerHTML = secs.map((x, m) => `<li><a href="#${x.id}" data-sec="${m}">${x.t}<em></em></a></li>`).join(""); };
+  listSecs();
   document.body.append(side);
   const ICON = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   const mkBtn = () => { const b = document.createElement("button"); b.type = "button"; b.className = "btn sbtn"; b.title = "بخش‌های درس (کلید M)";
@@ -264,6 +286,63 @@ window.COURSE = (function () {
       if (slides[cur].querySelector(NX + ",.ptabs")) { rewind(-d); pin(); label(); }
     }
   };
+  // Rebuild after a change of version or of an open run, and land on the given slide (or the nearest one still shown).
+  const refold = to => {
+    fold(); listSecs(); marked = -1; paintLen();
+    while (!slides.includes(to)) to = pages[pages.indexOf(to) - 1];
+    const k = slides.indexOf(to);
+    if (body.classList.contains("present")) { pages.forEach(s => s.classList.remove("on")); show(k); }
+    else { to.scrollIntoView(); mark(k); }
+  };
+  const lenBtns = [];
+  const paintLen = () => {
+    lenBtns.forEach(b => b.setAttribute("aria-pressed", (b.dataset.len === "brief") === brief));
+    document.querySelectorAll("[data-run]").forEach(b => {
+      const open = opened.has(pages[+b.dataset.run]);
+      b.setAttribute("aria-expanded", open);
+      b.textContent = open ? "بستن جزئیات" : `جزئیات بیشتر (${fa(runOf(pages[+b.dataset.run]).length)} صفحه)`;
+    });
+  };
+  // a link straight to a folded slide opens the run it is in
+  const reveal = s => { if (s && !slides.includes(s)) { opened.add(headOf(s)); refold(s); return true; } return false; };
+  if (hasCore) {
+    const picker = () => {
+      const g = document.createElement("div");
+      g.className = "lenp"; g.setAttribute("role", "group"); g.setAttribute("aria-label", "اندازه‌ی درس");
+      [["brief", "مختصر", pages.filter(isCore).length], ["full", "کامل", pages.length]].forEach(([v, t, n]) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.dataset.len = v; b.innerHTML = `${t} <small>${fa(n)} صفحه</small>`;
+        b.addEventListener("click", () => {
+          if ((v === "brief") === brief) return;
+          const at = slides[body.classList.contains("present") ? cur : nearest()];
+          brief = v === "brief"; S.set(LEN, v); opened.clear(); refold(at);
+        });
+        lenBtns.push(b); g.append(b);
+      });
+      return g;
+    };
+    side.querySelector(".sh").append(picker());
+    const meta = pages[0].querySelector(".meta");
+    if (meta) meta.after(picker());
+    pages.forEach((c, k) => {
+      const box = document.createElement("div"), b = document.createElement("button");
+      box.className = "runbox"; b.type = "button"; b.className = "btn"; box.append(b);
+      if (isCore(c)) {
+        const run = runOf(c); if (!run.length) return;
+        // name what is folded: whole sections by their menu name, single slides by their heading
+        const names = [...new Set(run.map(s => { const h = navOf(s); return run.includes(h) ? h.dataset.nav : (s.querySelector("h2") || {}).textContent; }).filter(Boolean))];
+        const t = document.createElement("span");
+        t.className = "small muted"; t.textContent = names.join("، "); box.append(t);
+        b.dataset.run = k;
+        b.addEventListener("click", () => { const open = !opened.has(c); if (open) opened.add(c); else opened.delete(c); refold(open ? run[0] : c); });
+      } else {
+        b.textContent = "بستن جزئیات و ادامه‌ی مختصر";
+        b.addEventListener("click", () => { const h = headOf(c), r = runOf(h); opened.delete(h); refold(pages[pages.indexOf(r[r.length - 1]) + 1] || h); });
+      }
+      c.querySelector(".wrap").append(box);
+    });
+    paintLen();
+  }
   // Presenting is the default. Leaving it is remembered as the reader's choice, until they turn it on again.
   const enter = () => { S.set(MODE, "present"); const k = nearest(); body.classList.add("present"); show(k); };
   const leave = () => {
@@ -313,6 +392,7 @@ window.COURSE = (function () {
   // Arrived from another lesson's presentation: carry on presenting. Browsers drop full screen on a page change
   // and give it back only on a click or key press, so ask again at the first one.
   const hashed = () => slides.findIndex(s => "#" + s.id === location.hash);
+  const linked = () => pages.find(s => "#" + s.id === location.hash);
   const go = S.get(GO);
   if (go) S.set(GO, null);
   if (go && go.l === id && Date.now() - go.t < 30000) {
@@ -326,11 +406,11 @@ window.COURSE = (function () {
       addEventListener("pointerup", again, true); addEventListener("keydown", again, true);
     }
   } else if (S.get(MODE) !== "read" && slides.length) {
-    body.classList.add("present"); show(Math.max(0, hashed()));
-  }
+    body.classList.add("present"); if (!reveal(linked())) show(Math.max(0, hashed()));
+  } else reveal(linked());
   // the lesson's own script fills its boxes after this one, so measure the open slide again
   addEventListener("load", () => { if (body.classList.contains("present")) { pin(); label(); } });
-  addEventListener("hashchange", () => { const k = hashed(); if (k >= 0 && body.classList.contains("present")) show(k); });
+  addEventListener("hashchange", () => { if (reveal(linked())) return; const k = hashed(); if (k >= 0 && body.classList.contains("present")) show(k); });
   }
 }
 
@@ -355,7 +435,7 @@ window.COURSE = (function () {
     if (!s) {
       const y = innerHeight * 0.35;
       s = slides[0];
-      for (const x of slides) if (x.getBoundingClientRect().top <= y) s = x;
+      for (const x of slides) if (!x.classList.contains("folded") && x.getBoundingClientRect().top <= y) s = x;
     }
     return { s: s.id, n: slides.indexOf(s) + 1, t: titleOf(s) };
   };
@@ -424,7 +504,7 @@ window.COURSE = (function () {
       return;
     }
     $("nWrite").hidden = false;
-    $("nWhere").textContent = `اسلاید ${fa(target.n)} از ${fa(slides.length)}: ${target.t}`;
+    $("nWhere").textContent = document.body.classList.contains("brief") ? target.t : `اسلاید ${fa(target.n)} از ${fa(slides.length)}: ${target.t}`;
     $("nSub").textContent = lessonName(lesson);
     const mine = a.map((x, i) => ({ ...x, i })).filter(x => x.l === lesson && x.s === target.s);
     $("nList").innerHTML = mine.map(x => `<li><div>${esc(x.x)}<small>${esc(fa(x.at))}</small></div><span class="nact"><button type="button" data-edit="${x.i}">ویرایش</button><button type="button" data-del="${x.i}">حذف</button></span></li>`).join("");
